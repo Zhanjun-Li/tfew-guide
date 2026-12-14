@@ -18,6 +18,8 @@ import markdown
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'site')
 YT = 'https://www.youtube.com/@chronomirageYT'
+# AdSense publisher id, e.g. 'ca-pub-1234567890123456'. None = no ad code and no ads.txt.
+ADSENSE = None
 
 # newest first; `yt` = YouTube video id when known (then the video is embedded)
 ARTICLES = [
@@ -401,11 +403,60 @@ def patch_existing(path, cur):
     write(p, h)
 
 
+INFO = [dict(slug='about', title='About tfew.guide', h1='About <b>tfew.guide</b>',
+              desc='Who makes tfew.guide, what it covers and where the information comes from.'),
+         dict(slug='privacy', title='Privacy Policy', h1='Privacy <b>Policy</b>',
+              desc='What tfew.guide collects, cookies used by advertising, YouTube and hosting, and your choices.')]
+
+
+def info_page(pg):
+    body = md_to_html(read(os.path.join(HERE, 'pages', pg['slug'] + '.md')))
+    page = (head(f'{pg["title"]} | ChronoMirage', pg['desc'], BASE_CSS + NAV_CSS + ART_CSS)
+            + f'<body>\n{nav("")}\n<div class="wrap">\n<article class="art">\n'
+            + f'<header class="ah"><div><h1>{pg["h1"]}</h1></div></header>\n'
+            + f'<div class="body">\n{body}\n</div>\n</article>\n{FOOT}\n</div>\n</body>\n</html>\n')
+    write(os.path.join(SITE, pg['slug'], 'index.html'), page)
+
+
+FOOT_LINKS = ' <span class="fl"><a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
+FOOT_CSS = '<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>'
+
+
+def finish_all():
+    """Footer links, and the AdSense code (when ADSENSE is set) on every page."""
+    for root, _, files in os.walk(SITE):
+        for f in files:
+            if not f.endswith('.html'):
+                continue
+            p = os.path.join(root, f)
+            h = read(p)
+            if 'href="/privacy/"' not in h:
+                h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1) + FOOT_LINKS + m.group(2), h, count=1, flags=re.S)
+                assert n == 1, p
+            if '/*foot*/' not in h:
+                h = h.replace('</head>', FOOT_CSS + '\n</head>', 1)
+            h = re.sub(r'<!--ads-->.*?<!--/ads-->\n?', '', h, flags=re.S)
+            if ADSENSE:
+                ads = (f'<!--ads--><meta name="google-adsense-account" content="{ADSENSE}">'
+                       f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" '
+                       'crossorigin="anonymous"></script><!--/ads-->\n')
+                h = h.replace('</head>', ads + '</head>', 1)
+            write(p, h)
+    ads_txt = os.path.join(SITE, 'ads.txt')
+    if ADSENSE:
+        write(ads_txt, f'google.com, {ADSENSE.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
+    elif os.path.exists(ads_txt):
+        os.remove(ads_txt)
+
+
 for i, a in enumerate(ARTICLES):
     article_page(i, a)
 index_page()
 daily_page()
 patch_existing('index.html', 'db')
 patch_existing('tier-maker/index.html', 'tl')
+for pg in INFO:
+    info_page(pg)
+finish_all()
 write(os.path.join(SITE, '_headers'), '/img/*\n  Cache-Control: public, max-age=604800\n')
 print('built', len(ARTICLES), 'articles into', os.path.abspath(SITE))
