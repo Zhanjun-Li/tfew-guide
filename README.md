@@ -13,7 +13,7 @@ A fan-made guide site for the mobile game **Transformers: Eternal War**, built a
 ## How it's built
 
 - Plain HTML, CSS and JavaScript with no framework and no build step at deploy time. Everything in `site/` is served as is.
-- Hosted on **Cloudflare Pages**, deployed automatically from this repository:
+- Hosted on **Cloudflare Workers** (static assets, configured in `wrangler.jsonc`) at [tfew.guide](https://tfew.guide), deployed automatically from this repository:
   - `main` is the live site.
   - `preview` gets its own preview URL, so changes can be reviewed before they go live.
 - Saved tier lists, teams and checklists stay in the visitor's browser (localStorage); share links encode the data in the URL, so there is no backend.
@@ -21,6 +21,7 @@ A fan-made guide site for the mobile game **Transformers: Eternal War**, built a
 ## Repository layout
 
 ```
+wrangler.jsonc   Cloudflare Workers config (serves ./site)
 site/            the deployed website
 tools/
   build.py       generates article pages, the article index and the Daily Checklist page,
