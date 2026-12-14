@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformers: Eternal War Guides and Articles | ChronoMirage</title>
+<meta name="description" content="Bot guides, tier lists and test reports for Transformers: Eternal War, written from the ChronoMirage videos.">
+<meta property="og:title" content="Transformers: Eternal War Guides and Articles | ChronoMirage">
+<meta property="og:description" content="Bot guides, tier lists and test reports for Transformers: Eternal War, written from the ChronoMirage videos.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#111214;--plate:#12172a;--plate2:#171d35;--line:#2a3558;--ink:#eaf2ff;--soft:#a9b9dc;--cyan:#5fe6ff;--lime:#b9ff3a;--yel:#ffe34d;--red:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;background:var(--deep)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(95,230,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(95,230,255,.035) 1px,transparent 1px);background-size:60px 60px}
+a{color:var(--cyan);font-weight:700}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{position:relative;max-width:1400px;margin:0 auto;padding:0 max(3vw,16px)}
+h1{font:italic 900 clamp(28px,4.2vw,46px)/1.08 Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 b{color:var(--yel)}
+.sub{color:var(--soft);margin:10px 0 0;font-size:15px;max-width:70ch}
+footer{color:var(--soft);font-size:13px;padding:34px 0 30px}
+.tier{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;border-radius:7px;background:var(--c);color:#0b0e17;font:italic 900 14px/1 Montserrat,sans-serif;vertical-align:middle}
+.pt{border-radius:12px;border:2.5px solid var(--rc);background:#0b1024;display:block;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.site{position:relative;z-index:6;border-bottom:1.5px solid #2a3558;background:rgba(9,10,12,.92)}
+.site .in{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:6px 22px;min-height:62px}
+.brand{font:italic 900 21px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font:800 10.5px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5fe6ff;font-style:normal;margin-top:3px}
+.nl{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nl a{color:#a3b0cf;text-decoration:none;font:800 14px Montserrat,sans-serif;padding:9px 13px;border-radius:10px;white-space:nowrap}
+.nl a:hover{color:#eef3ff;background:rgba(95,230,255,.09)}
+.nl a[aria-current=page]{color:#06122e;background:#5fe6ff}
+.nl a:focus-visible,.brand:focus-visible,.site .yt:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}
+.site .yt{height:40px;padding:0 14px 0 10px;font:800 13.5px Montserrat,sans-serif;border-radius:10px;display:inline-flex;align-items:center;gap:8px;background:#e62117;color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+.site .yt:hover{background:#ff2a1f}
+.site .yt svg{width:22px;height:22px}
+@media(max-width:760px){.site .in{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:8px 12px}.nl{order:3;flex-basis:100%;margin:0 -4px}.brand{flex:1}.site .yt .lbl{display:none}.site .yt{padding:0 9px}}
+@media(max-width:760px){.nl{flex-wrap:wrap;overflow:visible;row-gap:2px}}/*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
+.top{padding:28px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin:22px 0 0}
+.ac{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1.5px solid var(--line);border-radius:16px;background:var(--plate);text-decoration:none;color:var(--ink);transition:border-color .12s,transform .12s}
+.ac:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.ac.big{grid-column:1/-1;background:linear-gradient(120deg,#1a1430,#12172a 60%);border-color:#4a3a7a}
+.ap{flex:none;display:grid;grid-template-columns:repeat(2,auto);gap:5px}
+.ap.one{display:block}
+.ap img{width:84px;height:84px}
+.ap:not(.one) img{width:54px;height:54px;border-radius:9px;border-width:2px}
+.kind{font:800 11.5px Montserrat,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kind .d{color:var(--soft);letter-spacing:.04em;text-transform:none;font-weight:700}
+.ac h2{font:800 19px/1.25 Montserrat,sans-serif;margin:7px 0 6px;color:#fff;text-wrap:balance}
+.ac.big h2{font-size:clamp(21px,2.6vw,27px)}
+.ac p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.ap img{width:68px;height:68px}.ap:not(.one) img{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Site"><div class="in"><div class="brand"><a class="bt1" href="/">Transformers: <b>Eternal War</b></a><a class="cm" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><img src="/img/chronomirage.jpg" width="22" height="22" alt="">by <span>ChronoMirage</span></a></div><div class="nl"><a href="/" data-m="db">Bot Database</a><a href="/tier-maker/#tiers" data-m="tl">Tier Maker</a><a href="/tier-maker/#team" data-m="tm">Team Builder</a><a href="/articles/" aria-current="page">Articles</a><a href="/daily/">Daily Checklist</a></div><a class="yt" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#e62117"/></svg><span class="lbl">YouTube</span></a></div></nav>
+<div class="wrap">
+<header class="top"><h1>Eternal War <b>Articles</b></h1><p class="sub">Bot guides, tier lists and test reports for Transformers: Eternal War, written from the ChronoMirage videos. Skills for every bot are in the <a href="/">Bot Database</a>.</p></header>
+<main class="grid">
+<a class="ac big" href="/articles/tier-list-december-2026/"><div class="ap"><img class="pt" src="/img/jetfire.webp" width="84" height="84" alt="Jetfire" loading="lazy" style="--rc:#ff4d5e"><img class="pt" src="/img/grimlock.webp" width="84" height="84" alt="Grimlock" loading="lazy" style="--rc:#ff4d5e"><img class="pt" src="/img/hook.webp" width="84" height="84" alt="Hook" loading="lazy" style="--rc:#ffc93d"><img class="pt" src="/img/optimus-prime.webp" width="84" height="84" alt="Optimus Prime" loading="lazy" style="--rc:#ff4d5e"></div><div><span class="kind">Tier list <span class="d">December 2026</span></span><h2>Transformers: Eternal War Tier List (December 2026)</h2><p>All 38 bots ranked from SS to D, with the reasoning behind every placement.</p></div></a>
+<a class="ac" href="/articles/hound-guide/"><div class="ap one"><img class="pt" src="/img/hound.webp" width="84" height="84" alt="Hound" loading="lazy" style="--rc:#ff4d5e"></div><div><span class="kind">Bot guide <span class="tier" style="--c:#ff9a3c">S</span><span class="d">December 2026</span></span><h2>Hound Guide: RNG Is at the Mercy of You</h2><p>The Holo-Field, his Supercharge and Talent, and how he compares with Prowl.</p></div></a>
+<a class="ac" href="/articles/mirage-chaos-explained/"><div class="ap one"><img class="pt" src="/img/mirage.webp" width="84" height="84" alt="Mirage" loading="lazy" style="--rc:#ff4d5e"></div><div><span class="kind">Bot guide <span class="tier" style="--c:#ff9a3c">S</span><span class="d">December 2026</span></span><h2>Is Mirage Good? Chaos Explained</h2><p>What Chaos really does, two test results, and why he wants Bumblebee without Jazz.</p></div></a>
+<a class="ac" href="/articles/dead-end-guide/"><div class="ap one"><img class="pt" src="/img/dead-end.webp" width="84" height="84" alt="Dead End" loading="lazy" style="--rc:#ff4d5e"></div><div><span class="kind">Bot guide <span class="tier" style="--c:#ff9a3c">S</span><span class="d">December 2026</span></span><h2>Dead End Guide: Three Rules for Picking His Teammates</h2><p>No control Ultimates, cast often, cast at different times, and the bots that fit.</p></div></a>
+<a class="ac" href="/articles/motormaster/"><div class="ap one"><img class="pt" src="/img/motormaster.webp" width="84" height="84" alt="Motormaster" loading="lazy" style="--rc:#ff4d5e"></div><div><span class="kind">Bot guide <span class="tier" style="--c:#ffe34d">A</span><span class="d">December 2026</span></span><h2>I Severely Underestimated Motormaster</h2><p>The wrong skill description, why Vanguards matter, and what he becomes at high stars.</p></div></a>
+<a class="ac" href="/articles/prowl-guide/"><div class="ap one"><img class="pt" src="/img/prowl.webp" width="84" height="84" alt="Prowl" loading="lazy" style="--rc:#ff4d5e"></div><div><span class="kind">Bot guide <span class="tier" style="--c:#ff9a3c">S</span><span class="d">December 2026</span></span><h2>Prowl Guide: How Enemy Skills Fail 74% of the Time</h2><p>Battle Analysis, the 74% math, and how to get his first Ultimate out early.</p></div></a>
+<a class="ac" href="/articles/swoop-guide/"><div class="ap one"><img class="pt" src="/img/swoop.webp" width="84" height="84" alt="Swoop" loading="lazy" style="--rc:#ff4d5e"></div><div><span class="kind">Bot guide <span class="tier" style="--c:#b9ff3a">B</span><span class="d">December 2026</span></span><h2>Swoop Guide: B Tier, Until 9/9 Talent</h2><p>His skills, why he is B tier, and what he turns into with all 9 exclusive calibrators.</p></div></a>
+<a class="ac" href="/articles/optimus-prime-has-no-weakness/"><div class="ap one"><img class="pt" src="/img/optimus-prime.webp" width="84" height="84" alt="Optimus Prime" loading="lazy" style="--rc:#ff4d5e"></div><div><span class="kind">Bot guide <span class="tier" style="--c:#ff4d5e">SS</span><span class="d">November 2026</span></span><h2>Optimus Prime Has No Weakness</h2><p>Why you can&#x27;t burst him down or wear him down, and how to build him.</p></div></a>
+<a class="ac" href="/articles/thundercracker-guide/"><div class="ap one"><img class="pt" src="/img/thundercracker.webp" width="84" height="84" alt="Thundercracker" loading="lazy" style="--rc:#ffc93d"></div><div><span class="kind">Bot guide <span class="tier" style="--c:#ffe34d">A</span><span class="d">November 2026</span></span><h2>Thundercracker Guide: The Best F2P Damage Dealer</h2><p>How Time Bombs work, why he needs Optimus Prime and Hook, and what to build on him.</p></div></a>
+</main>
+<footer>Made by <a href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener">ChronoMirage</a> on YouTube. Guides, tier lists and team builds for Transformers: Eternal War. Fan site, not affiliated with Hasbro or the game's publisher.</footer>
+</div>
+</body>
+</html>

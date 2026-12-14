@@ -1,0 +1,186 @@
+__HEAD__<body>
+__NAV__
+<style id="page">
+.top{padding:28px 0 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:end}
+.clocks{display:flex;gap:10px;flex-wrap:wrap}
+.clk{background:var(--plate);border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;min-width:170px}
+.clk b{display:block;font:800 26px/1.15 Montserrat,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clk span{font-size:13px;color:var(--soft);font-weight:700}
+.clk.next{border-color:var(--yel);box-shadow:inset 4px 0 0 var(--yel)}
+.clk.next b{color:var(--yel)}
+.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--lime);transition:width .35s ease}
+.barline{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px;font-weight:700}
+.lnk{background:none;border:0;padding:0;color:var(--soft);text-decoration:underline;cursor:pointer;font:700 14px Montserrat,sans-serif;min-height:32px}
+.lnk:hover{color:var(--cyan)}
+.grid{padding:22px 0 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.panel{background:var(--plate);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 18px 12px;border-bottom:1.5px solid var(--line);background:#0c1124}
+.ph h2{margin:0;font:italic 900 22px/1.2 Montserrat,sans-serif;color:var(--yel)}
+.ph .cnt{font:800 18px Montserrat,sans-serif;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ph.done .cnt{color:var(--lime)}
+.sec{padding:14px 18px 4px;font:800 12.5px Montserrat,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan);display:flex;gap:10px;align-items:center}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.panel ul{list-style:none;margin:0;padding:4px 8px 10px}
+.panel li{display:flex;align-items:center;gap:6px;border-radius:10px}
+.panel li:hover{background:rgba(95,230,255,.06)}
+label.it{flex:1;display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 10px;cursor:pointer}
+label.it input{appearance:none;-webkit-appearance:none;width:26px;height:26px;flex:none;border:2px solid var(--soft);border-radius:7px;display:grid;place-items:center;cursor:pointer;margin:0;background:transparent}
+label.it input:checked{background:var(--lime);border-color:var(--lime)}
+label.it input:checked::after{content:"";width:7px;height:13px;border:solid #0b0e17;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.nm{font-weight:700;font-size:17px;display:block}
+.it input:checked~.tx .nm{color:var(--soft);text-decoration:line-through}
+.tag{font-size:13px;color:var(--soft);display:block;line-height:1.35}
+.tag.warn{color:var(--cyan)}
+.step .nm{font-size:15px;color:var(--soft);font-style:italic}
+.del{width:40px;height:40px;border:0;background:none;color:var(--soft);border-radius:8px;cursor:pointer;opacity:0;font-size:22px;line-height:1;flex:none}
+.panel li:hover .del,.del:focus-visible{opacity:1}
+.del:hover{color:var(--red)}
+@media (hover:none){.del{opacity:.6}}
+button.flip{flex:none;padding:0 8px;min-height:44px;white-space:nowrap;font-size:13px}
+.wide{grid-column:1/-1}
+.add form{background:var(--plate);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.add h2{grid-column:1/-1;margin:0;font:800 18px Montserrat,sans-serif}
+.add label,.set label{display:grid;gap:4px;font-size:13.5px;color:var(--soft);font-weight:700}
+.add input,.add select,.set select{font:500 16px Montserrat,sans-serif;height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--deep);color:var(--ink)}
+.add button{height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--cyan);color:#06122e;font:800 15px Montserrat,sans-serif;cursor:pointer}
+.add button:hover{background:#8ceeff}
+.set{margin:16px 0 0;padding:14px 18px;border:1.5px dashed var(--line);border-radius:14px;display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;color:var(--soft);font-size:14px}
+.set p{margin:0;flex:1 1 320px}
+.set label{grid-auto-flow:column;align-items:center;gap:10px}
+@media(max-width:760px){.top{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.clk{flex:1;min-width:0;padding:10px 12px}.clk b{font-size:21px}.add form{grid-template-columns:1fr 1fr}.add label:first-of-type{grid-column:1/-1}.add button{grid-column:1/-1}}
+</style>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>Eternal War <b>Daily Checklist</b></h1>
+    <p class="sub">Tick off your dailies. Every item clears itself at its reset, and the times are shown in your time zone. Your list is saved on this device only.</p>
+  </div>
+  <div class="clocks" id="clocks" aria-live="off"></div>
+</header>
+<div class="track"><div class="fill" id="fill"></div></div>
+<div class="barline"><span id="ptxt"></span><button class="lnk" id="reset" type="button">Restore the default list</button></div>
+<main class="grid" id="grid"></main>
+<section class="add">
+  <form id="addf">
+    <h2>Add an item</h2>
+    <label>Name<input id="an" required maxlength="40" placeholder="e.g. Daily Shop"></label>
+    <label>Group<select id="ag"></select></label>
+    <label>Resets at<select id="ah"></select></label>
+    <button type="submit">Add</button>
+  </form>
+  <div class="set">
+    <p>The game resets twice a day. If these times don't match your server, shift them here. <span id="tz"></span></p>
+    <label>Shift resets by<select id="off"></select></label>
+  </div>
+</section>
+__FOOT__
+</div>
+<script>
+{
+const KEY='tfew-daily-v1',VER=1;
+const RA=4,RB=16; // the two daily resets, as hours in UTC
+const GROUPS=[{id:'a',hour:RA},{id:'b',hour:RB},{id:'other',hour:null}];
+const DEF=[
+ {id:'cd',g:'a',s:'',n:'Coalition Duel',h:RA},
+ {id:'ci',g:'a',s:'',n:'Chaos Invasion',h:RA},
+ {id:'cf',g:'a',s:'',n:'Chaos Fortress & Trait Challenge',h:RA},
+ {id:'tp',g:'a',s:'',n:'Time Portal',h:RA},
+ {id:'es',g:'a',s:'',n:'Energy Scramble',h:RA,p:2},
+ {id:'sw1',g:'b',s:'Boss challenges',n:'Move gear and upgrades to your boss carry (Bluestreak)',h:RB,step:1},
+ {id:'pre',g:'b',s:'Boss challenges',n:'Prelude',h:RB,t:'Alliance page'},
+ {id:'aw',g:'b',s:'Boss challenges',n:'Alliance War',h:RB,t:'Alliance page'},
+ {id:'td',g:'b',s:'Boss challenges',n:'Tactical Drill',h:RA,t:'Alliance page',o:1,w:'do it with the bosses'},
+ {id:'bae',g:'b',s:'Boss challenges',n:'Battle Against Evil',h:RB,t:'Alliance page'},
+ {id:'sw2',g:'b',s:'Back to your normal team',n:'Move gear and upgrades back to your normal team',h:RB,step:1},
+ {id:'ed',g:'b',s:'Back to your normal team',n:'Expedition Dash',h:RB},
+ {id:'ar',g:'b',s:'Back to your normal team',n:'Arena',h:RB}
+];
+const fresh=()=>({v:VER,items:DEF.map(x=>({...x})),done:{},anc:null,off:0});
+let st=fresh();
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.v===VER&&Array.isArray(r.items))st=Object.assign(fresh(),r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5;
+const lastReset=h=>{const n=Date.now(),d=new Date(n);let r=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())+(((h+st.off)%24+24)%24)*36e5;if(r>n)r-=DAY;return r};
+const nextReset=h=>lastReset(h)+DAY;
+const tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+if(!st.anc)st.anc=lastReset(RA);
+const itemLast=it=>{let b=lastReset(it.h);if(it.p===2){const k=Math.round((b-st.anc)/DAY);if(Math.abs(k)%2===1)b-=DAY}return b};
+const isDone=it=>(st.done[it.id]||0)>=itemLast(it);
+const dayName=t=>{const d=new Date(t),n=new Date();const a=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();const k=Math.round((b-a)/DAY);return k===0?'today':k===1?'tomorrow':d.toLocaleDateString([],{month:'short',day:'numeric'})};
+const tagOf=i=>{
+  if(i.p===2){const nx=itemLast(i)+2*DAY;return 'Every 2 days · next reset: '+dayName(nx)+' at '+tm(nx)}
+  const own=i.o?'resets at '+tm(nextReset(i.h))+(i.w?', '+i.w:''):'';
+  return [i.t,own].filter(Boolean).join(' · ').replace(/^r/,'R');
+};
+const fmt=ms=>{const m=Math.max(0,Math.floor(ms/6e4));return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
+const gTitle=g=>g.hour==null?'Other':'Resets at '+tm(nextReset(g.hour));
+const grid=document.getElementById('grid');
+
+const render=()=>{
+  const now=Date.now(),nA=nextReset(RA),nB=nextReset(RB);
+  const first=nB<nA?'b':'a';
+  const order=first==='b'?['b','a','other']:['a','b','other'];
+  let tot=0,dn=0;
+  grid.innerHTML=order.map(gid=>{
+    const g=GROUPS.find(x=>x.id===gid);
+    const its=st.items.filter(i=>i.g===gid);
+    if(!its.length)return '';
+    const real=its.filter(i=>!i.step);
+    const d=real.filter(isDone).length;tot+=real.length;dn+=d;
+    let sec=null;
+    const rows=its.map(i=>{
+      let head='';
+      if(i.s!==sec){if(sec!==null||i.s)head='</ul>'+(i.s?'<div class="sec">'+esc(i.s)+'</div>':'')+'<ul>';sec=i.s}
+      const tg=tagOf(i);
+      return head+'<li class="'+(i.step?'step':'')+'"><label class="it"><input type="checkbox" data-id="'+esc(i.id)+'"'+(isDone(i)?' checked':'')+'><span class="tx"><span class="nm">'+esc(i.n)+'</span>'+(tg?'<span class="tag'+(i.o||i.p?' warn':'')+'">'+esc(tg)+'</span>':'')+'</span></label>'+(i.p===2?'<button class="lnk flip" type="button" data-flip="1">Wrong day? Switch</button>':'')+'<button class="del" type="button" data-del="'+esc(i.id)+'" aria-label="Remove '+esc(i.n)+'">×</button></li>';
+    }).join('');
+    return '<section class="panel'+(gid==='other'?' wide':'')+'"><div class="ph'+(d===real.length&&real.length?' done':'')+'"><h2>'+esc(gTitle(g))+'</h2><span class="cnt">'+d+' / '+real.length+'</span></div><ul>'+rows+'</ul></section>';
+  }).join('');
+  const clk=(t,nx)=>'<div class="clk'+(nx?' next':'')+'"><span>Until the '+esc(tm(t))+' reset</span><b>'+fmt(t-now)+'</b></div>';
+  document.getElementById('clocks').innerHTML=first==='b'?clk(nB,1)+clk(nA,0):clk(nA,1)+clk(nB,0);
+  document.getElementById('fill').style.width=(tot?dn/tot*100:0)+'%';
+  document.getElementById('ptxt').textContent='Done today: '+dn+' / '+tot+(dn===tot&&tot?' · All done':'');
+};
+
+grid.addEventListener('change',e=>{
+  const id=e.target.dataset.id;if(!id)return;
+  if(e.target.checked)st.done[id]=Date.now();else delete st.done[id];
+  save();render();
+});
+grid.addEventListener('click',e=>{
+  if(e.target.closest('[data-flip]')){st.anc+=DAY;save();render();return}
+  const id=e.target.closest('[data-del]')?.dataset.del;if(!id)return;
+  st.items=st.items.filter(i=>i.id!==id);delete st.done[id];save();render();
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  st=Object.assign(fresh(),{done:st.done,anc:st.anc,off:st.off});save();render();
+});
+const ag=document.getElementById('ag'),ah=document.getElementById('ah'),off=document.getElementById('off');
+const fillForm=()=>{
+  const gv=ag.value,hv=ah.value;
+  ag.innerHTML=GROUPS.map(g=>'<option value="'+g.id+'">'+esc(gTitle(g))+'</option>').join('');
+  ah.innerHTML=[RA,RB].map(h=>'<option value="'+h+'">'+esc(tm(nextReset(h)))+'</option>').join('');
+  if(gv)ag.value=gv;if(hv)ah.value=hv;
+};
+ag.addEventListener('change',()=>{const g=GROUPS.find(x=>x.id===ag.value);if(g.hour!=null)ah.value=String(g.hour)});
+document.getElementById('addf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('an').value.trim();if(!n)return;
+  const g=ag.value,h=+ah.value,gh=GROUPS.find(x=>x.id===g).hour;
+  const grp=st.items.filter(i=>i.g===g);const s=grp.length?grp[grp.length-1].s:'';
+  st.items.push({id:'u'+Date.now(),g,s,n,h,o:gh!==h?1:0});
+  document.getElementById('an').value='';save();render();
+});
+off.innerHTML=Array.from({length:25},(_,k)=>k-12).map(k=>'<option value="'+k+'">'+(k>0?'+':'')+k+' h</option>').join('');
+off.value=String(st.off);
+off.addEventListener('change',()=>{st.off=+off.value;st.anc=lastReset(RA);save();fillForm();render()});
+try{document.getElementById('tz').textContent='Your time zone: '+Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g,' ')+'.'}catch(e){}
+fillForm();render();
+setInterval(render,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+}
+</script>
+</body>
+</html>

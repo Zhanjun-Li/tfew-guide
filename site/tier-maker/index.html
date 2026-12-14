@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eternal War Tier Maker and Team Builder | ChronoMirage</title>
+<meta name="description" content="Make your own Transformers: Eternal War tier list, build a 5-bot team with Trait bonuses, and share both with a code.">
+<meta property="og:title" content="Eternal War Tier Maker and Team Builder | ChronoMirage">
+<meta property="og:description" content="Make your own Transformers: Eternal War tier list, build a 5-bot team with Trait bonuses, and share both with a code.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful tool for players, same family as the ChronoMirage Bot Database
+   IDEA a TierMaker board and an in-game squad screen built from the bot cards
+   PICTURE the board / the 2+3 formation itself, large, with the pool under it
+   COLOUR near-black charcoal ground, navy rows, tier colours red/orange/yellow/lime/cyan, rarity frames
+   TYPE Montserrat 900 italic for titles and tier letters, Montserrat 600–800 for the rest
+   LAYOUT tabs, toolbar, board or squad full width, pool below; phone: smaller tiles, tap-to-move bar pinned at the bottom */
+:root{color-scheme:dark;--bg:#111214;--row:#151a2b;--row2:#10152a;--line:#2a3558;--ink:#eef3ff;--soft:#a3b0cf;--cyan:#5fe6ff;--yel:#ffe34d;--lime:#b9ff3a;--myth:#ff4d5e;--leg:#ffc93d;--epic:#b57bff;--t:84px;--s:132px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:600 15px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(95,230,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(95,230,255,.035) 1px,transparent 1px);background-size:60px 60px}
+.wrap{position:relative;max-width:1400px;margin:0 auto;padding:0 max(3vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:22px 0 12px}
+header h1{margin:0;font:italic 900 clamp(28px,4vw,44px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em}
+header h1 b{color:var(--yel)}
+.sub{margin:4px 0 0;color:var(--soft);font-size:14px}
+.sub a{color:var(--cyan)}
+.yt{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 12px;border-radius:12px;background:#e62117;color:#fff;font:800 14px Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
+.yt svg{width:24px;height:24px}
+.tabs{display:flex;gap:6px;margin:6px 0 14px;border-bottom:2px solid var(--line)}
+.tab{height:48px;padding:0 20px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;color:var(--soft);font:italic 900 19px Montserrat,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--cyan)}
+.banner{display:none;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#1c2340;border:1.5px solid var(--yel);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.banner.on{display:flex}
+.banner span{flex:1 1 260px;font-weight:700}
+.tname{width:100%;background:transparent;border:0;border-bottom:2px dashed transparent;color:var(--ink);font:italic 900 clamp(24px,3vw,34px)/1.15 Montserrat,sans-serif;letter-spacing:-.01em;padding:2px 0;outline:none;margin-bottom:10px}
+.tname:hover{border-bottom-color:var(--line)}
+.tname:focus{border-bottom-color:var(--cyan)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:#161b2e;color:var(--ink);font:800 14px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--cyan)}
+.btn.pri{background:var(--cyan);border-color:var(--cyan);color:#06122e}
+.btn.yel{background:var(--yel);border-color:var(--yel);color:#06122e}
+.btn[aria-pressed=true]{background:#24304f;border-color:var(--yel);color:var(--yel)}
+.btn:disabled{opacity:.4;cursor:default}
+.sp{flex:1}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.board{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--row2)}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;border-top:2px solid var(--bg);min-height:calc(var(--t) + 12px)}
+.row:first-child{border-top:0}
+.lab{display:flex;align-items:center;justify-content:center;padding:6px}
+.lab input{width:100%;background:transparent;border:0;text-align:center;color:#06122e;font:italic 900 40px/1.1 Montserrat,sans-serif;outline:none;padding:2px 0;border-radius:6px}
+.lab input:focus{background:rgba(255,255,255,.35)}
+.items{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;padding:6px;background:var(--row);min-height:calc(var(--t) + 12px)}
+.items.over{background:#1d2747;box-shadow:inset 0 0 0 2px var(--cyan)}
+.sel-on .items{cursor:pointer}
+.ctl{display:none;align-items:center;gap:4px;padding:0 6px;background:var(--row2)}
+.editing .ctl{display:flex}
+.ib{width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);background:#161b2e;color:var(--ink);font:800 16px Montserrat,sans-serif;cursor:pointer;display:grid;place-items:center}
+.ib:hover{border-color:var(--cyan)}
+.ib .sw{width:20px;height:20px;border-radius:50%;border:2px solid #fff}
+.tile{position:relative;width:var(--t);height:var(--t);padding:0;border:3px solid var(--rc);background:#0b1020;cursor:grab;flex:none;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tile img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.tile .nm{position:absolute;left:0;right:0;bottom:0;background:rgba(5,8,18,.78);color:#fff;font:800 10.5px/1.25 Montserrat,sans-serif;padding:2px 2px 3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.nonames .tile .nm{display:none}
+.tile .tx{display:grid;place-items:center;height:100%;padding:4px;text-align:center;font:italic 900 15px/1.1 Montserrat,sans-serif;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 45%,#0b1020),#0b1020)}
+.tile.dragging{opacity:.25}
+.tile.sel{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 16px rgba(255,227,77,.6)}
+.tile.used{opacity:.35}
+.tile.used::after{content:"In team";position:absolute;inset:auto 0 50% 0;transform:translateY(50%);text-align:center;font:900 11px Montserrat,sans-serif;color:#06122e;background:var(--yel);padding:2px 0}
+.ph{width:6px;height:var(--t);background:var(--cyan);border-radius:3px;box-shadow:0 0 10px var(--cyan);flex:none}
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.pool{margin-top:16px;border:2px solid var(--line);border-radius:14px;background:var(--row2)}
+.ph2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;border-bottom:1.5px solid var(--line)}
+.ph2 h2{margin:0;font:italic 900 22px Montserrat,sans-serif}
+.ph2 .ct{color:var(--soft);font-size:13px}
+.search{flex:1 1 200px;max-width:320px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#0f1426;color:var(--ink);font:600 16px Montserrat,sans-serif;padding:0 12px;outline:none}
+.search:focus{border-color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 13px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#06122e}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.poolbox{border-radius:0 0 12px 12px;min-height:calc(var(--t) + 12px)}
+.empty{color:var(--soft);font-size:14px;padding:22px 6px;width:100%;text-align:center}
+.hint{color:var(--soft);font-size:13px;margin:10px 2px 0}
+.hint kbd{font:800 12px Montserrat,sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
+.squad{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.form{border:2px solid var(--line);border-radius:14px;background:radial-gradient(500px 260px at 50% 0,#1d2a55,#10152a 70%);padding:14px 14px 18px}
+.lane{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.lane+.lane{margin-top:14px}
+.lt{text-align:center;color:var(--soft);font:800 12px Montserrat,sans-serif;margin:0 0 16px}
+.slot{position:relative;width:var(--s);min-height:calc(var(--s) + 46px);border:3px dashed var(--line);background:rgba(11,16,32,.6);padding:0;cursor:pointer;color:var(--soft);font:800 13px Montserrat,sans-serif;display:flex;flex-direction:column;align-items:stretch}
+.slot.full{border-style:solid;border-color:var(--rc);background:#0b1020}
+.slot.sel{outline:3px solid var(--yel);outline-offset:3px;box-shadow:0 0 18px rgba(255,227,77,.55)}
+.slot .ph3{flex:1;display:grid;place-items:center;font-size:30px;color:var(--line)}
+.slot img{display:block;width:100%;aspect-ratio:1;pointer-events:none}
+.slot .sn{padding:3px 4px 0;color:#fff;font:800 13px/1.2 Montserrat,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .sm{color:var(--soft);font:700 11px/1.3 Montserrat,sans-serif;text-align:center;padding:0 3px 5px}
+.slot .sm .dot{margin-right:4px;vertical-align:0}
+.x{position:absolute;z-index:2;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);background:#e62117;color:#fff;font:900 15px Montserrat,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.sum{border:2px solid var(--line);border-radius:14px;background:var(--row2);padding:16px;display:flex;flex-direction:column;gap:14px}
+.big{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.big b{font:italic 900 clamp(30px,3.6vw,44px)/1 Montserrat,sans-serif;color:var(--lime);white-space:nowrap}
+.big span{color:var(--soft);font-weight:800}
+.sumh{font:800 13px Montserrat,sans-serif;color:var(--cyan);margin:0 0 6px}
+.bars{display:grid;gap:5px}
+.br{display:grid;grid-template-columns:110px minmax(0,1fr) 24px;gap:8px;align-items:center;font-size:13.5px}
+.br i{display:block;height:12px;border-radius:6px;background:var(--c)}
+.br em{font-style:normal;font-weight:900;text-align:right}
+.lk{font-size:14px;line-height:1.45}
+.lk b{color:var(--yel)}
+.note{font-size:13px;color:var(--soft)}
+.mv{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0c1022;border-top:2px solid var(--yel);padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom,0px));display:none}
+.mv.on{display:block}
+.mvi{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mv .who{display:flex;align-items:center;gap:8px;font-weight:800;margin-right:6px;white-space:nowrap}
+.mv .who img{width:40px;height:40px;border:2px solid var(--rc)}
+.tb{min-width:48px;height:44px;padding:0 10px;border-radius:10px;border:0;font:italic 900 18px Montserrat,sans-serif;color:#06122e;cursor:pointer}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#0c1022;border:1.5px solid var(--cyan);color:var(--ink);padding:10px 16px;border-radius:10px;z-index:80;font-weight:700;display:none;max-width:92vw}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#141a2e;border:2px solid var(--line);border-radius:14px;padding:18px;width:min(640px,100%);max-height:100%;overflow:auto}
+.mbox.wide{width:min(1100px,100%)}
+.mbox h3{margin:0 0 6px;font:italic 900 22px Montserrat,sans-serif}
+.mbox h4{margin:16px 0 6px;font:800 14px Montserrat,sans-serif;color:var(--cyan)}
+.mbox img{max-width:100%;display:block;border:1px solid var(--line)}
+.mbox textarea{width:100%;background:#0f1426;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;font:600 14px/1.45 Montserrat,sans-serif;padding:10px;resize:vertical}
+.mbox .code{font:700 13px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;height:84px}
+.mbox p{color:var(--soft);font-size:14px;margin:6px 0}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.err{color:#ff7a85;font-weight:700;min-height:1.4em}
+footer{color:var(--soft);font-size:13px;padding:22px 0 10px}
+footer a{color:var(--cyan)}
+[hidden]{display:none!important}
+@media(max-width:900px){.squad{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){:root{--t:64px;--s:96px}.row{grid-template-columns:64px minmax(0,1fr) auto}.lab input{font-size:28px}.tile .nm{font-size:9px}.ctl{flex-direction:column;padding:4px}.editing .ctl{display:grid;grid-template-columns:44px 44px}.tab{padding:0 12px;font-size:17px}.lane{gap:8px}.slot .sn{font-size:11.5px}.slot .sm{font-size:10px}.br{grid-template-columns:96px minmax(0,1fr) 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.site{position:relative;z-index:6;border-bottom:1.5px solid #2a3558;background:rgba(9,10,12,.92)}
+.site .in{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:6px 22px;min-height:62px}
+.brand{font:italic 900 21px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font:800 10.5px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5fe6ff;font-style:normal;margin-top:3px}
+.nl{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nl a{color:#a3b0cf;text-decoration:none;font:800 14px Montserrat,sans-serif;padding:9px 13px;border-radius:10px;white-space:nowrap}
+.nl a:hover{color:#eef3ff;background:rgba(95,230,255,.09)}
+.nl a[aria-current=page]{color:#06122e;background:#5fe6ff}
+.nl a:focus-visible,.brand:focus-visible,.site .yt:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}
+.site .yt{height:40px;padding:0 14px 0 10px;font-size:13.5px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;background:#e62117;color:#fff;font-weight:800;text-decoration:none;white-space:nowrap;flex:none}
+.site .yt svg{width:22px;height:22px}
+@media(max-width:760px){.site .in{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:8px 12px}.nl{order:3;flex-basis:100%;margin:0 -4px}.brand{flex:1}.site .yt .lbl{display:none}.site .yt{padding:0 9px}}
+@media(max-width:760px){.nl{flex-wrap:wrap;overflow:visible;row-gap:2px}}
+
+/* 2026-12-13: game positions + drag and drop */
+.slot .pn{position:absolute;z-index:1;right:6px;top:calc(var(--s) - 32px);min-width:24px;height:24px;padding:0 5px;border-radius:7px;background:rgba(5,8,18,.85);color:var(--cyan);font:900 14px/24px Montserrat,sans-serif;text-align:center}
+.slot .ph3{color:var(--cyan);opacity:.55;font:italic 900 44px/1 Montserrat,sans-serif}
+.slot.over{border-style:solid;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(95,230,255,.35),0 0 22px rgba(95,230,255,.4);background:#14204a}
+.slot.full{cursor:grab}
+.slot.lift{opacity:.3}
+#v-tm .tile,#v-tm .slot{-webkit-touch-callout:none}
+body.tmdrag,body.tmdrag *{cursor:grabbing!important}
+body.tmrm .form{box-shadow:inset 0 0 0 2px #ff4d5e}
+body.tmrm .pool{box-shadow:0 0 0 2px #ff4d5e}
+.rmtip{position:fixed;z-index:51;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 14px;border-radius:10px;background:#ff4d5e;color:#fff;font:800 14px Montserrat,sans-serif;pointer-events:none;display:none}
+body.tmrm .rmtip{display:block}
+@media(max-width:700px){#v-tm:not([hidden]){display:flex;flex-direction:column}#v-tm .squad{display:contents}#v-tm .sum{order:5;margin-top:16px}#v-tm .hint{order:6}}
+/*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Site"><div class="in"><div class="brand"><a class="bt1" href="/">Transformers: <b>Eternal War</b></a><a class="cm" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><img src="/img/chronomirage.jpg" width="22" height="22" alt="">by <span>ChronoMirage</span></a></div><div class="nl"><a href="/" data-m="db">Bot Database</a><a href="/tier-maker/#tiers" data-m="tl" aria-current="page">Tier Maker</a><a href="/tier-maker/#team" data-m="tm">Team Builder</a><a href="/articles/">Articles</a><a href="/daily/">Daily Checklist</a></div><a class="yt" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#e62117"/></svg><span class="lbl">YouTube</span></a></div></nav>
+<div class="wrap">
+<header>
+<div>
+<h1>Eternal War <b>Tier Maker</b></h1>
+<p class="sub">Rank every bot, build a squad, share it with a code. Bot details: <a href="/">Eternal War Bot Database</a></p>
+</div>
+</header>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="tab-tl" data-mode="tl">Tier list</button>
+<button class="tab" role="tab" id="tab-tm" data-mode="tm">Team builder</button>
+</div>
+<div class="banner" id="banner"><span id="btext"></span><button class="btn yel" id="bkeep">Save as mine</button><button class="btn" id="bback">Back to mine</button></div>
+
+<section id="v-tl">
+<input class="tname" id="title" maxlength="60" aria-label="Tier list title" spellcheck="false">
+<div class="bar">
+<button class="btn pri" id="exp">Save as image</button>
+<button class="btn" id="share">Share code</button>
+<button class="btn" id="copy">Copy as text</button>
+<button class="btn" id="undo" disabled>Undo</button>
+<span class="sp"></span>
+<button class="btn" id="edit" aria-pressed="false">Edit tiers</button>
+<button class="btn" id="names" aria-pressed="true">Names</button>
+<button class="btn" id="preset">Load ChronoMirage list</button>
+<button class="btn" id="clear">Clear board</button>
+</div>
+<div class="board" id="board"></div>
+<section class="pool">
+<div class="ph2"><h2>Bots</h2><span class="ct" id="pct"></span><input class="search" id="q" type="search" placeholder="Find a bot" aria-label="Find a bot" autocomplete="off"></div>
+<div class="items poolbox" id="pool" data-zone="pool"></div>
+</section>
+<p class="hint">Mouse: drag a portrait anywhere, drop it back in Bots to unrank it. Touch: tap a bot, then tap a tier. Keys: select a bot, then <kbd>1</kbd>–<kbd>9</kbd> for a tier, <kbd>0</kbd> to unrank, <kbd>Esc</kbd> to cancel.</p>
+</section>
+
+<section id="v-tm" hidden>
+<input class="tname" id="tmname" maxlength="40" aria-label="Team name" spellcheck="false">
+<div class="bar">
+<button class="btn pri" id="texp">Save as image</button>
+<button class="btn" id="tshare">Share code</button>
+<button class="btn" id="tclear">Clear team</button>
+</div>
+<div class="squad">
+<div class="form" id="form"></div>
+<div class="sum" id="sum"></div>
+</div>
+<section class="pool">
+<div class="ph2"><h2>Bots</h2><input class="search" id="tq" type="search" placeholder="Find a bot" aria-label="Find a bot for the team" autocomplete="off"><div class="chips" id="tchips"></div></div>
+<div class="items poolbox" id="tpool"></div>
+</section>
+<p class="hint">Spots are numbered like the game: front row 2 · 1, back row 5 · 4 · 3. Drag a bot onto a spot, drag between spots to swap, or drag it out of the formation to remove it. Tapping works too: tap a bot to fill the next empty spot, tap a spot first to choose where it goes, tap two spots to swap, ✕ removes.</p>
+<div class="rmtip" id="rmtip">Drop here to remove</div>
+</section>
+
+<footer>Made by <a href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener">ChronoMirage</a> on YouTube. Your tier list and team are kept in this browser. Fan site, not affiliated with Hasbro or the game's publisher.</footer>
+</div>
+<div class="mv" id="mv" role="region" aria-label="Move selected bot"><div class="mvi" id="mvi"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<script id="bots" type="application/json">[{"id":"jetfire","name":"Jetfire","tier":"SS","trait":"Inspiring","cls":"Firepower","rarity":"Myth"},{"id":"grimlock","name":"Grimlock","tier":"SS","trait":"Inspiring","cls":"Vanguard","rarity":"Myth"},{"id":"hook","name":"Hook","tier":"SS","trait":"Resolute","cls":"Support","rarity":"Legendary"},{"id":"optimus-prime","name":"Optimus Prime","tier":"SS","trait":"Fearless","cls":"Vanguard","rarity":"Myth"},{"id":"hound","name":"Hound","tier":"S","trait":"Resolute","cls":"Recon","rarity":"Myth"},{"id":"prowl","name":"Prowl","tier":"S","trait":"Resourceful","cls":"Support","rarity":"Myth"},{"id":"dead-end","name":"Dead End","tier":"S","trait":"Fearless","cls":"Assault","rarity":"Myth"},{"id":"skywarp","name":"Skywarp","tier":"S","trait":"Fearless","cls":"Firepower","rarity":"Myth"},{"id":"bluestreak","name":"Bluestreak","tier":"S","trait":"Dynamic","cls":"Firepower","rarity":"Myth"},{"id":"mirage","name":"Mirage","tier":"S","trait":"Fearless","cls":"Recon","rarity":"Myth"},{"id":"megatron","name":"Megatron","tier":"S","trait":"Resolute","cls":"Assault","rarity":"Myth"},{"id":"soundwave","name":"Soundwave","tier":"S","trait":"Resourceful","cls":"Assault","rarity":"Myth"},{"id":"ratchet","name":"Ratchet","tier":"S","trait":"Dynamic","cls":"Support","rarity":"Myth"},{"id":"wheeljack","name":"Wheeljack","tier":"A","trait":"Fearless","cls":"Support","rarity":"Legendary"},{"id":"thundercracker","name":"Thundercracker","tier":"A","trait":"Resourceful","cls":"Firepower","rarity":"Legendary"},{"id":"first-aid","name":"First Aid","tier":"A","trait":"Resourceful","cls":"Support","rarity":"Legendary"},{"id":"starscream","name":"Starscream","tier":"A","trait":"Resourceful","cls":"Firepower","rarity":"Myth"},{"id":"ironhide","name":"Ironhide","tier":"A","trait":"Resolute","cls":"Vanguard","rarity":"Legendary"},{"id":"motormaster","name":"Motormaster","tier":"A","trait":"Resourceful","cls":"Vanguard","rarity":"Myth"},{"id":"wildrider","name":"Wildrider","tier":"A","trait":"Fearless","cls":"Firepower","rarity":"Legendary"},{"id":"jazz","name":"Jazz","tier":"A","trait":"Dynamic","cls":"Support","rarity":"Epic"},{"id":"bumblebee","name":"Bumblebee","tier":"A","trait":"Dynamic","cls":"Recon","rarity":"Legendary"},{"id":"drag-strip","name":"Drag Strip","tier":"B","trait":"Fearless","cls":"Assault","rarity":"Legendary"},{"id":"sludge","name":"Sludge","tier":"B","trait":"Resolute","cls":"Support","rarity":"Myth"},{"id":"trailbreaker","name":"Trailbreaker","tier":"B","trait":"Dynamic","cls":"Vanguard","rarity":"Legendary"},{"id":"cliffjumper","name":"Cliffjumper","tier":"B","trait":"Resourceful","cls":"Assault","rarity":"Legendary"},{"id":"swoop","name":"Swoop","tier":"B","trait":"Dynamic","cls":"Recon","rarity":"Myth"},{"id":"snarl","name":"Snarl","tier":"B","trait":"Resolute","cls":"Firepower","rarity":"Myth"},{"id":"huffer","name":"Huffer","tier":"B","trait":"Resourceful","cls":"Vanguard","rarity":"Epic"},{"id":"shrapnel","name":"Shrapnel","tier":"C","trait":"Dynamic","cls":"Firepower","rarity":"Legendary"},{"id":"bonecrusher","name":"Bonecrusher","tier":"C","trait":"Resolute","cls":"Firepower","rarity":"Legendary"},{"id":"long-haul","name":"Long Haul","tier":"C","trait":"Fearless","cls":"Vanguard","rarity":"Epic"},{"id":"breakdown","name":"Breakdown","tier":"C","trait":"Dynamic","cls":"Recon","rarity":"Myth"},{"id":"mixmaster","name":"Mixmaster","tier":"D","trait":"Resolute","cls":"Assault","rarity":"Epic"},{"id":"scavenger","name":"Scavenger","tier":"D","trait":"Resolute","cls":"Recon","rarity":"Epic"},{"id":"sunstreaker","name":"Sunstreaker","tier":"D","trait":"Fearless","cls":"Recon","rarity":"Epic"},{"id":"scrapper","name":"Scrapper","tier":"D","trait":"Dynamic","cls":"Assault","rarity":"Epic"},{"id":"sideswipe","name":"Sideswipe","tier":"D","trait":"Resourceful","cls":"Recon","rarity":"Epic"}]</script>
+<script id="av" type="application/json">{"jetfire":"/img/jetfire.webp","grimlock":"/img/grimlock.webp","hook":"/img/hook.webp","optimus-prime":"/img/optimus-prime.webp","hound":"/img/hound.webp","prowl":"/img/prowl.webp","dead-end":"/img/dead-end.webp","skywarp":"/img/skywarp.webp","bluestreak":"/img/bluestreak.webp","mirage":"/img/mirage.webp","megatron":"/img/megatron.webp","soundwave":"/img/soundwave.webp","ratchet":"/img/ratchet.webp","wheeljack":"/img/wheeljack.webp","thundercracker":"/img/thundercracker.webp","first-aid":"/img/first-aid.webp","starscream":"/img/starscream.webp","ironhide":"/img/ironhide.webp","motormaster":"/img/motormaster.webp","wildrider":"/img/wildrider.webp","jazz":"/img/jazz.webp","bumblebee":"/img/bumblebee.webp","drag-strip":"/img/drag-strip.webp","sludge":"/img/sludge.webp","trailbreaker":"/img/trailbreaker.webp","cliffjumper":"/img/cliffjumper.webp","swoop":"/img/swoop.webp","snarl":"/img/snarl.webp","huffer":"/img/huffer.webp","shrapnel":"/img/shrapnel.webp","bonecrusher":"/img/bonecrusher.webp","long-haul":"/img/long-haul.webp","breakdown":"/img/breakdown.webp","mixmaster":"/img/mixmaster.webp","scavenger":"/img/scavenger.webp","sunstreaker":"/img/sunstreaker.webp","scrapper":"/img/scrapper.webp","sideswipe":"/img/sideswipe.webp"}</script>
+<script>
+{
+const BOTS=JSON.parse(document.getElementById('bots').textContent);
+const AV=JSON.parse(document.getElementById('av').textContent);
+const BY={};for(const b of BOTS)BY[b.id]=b;
+/* ORDER is the share-code index: append new bots at the end, never reorder */
+const ORDER=["hook","grimlock","jetfire","optimus-prime","ratchet","prowl","dead-end","bluestreak","megatron","first-aid","thundercracker","hound","starscream","soundwave","skywarp","breakdown","snarl","jazz","ironhide","bumblebee","sludge","wheeljack","trailbreaker","swoop","huffer","motormaster","long-haul","mixmaster","scrapper","drag-strip","wildrider","bonecrusher","cliffjumper","shrapnel","sunstreaker","sideswipe","scavenger","mirage"];
+const PAGE=location.origin+location.pathname;
+const RC={Myth:'var(--myth)',Legendary:'var(--leg)',Epic:'var(--epic)'};
+const RCHEX={Myth:'#ff4d5e',Legendary:'#ffc93d',Epic:'#b57bff'};
+const TRAITS=['Fearless','Resolute','Dynamic','Resourceful','Inspiring'];
+const TRC={Fearless:'#4da3ff',Resolute:'#c3cbe0',Dynamic:'#ff9a3c',Resourceful:'#4fd18b',Inspiring:'#ffe34d'};
+const CLASSES=['Vanguard','Assault','Firepower','Recon','Support'];
+const PAL=['#ff4d5e','#ff9a3c','#ffe34d','#b9ff3a','#5fe6ff','#4da3ff','#b57bff','#ff7ad9','#c3cbe0'];
+const LINKS=[{ids:['hound','ratchet','prowl'],eff:'Hit and Dodge +5% / +10% / +15% at Link Power Lv.10 / 20 / 30'},{ids:['ratchet','swoop'],eff:'All damage taken -3% / -6% / -9% at Link Power Lv.10 / 20 / 30'}];
+const K_TL='tew-tiermaker-v1',K_TM='tew-team-v1',K_MODE='tew-mode';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let uid=1;const nid=()=>'t'+Date.now().toString(36)+(uid++);
+function preset(){const L=['SS','S','A','B','C','D'];return{title:'My Eternal War Tier List',names:true,tiers:L.map((l,i)=>({id:nid(),label:l,color:PAL[i],items:BOTS.filter(b=>b.tier===l).map(b=>b.id)}))}}
+function blankTeam(){return{name:'My Eternal War Team',slots:[null,null,null,null,null]}}
+function loadJSON(k){try{const r=ls.get(k);return r?JSON.parse(r):null}catch(e){return null}}
+let st=loadJSON(K_TL);if(!st||!Array.isArray(st.tiers))st=preset();
+for(const t of st.tiers)t.items=t.items.filter(id=>BY[id]);
+let team=loadJSON(K_TM);if(!team||!Array.isArray(team.slots)||team.slots.length!==5)team=blankTeam();
+team.slots=team.slots.map(id=>BY[id]?id:null);
+let mode=ls.get(K_MODE)==='tm'?'tm':'tl';
+let viewing=null; /* 'tl' or 'tm' while looking at a shared code */
+const undo=[];let sel=null,editing=false,q='',tq='',tf=null,selSlot=null;
+const save=()=>{if(viewing!=='tl')ls.set(K_TL,JSON.stringify(st))};
+const saveT=()=>{if(viewing!=='tm')ls.set(K_TM,JSON.stringify(team))};
+const snap=()=>{undo.push(JSON.stringify(st));if(undo.length>60)undo.shift();document.getElementById('undo').disabled=false};
+const placed=()=>new Set(st.tiers.flatMap(t=>t.items));
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)}
+
+/* ---------- share codes: bytes -> base32 (0-9 a-v), only letters and digits so they work in a link ---------- */
+const A32='0123456789abcdefghijklmnopqrstuv';
+function b32(u){let out='',buf=0,bits=0;for(const x of u){buf=(buf<<8)|x;bits+=8;while(bits>=5){out+=A32[(buf>>(bits-5))&31];bits-=5}buf&=255}if(bits>0)out+=A32[(buf<<(5-bits))&31];return out}
+function unb32(s){const out=[];let buf=0,bits=0;for(const ch of s){const v=A32.indexOf(ch);if(v<0)throw 0;buf=(buf<<5)|v;bits+=5;if(bits>=8){out.push((buf>>(bits-8))&255);bits-=8}buf&=255}return out}
+const enc=new TextEncoder(),dec=new TextDecoder();
+function putStr(a,s,max){let str=String(s||'');let u=enc.encode(str);while(u.length>max){str=[...str].slice(0,-1).join('');u=enc.encode(str)}a.push(u.length,...u)}
+function getStr(r){const n=r.u[r.i++];const s=dec.decode(new Uint8Array(r.u.slice(r.i,r.i+n)));r.i+=n;if(r.i>r.u.length)throw 0;return s}
+function encTL(s){const a=[1,s.names?1:0];putStr(a,s.title,90);a.push(s.tiers.length);for(const t of s.tiers){putStr(a,t.label,30);a.push(Math.max(0,PAL.indexOf(t.color)));const ids=t.items.map(id=>ORDER.indexOf(id)).filter(i=>i>=0);a.push(ids.length,...ids)}return'tl-'+b32(a)}
+function encTM(t){const a=[1];putStr(a,t.name,90);for(const id of t.slots)a.push(id?ORDER.indexOf(id)+1:0);return'tm-'+b32(a)}
+function parseCode(raw){
+  const m=String(raw||'').trim().toLowerCase().match(/(tl|tm)-([0-9a-v]+)/);if(!m)return null;
+  try{const r={u:unb32(m[2]),i:0};if(r.u[r.i++]!==1)return null;
+    if(m[1]==='tl'){const names=!!r.u[r.i++];const title=getStr(r);const n=r.u[r.i++];if(!(n>=1&&n<=20))return null;const tiers=[];const seen=new Set();
+      for(let k=0;k<n;k++){const label=getStr(r);const color=PAL[r.u[r.i++]]||PAL[k%PAL.length];const c=r.u[r.i++];const items=[];for(let j=0;j<c;j++){const id=ORDER[r.u[r.i++]];if(id&&BY[id]&&!seen.has(id)){seen.add(id);items.push(id)}}if(r.i>r.u.length)return null;tiers.push({id:nid(),label,color,items})}
+      return{kind:'tl',data:{title,names,tiers}}}
+    const name=getStr(r);const slots=[];for(let k=0;k<5;k++){const v=r.u[r.i++];const id=v?ORDER[v-1]:null;slots.push(id&&BY[id]&&!slots.includes(id)?id:null)}if(r.i>r.u.length)return null;return{kind:'tm',data:{name,slots}}
+  }catch(e){return null}
+}
+function openShared(p,fromLink){
+  if(p.kind==='tl'){st=p.data;viewing='tl';mode='tl';undo.length=0;document.getElementById('undo').disabled=true}
+  else{team=p.data;viewing='tm';mode='tm'}
+  sel=null;selSlot=null;renderAll();
+  if(!fromLink)toast('Shared '+(p.kind==='tl'?'tier list':'team')+' loaded.');
+}
+function leaveShared(keep){
+  const k=viewing;viewing=null;
+  if(keep){if(k==='tl')save();else saveT();toast('Saved as your own.')}
+  else{if(k==='tl'){st=loadJSON(K_TL)||preset();undo.length=0;document.getElementById('undo').disabled=true}else{team=loadJSON(K_TM)||blankTeam()}}
+  try{if(/^#(tl|tm)-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  renderAll();
+}
+document.getElementById('bkeep').addEventListener('click',()=>leaveShared(true));
+document.getElementById('bback').addEventListener('click',()=>leaveShared(false));
+function shareModal(kind){
+  const code=kind==='tl'?encTL(st):encTM(team),link=PAGE+'#'+code;
+  openModal(`<h3>Share your ${kind==='tl'?'tier list':'team'}</h3><p>Send the code or the link. Anyone who opens the link, or pastes the code here, sees exactly what you made.</p><textarea class="code" id="mcode" readonly>${esc(code)}</textarea><div class="mrow"><button class="btn pri" id="ccode">Copy code</button><button class="btn" id="clink">Copy link</button></div><h4>Open someone else's code</h4><textarea class="code" id="incode" placeholder="Paste a code or a link here" spellcheck="false"></textarea><div class="err" id="inerr"></div><div class="mrow"><button class="btn yel" id="load">Open code</button><button class="btn" data-close>Close</button></div>`);
+  const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){const ta=document.getElementById('mcode');ta.value=t;ta.focus();ta.select();toast('Selected. Press Ctrl+C or Cmd+C to copy.')}};
+  document.getElementById('ccode').onclick=()=>cp(code,'Code copied.');
+  document.getElementById('clink').onclick=()=>cp(link,'Link copied.');
+  document.getElementById('load').onclick=()=>{const p=parseCode(document.getElementById('incode').value);if(!p){document.getElementById('inerr').textContent='That code does not look right. Paste the whole code or link.';return}closeModal();openShared(p,false)};
+}
+document.getElementById('share').addEventListener('click',()=>shareModal('tl'));
+document.getElementById('tshare').addEventListener('click',()=>shareModal('tm'));
+
+/* ---------- tabs + banner ---------- */
+function renderAll(){
+  document.getElementById('v-tl').hidden=mode!=='tl';document.getElementById('v-tm').hidden=mode!=='tm';
+  document.getElementById('tab-tl').setAttribute('aria-selected',mode==='tl');document.getElementById('tab-tm').setAttribute('aria-selected',mode==='tm');
+  const bn=document.getElementById('banner');bn.classList.toggle('on',!!viewing&&viewing===mode);
+  document.getElementById('btext').textContent=viewing==='tl'?'You are viewing a shared tier list. Your own board is safe until you save this one.':'You are viewing a shared team. Your own team is safe until you save this one.';
+  document.querySelectorAll('.nl a[data-m]').forEach(a=>a.setAttribute('aria-current',a.dataset.m===mode?'page':'false'));
+  if(mode==='tl')render();else renderTeam();
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;mode=t.dataset.mode;ls.set(K_MODE,mode);sel=null;selSlot=null;try{const nh=mode==='tm'?'#team':'#tiers';if(location.hash!==nh)history.pushState(null,'',location.pathname+nh)}catch(e){}renderAll()});
+
+/* ---------- tier list ---------- */
+function tileHTML(id,extra){const b=BY[id],a=AV[id];return`<button class="tile${sel===id?' sel':''}${extra||''}" data-id="${id}" style="--rc:${RC[b.rarity]}" aria-label="${esc(b.name)}, ${b.rarity}" title="${esc(b.name)}">${a?`<img src="${a}" alt="" draggable="false">`:`<span class="tx">${esc(b.name)}</span>`}<span class="nm">${esc(b.name)}</span></button>`}
+function labSize(l){const n=[...l].length;return n<=2?'':n<=4?'font-size:26px':n<=7?'font-size:18px':'font-size:14px'}
+function render(){
+  document.body.classList.toggle('nonames',!st.names);document.body.classList.toggle('editing',editing);document.body.classList.toggle('sel-on',!!sel);
+  const ti=document.getElementById('title');if(document.activeElement!==ti)ti.value=st.title;
+  document.getElementById('names').setAttribute('aria-pressed',st.names);document.getElementById('edit').setAttribute('aria-pressed',editing);
+  document.getElementById('board').innerHTML=st.tiers.map((t,i)=>`<div class="row" data-tier="${t.id}"><div class="lab" style="background:${t.color}"><input id="lab-${t.id}" data-tier="${t.id}" value="${esc(t.label)}" maxlength="14" aria-label="Tier ${i+1} name" style="${labSize(t.label)}" spellcheck="false"></div><div class="items" data-zone="${t.id}">${t.items.map(id=>tileHTML(id)).join('')}</div><div class="ctl"><button class="ib" data-act="color" data-tier="${t.id}" aria-label="Change colour"><span class="sw" style="background:${t.color}"></span></button><button class="ib" data-act="up" data-tier="${t.id}" aria-label="Move tier up" ${i===0?'disabled':''}>▲</button><button class="ib" data-act="down" data-tier="${t.id}" aria-label="Move tier down" ${i===st.tiers.length-1?'disabled':''}>▼</button><button class="ib" data-act="del" data-tier="${t.id}" aria-label="Delete tier">✕</button></div></div>`).join('')+(editing?`<div class="row" style="grid-template-columns:1fr;min-height:0"><button class="btn" data-act="add" style="margin:8px;justify-self:start">+ Add tier</button></div>`:'');
+  const P=placed(),pool=BOTS.filter(b=>!P.has(b.id)),qq=q.trim().toLowerCase(),vis=pool.filter(b=>!qq||b.name.toLowerCase().includes(qq));
+  document.getElementById('pool').innerHTML=vis.length?vis.map(b=>tileHTML(b.id)).join(''):`<div class="empty">${pool.length?'No bot matches that name.':'Every bot is ranked. Drag one back here to unrank it.'}</div>`;
+  document.getElementById('pct').textContent=`${pool.length} unranked of ${BOTS.length}`;
+  renderMove();
+}
+function renderMove(){
+  const mv=document.getElementById('mv'),box=document.getElementById('mvi');
+  if(!sel||mode!=='tl'){mv.classList.remove('on');return}
+  const b=BY[sel];mv.classList.add('on');
+  box.innerHTML=`<span class="who" style="--rc:${RC[b.rarity]}">${AV[sel]?`<img src="${AV[sel]}" alt="">`:''}Move ${esc(b.name)} to</span>${st.tiers.map((t,i)=>`<button class="tb" data-to="${t.id}" style="background:${t.color}">${esc(t.label)||i+1}</button>`).join('')}<button class="btn" data-to="pool">Unrank</button><button class="btn" data-to="cancel">Cancel</button>`;
+}
+function move(id,zone,idx){
+  snap();for(const t of st.tiers){const k=t.items.indexOf(id);if(k>-1)t.items.splice(k,1)}
+  if(zone!=='pool'){const t=st.tiers.find(t=>t.id===zone);if(t){if(idx==null||idx<0||idx>t.items.length)t.items.push(id);else t.items.splice(idx,0,id)}}
+  save();render();
+}
+let justDragged=false;
+document.getElementById('v-tl').addEventListener('click',e=>{
+  if(justDragged){justDragged=false;return}
+  const tile=e.target.closest('.tile');if(tile){sel=sel===tile.dataset.id?null:tile.dataset.id;render();return}
+  const zone=e.target.closest('[data-zone]');if(zone&&sel){const id=sel;sel=null;move(id,zone.dataset.zone,null);return}
+  const act=e.target.closest('[data-act]');
+  if(act){const a=act.dataset.act,i=st.tiers.findIndex(t=>t.id===act.dataset.tier);snap();
+    if(a==='add')st.tiers.push({id:nid(),label:String.fromCharCode(65+Math.min(st.tiers.length,25)),color:PAL[st.tiers.length%PAL.length],items:[]});
+    if(a==='color'){const t=st.tiers[i];t.color=PAL[(PAL.indexOf(t.color)+1)%PAL.length]}
+    if(a==='up'&&i>0)[st.tiers[i-1],st.tiers[i]]=[st.tiers[i],st.tiers[i-1]];
+    if(a==='down'&&i<st.tiers.length-1)[st.tiers[i+1],st.tiers[i]]=[st.tiers[i],st.tiers[i+1]];
+    if(a==='del'){if(st.tiers.length<=1){undo.pop();toast('Keep at least one tier.');return}st.tiers.splice(i,1)}
+    save();render()}
+});
+document.getElementById('mv').addEventListener('click',e=>{const to=e.target.closest('[data-to]');if(!to)return;const v=to.dataset.to,id=sel;sel=null;if(v==='cancel'){render();return}move(id,v,null)});
+document.getElementById('board').addEventListener('input',e=>{const inp=e.target.closest('.lab input');if(!inp)return;const t=st.tiers.find(t=>t.id===inp.dataset.tier);t.label=inp.value;inp.style.cssText=labSize(inp.value);save()});
+document.getElementById('board').addEventListener('change',e=>{if(e.target.closest('.lab input'))renderMove()});
+document.getElementById('title').addEventListener('input',e=>{st.title=e.target.value;save()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
+document.getElementById('names').addEventListener('click',()=>{st.names=!st.names;save();render()});
+document.getElementById('edit').addEventListener('click',()=>{editing=!editing;render()});
+document.getElementById('undo').addEventListener('click',doUndo);
+function doUndo(){if(!undo.length)return;st=JSON.parse(undo.pop());sel=null;save();render();document.getElementById('undo').disabled=!undo.length}
+document.getElementById('preset').addEventListener('click',()=>{snap();const n=st.names;st=preset();st.names=n;sel=null;save();render();toast('Loaded the ChronoMirage tier list. Undo to go back.')});
+document.getElementById('clear').addEventListener('click',()=>{snap();const s=preset();s.title=st.title;s.names=st.names;s.tiers.forEach(t=>t.items=[]);st=s;sel=null;save();render();toast('Board cleared. Undo to go back.')});
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
+  if(mode!=='tl')return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('input')){e.preventDefault();doUndo();return}
+  if(!sel||e.target.closest('input'))return;
+  if(e.key==='Escape'){sel=null;render();return}
+  if(e.key==='0'||e.key==='Backspace'||e.key==='Delete'){const id=sel;sel=null;move(id,'pool',null);return}
+  const n=parseInt(e.key,10);if(n>=1&&n<=st.tiers.length){const id=sel;sel=null;move(id,st.tiers[n-1].id,null);setTimeout(()=>document.querySelector(`#v-tl .tile[data-id="${id}"]`)?.focus(),0)}
+});
+let dr=null,ph=null,ghost=null,lastOver=null;
+document.getElementById('v-tl').addEventListener('pointerdown',e=>{const tile=e.target.closest('.tile');if(!tile||e.pointerType==='touch'||e.button!==0)return;dr={id:tile.dataset.id,el:tile,x:e.clientX,y:e.clientY,on:false,zone:null,idx:null}});
+function slot(zone,x,y){const ts=[...zone.querySelectorAll('.tile:not(.dragging)')];for(let i=0;i<ts.length;i++){const r=ts[i].getBoundingClientRect();if(y<r.top||(y<=r.bottom&&x<r.left+r.width/2))return{i,before:ts[i]}}return{i:ts.length,before:null}}
+window.addEventListener('pointermove',e=>{
+  if(!dr)return;
+  if(!dr.on){if(Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<6)return;dr.on=true;sel=null;document.getElementById('mv').classList.remove('on');document.querySelectorAll('.tile.sel').forEach(t=>t.classList.remove('sel'));
+    const r=dr.el.getBoundingClientRect();dr.ox=dr.x-r.left;dr.oy=dr.y-r.top;ghost=dr.el.cloneNode(true);ghost.classList.add('ghost');ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';document.body.appendChild(ghost);dr.el.classList.add('dragging');ph=document.createElement('div');ph.className='ph'}
+  ghost.style.transform=`translate(${e.clientX-dr.ox}px,${e.clientY-dr.oy}px) rotate(-3deg)`;
+  const under=document.elementFromPoint(e.clientX,e.clientY),zone=under&&under.closest('#v-tl [data-zone]');
+  if(lastOver&&lastOver!==zone)lastOver.classList.remove('over');
+  if(!zone){ph.remove();dr.zone=null;lastOver=null;return}
+  zone.classList.add('over');lastOver=zone;dr.zone=zone.dataset.zone;
+  if(dr.zone==='pool'){ph.remove();dr.idx=null;return}
+  const s=slot(zone,e.clientX,e.clientY);dr.idx=s.i;if(s.before)zone.insertBefore(ph,s.before);else zone.appendChild(ph);
+});
+function endDrag(ok){if(!dr)return;const d=dr;dr=null;if(!d.on)return;justDragged=true;setTimeout(()=>justDragged=false,50);ghost&&ghost.remove();ph&&ph.remove();lastOver&&lastOver.classList.remove('over');lastOver=null;d.el.classList.remove('dragging');if(ok&&d.zone)move(d.id,d.zone,d.idx)}
+window.addEventListener('pointerup',()=>endDrag(true));
+window.addEventListener('pointercancel',()=>endDrag(false));
+function asText(){return st.title+'\n'+st.tiers.map(t=>`${t.label||'?'}: ${t.items.map(id=>BY[id].name).join(', ')||'-'}`).join('\n')+'\n\nOpen it: '+PAGE+'#'+encTL(st)}
+document.getElementById('copy').addEventListener('click',async()=>{const t=asText();try{await navigator.clipboard.writeText(t);toast('Tier list copied as text, with a link.')}catch(e){openModal(`<h3>Copy your tier list</h3><textarea id="ta" readonly style="height:220px">${esc(t)}</textarea><div class="mrow"><button class="btn" data-close>Close</button></div>`);document.getElementById('ta').select()}});
+
+/* ---------- team builder ---------- */
+function traitBonus(ids){
+  const list=ids.map(id=>BY[id].trait),n=list.length;if(n<3)return null;
+  const base={};for(const t of list)if(t!=='Inspiring')base[t]=(base[t]||0)+1;
+  const insp=list.filter(t=>t==='Inspiring').length;let best=null;
+  const evalc=c=>{const a=Object.values(c).filter(v=>v>0).sort((x,y)=>y-x);let r=null;
+    if(n===5&&a[0]===5)r={a:25,h:25,name:'5 of the same Trait'};
+    else if(n===5&&a.length===5)r={a:20,h:20,name:'5 different Traits'};
+    else if(a[0]>=4)r={a:15,h:20,name:'4 of the same Trait'};
+    else if(a[0]===3&&a[1]===2)r={a:15,h:15,name:'3 of one Trait + 2 of another'};
+    else if(a[0]>=3)r={a:10,h:10,name:'3 of the same Trait'};
+    if(r&&(!best||r.a>best.a||(r.a===best.a&&r.h>best.h)))best=r};
+  const rec=(k,c)=>{if(k===insp){evalc(c);return}for(const t of TRAITS){const d={...c};d[t]=(d[t]||0)+1;rec(k+1,d)}};
+  rec(0,base);return best;
+}
+function renderTeam(){
+  const nm=document.getElementById('tmname');if(document.activeElement!==nm)nm.value=team.name;
+  const slotHTML=i=>{const id=team.slots[i],lab=`Position ${i+1} (${i<2?'front':'back'} row)`;
+    if(!id)return`<button class="slot${selSlot===i?' sel':''}" data-slot="${i}" aria-label="${lab}, empty"><span class="ph3">${i+1}</span><span class="sn" style="color:var(--soft)">${i<2?'Front':'Back'}</span><span class="sm">&nbsp;</span></button>`;
+    const b=BY[id];return`<div style="position:relative"><button class="slot full${selSlot===i?' sel':''}" data-slot="${i}" style="--rc:${RC[b.rarity]}" aria-label="${lab}: ${esc(b.name)}"><span class="pn">${i+1}</span>${AV[id]?`<img src="${AV[id]}" alt="" draggable="false">`:''}<span class="sn">${esc(b.name)}</span><span class="sm"><i class="dot" style="background:${TRC[b.trait]}"></i>${b.trait} · ${b.cls}</span></button><button class="x" data-rm="${i}" aria-label="Remove ${esc(b.name)}">✕</button></div>`};
+  document.getElementById('form').innerHTML=`<p class="lt">Front row</p><div class="lane">${[1,0].map(slotHTML).join('')}</div><p class="lt" style="margin-top:14px">Back row</p><div class="lane">${[4,3,2].map(slotHTML).join('')}</div>`;
+  const ids=team.slots.filter(Boolean),bonus=traitBonus(ids);
+  const cnt=(key,vals)=>vals.map(v=>[v,ids.filter(id=>BY[id][key]===v).length]);
+  const bars=(rows,col)=>rows.map(([v,c])=>`<div class="br"><span>${v}</span><span><i style="--c:${col(v)};width:${c*20}%"></i></span><em>${c}</em></div>`).join('');
+  const links=LINKS.filter(l=>l.ids.every(id=>ids.includes(id)));
+  const near=LINKS.filter(l=>!links.includes(l)&&l.ids.filter(id=>ids.includes(id)).length>=l.ids.length-1&&ids.length<5).map(l=>l.ids.find(id=>!ids.includes(id)));
+  document.getElementById('sum').innerHTML=`<div><p class="sumh">Trait bonus</p>${bonus?`<div class="big"><b>ATK +${bonus.a}%</b><b>HP +${bonus.h}%</b></div><span class="note">${bonus.name}${ids.some(id=>BY[id].trait==='Inspiring')?' · Inspiring counted as the best Trait for this team':''}</span>`:`<div class="big"><b style="color:var(--soft)">No bonus yet</b></div><span class="note">${ids.length<3?'Add at least 3 bots.':'Needs 3 of one Trait, or 5 different Traits.'}</span>`}</div>
+<div><p class="sumh">Traits</p><div class="bars">${bars(cnt('trait',TRAITS),v=>TRC[v])}</div></div>
+<div><p class="sumh">Classes</p><div class="bars">${bars(cnt('cls',CLASSES),()=> 'var(--cyan)')}</div></div>
+<div><p class="sumh">Links</p><div class="lk">${links.length?links.map(l=>`<div><b>${l.ids.map(id=>esc(BY[id].name)).join(' + ')}</b>: ${l.eff}</div>`).join(''):'<span class="note">No recorded Link in this team.</span>'}${near.length?`<div class="note">Add ${near.map(id=>esc(BY[id].name)).join(' or ')} to complete a Link.</div>`:''}</div></div>`;
+  const qq=tq.trim().toLowerCase(),vis=BOTS.filter(b=>(!tf||b.trait===tf)&&(!qq||b.name.toLowerCase().includes(qq)));
+  document.getElementById('tpool').innerHTML=vis.length?vis.map(b=>tileHTML(b.id,team.slots.includes(b.id)?' used':'')).join(''):'<div class="empty">No bot matches.</div>';
+  document.getElementById('tchips').innerHTML=['All',...TRAITS].map(t=>`<button class="chip" data-tf="${t}" aria-pressed="${(t==='All'&&!tf)||tf===t}">${t!=='All'?`<i class="dot" style="background:${TRC[t]}"></i>`:''}${t}</button>`).join('');
+}
+document.getElementById('v-tm').addEventListener('click',e=>{
+  const rm=e.target.closest('[data-rm]');if(rm){team.slots[+rm.dataset.rm]=null;selSlot=null;saveT();renderTeam();return}
+  const s=e.target.closest('[data-slot]');
+  if(s){const i=+s.dataset.slot;if(selSlot===i)selSlot=null;else if(selSlot!=null){[team.slots[selSlot],team.slots[i]]=[team.slots[i],team.slots[selSlot]];selSlot=null;saveT()}else selSlot=i;renderTeam();return}
+  const ch=e.target.closest('[data-tf]');if(ch){tf=ch.dataset.tf==='All'?null:ch.dataset.tf;renderTeam();return}
+  const tile=e.target.closest('.tile');if(tile){const id=tile.dataset.id,at=team.slots.indexOf(id);
+    if(at>-1){if(selSlot!=null&&selSlot!==at){[team.slots[selSlot],team.slots[at]]=[team.slots[at],team.slots[selSlot]];selSlot=null;saveT()}else toast(BY[id].name+' is already in the team.');renderTeam();return}
+    let i=selSlot!=null?selSlot:team.slots.indexOf(null);if(i<0){toast('Team is full. Tap a spot first to replace that bot.');return}
+    team.slots[i]=id;selSlot=null;saveT();renderTeam()}
+});
+document.getElementById('tmname').addEventListener('input',e=>{team.name=e.target.value;saveT()});
+document.getElementById('tq').addEventListener('input',e=>{tq=e.target.value;renderTeam()});
+document.getElementById('tclear').addEventListener('click',()=>{team.slots=[null,null,null,null,null];selSlot=null;saveT();renderTeam()});
+
+/* ---------- modal ---------- */
+function openModal(h,wide){const m=document.getElementById('modal'),b=document.getElementById('mbox');b.className='mbox'+(wide?' wide':'');b.innerHTML=h;m.classList.add('on')}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()});
+
+/* ---------- images ---------- */
+const IMG={};const imgLoad=Promise.all(Object.entries(AV).map(([k,src])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r()};i.onerror=r;i.src=src})));
+function fit(x,text,max,size,weight,style){let s=size;do{x.font=`${style||''} ${weight} ${s}px Montserrat, sans-serif`;if(x.measureText(text).width<=max)break;s--}while(s>9);return s}
+async function fonts(){await imgLoad;try{await document.fonts.load('italic 900 40px Montserrat');await document.fonts.load('800 14px Montserrat')}catch(e){}}
+function portrait(x,id,cx,cy,T,names){const b=BY[id];if(IMG[id])x.drawImage(IMG[id],cx,cy,T,T);else{x.fillStyle=RCHEX[b.rarity]+'55';x.fillRect(cx,cy,T,T)}x.strokeStyle=RCHEX[b.rarity];x.lineWidth=4;x.strokeRect(cx+2,cy+2,T-4,T-4);if(names){x.fillStyle='rgba(5,8,18,.8)';x.fillRect(cx+4,cy+T-26,T-8,22);x.fillStyle='#fff';x.textAlign='center';fit(x,b.name,T-14,14,800);x.fillText(b.name,cx+T/2,cy+T-15);x.textAlign='left'}}
+async function drawTL(){
+  await fonts();const W=1600,LAB=170,T=118,G=6,P=10,cols=Math.floor((W-40-LAB-P*2+G)/(T+G));
+  const hs=st.tiers.map(t=>Math.max(1,Math.ceil(t.items.length/cols))*(T+G)-G+P*2),HEAD=110,FOOT=58,H=HEAD+hs.reduce((a,b)=>a+b+3,0)+FOOT;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.textBaseline='middle';
+  x.fillStyle='#111214';x.fillRect(0,0,W,H);x.fillStyle='#eef3ff';fit(x,st.title||'Tier list',W-60,52,900,'italic');x.fillText(st.title||'Tier list',30,HEAD/2);
+  let y=HEAD;st.tiers.forEach((t,ri)=>{const h=hs[ri];x.fillStyle=t.color;x.fillRect(20,y,LAB,h);x.fillStyle='#1a2036';x.fillRect(20+LAB,y,W-40-LAB,h);
+    x.fillStyle='#06122e';x.textAlign='center';const lab=t.label||'';fit(x,lab,LAB-20,lab.length<=2?64:40,900,'italic');x.fillText(lab,20+LAB/2,y+h/2);x.textAlign='left';
+    t.items.forEach((id,k)=>portrait(x,id,20+LAB+P+(k%cols)*(T+G),y+P+Math.floor(k/cols)*(T+G),T,st.names));y+=h+3});
+  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat, sans-serif';x.fillText('Made with the ChronoMirage Eternal War tier maker · youtube.com/@chronomirageYT',30,H-FOOT/2);return c}
+async function drawTM(){
+  await fonts();const W=1400,H=820,T=210,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.textBaseline='middle';
+  const g=x.createRadialGradient(W/2,0,40,W/2,0,700);g.addColorStop(0,'#1d2a55');g.addColorStop(1,'#111214');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#eef3ff';fit(x,team.name||'Team',W-60,48,900,'italic');x.fillText(team.name||'Team',30,56);
+  const ids=team.slots.filter(Boolean),b=traitBonus(ids);x.fillStyle='#b9ff3a';x.font='italic 900 30px Montserrat, sans-serif';x.fillText(b?`ATK +${b.a}%   HP +${b.h}%`:'No Trait bonus',30,108);
+  if(b){x.fillStyle='#a3b0cf';x.font='700 18px Montserrat, sans-serif';x.fillText(b.name,30,140)}
+  const rowY=[200,500],cell=(n,i)=>W/2-(n*T+(n-1)*24)/2+i*(T+24);
+  x.fillStyle='#a3b0cf';x.font='800 16px Montserrat, sans-serif';x.textAlign='center';x.fillText('FRONT ROW',W/2,rowY[0]-16);x.fillText('BACK ROW',W/2,rowY[1]-16);x.textAlign='left';
+  team.slots.forEach((id,i)=>{const r=i<2?0:1,k=i<2?1-i:4-i,n=i<2?2:3,cx=cell(n,k),cy=rowY[r];const num=()=>{x.save();x.fillStyle='rgba(5,8,18,.85)';x.fillRect(cx+T-48,cy+T-44,40,36);x.fillStyle='#5fe6ff';x.font='900 24px Montserrat, sans-serif';x.textAlign='center';x.fillText(String(i+1),cx+T-28,cy+T-25);x.restore()};
+    if(!id){x.strokeStyle='#2a3558';x.setLineDash([10,8]);x.lineWidth=3;x.strokeRect(cx,cy,T,T);x.setLineDash([]);x.save();x.fillStyle='rgba(95,230,255,.5)';x.font='italic 900 72px Montserrat, sans-serif';x.textAlign='center';x.fillText(String(i+1),cx+T/2,cy+T/2);x.restore();return}
+    portrait(x,id,cx,cy,T,false);num();const bt=BY[id];x.fillStyle='#fff';x.textAlign='center';fit(x,bt.name,T,20,800);x.fillText(bt.name,cx+T/2,cy+T+16);x.fillStyle=TRC[bt.trait];x.font='700 14px Montserrat, sans-serif';x.fillText(`${bt.trait} · ${bt.cls}`,cx+T/2,cy+T+38);x.textAlign='left'});
+  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat, sans-serif';x.fillText('Made with the ChronoMirage Eternal War team builder · youtube.com/@chronomirageYT',30,H-28);return c}
+async function exportImg(btn,draw,name){btn.disabled=true;try{const c=await draw();const fn=(name||'eternal-war').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'eternal-war';const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  const url=URL.createObjectURL(blob);
+  if(matchMedia('(pointer:coarse)').matches){openModal(`<h3>Your image</h3><p>Long-press the image to save it to your photos, or use Download.</p><img src="${url}" alt="Exported image"><div class="mrow"><a class="btn pri" href="${url}" download="${fn}.png" style="display:inline-flex;align-items:center;text-decoration:none">Download</a><button class="btn" data-close>Close</button></div>`,true);return}
+  const a=document.createElement('a');a.href=url;a.download=fn+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Image saved to your downloads.')}finally{btn.disabled=false}}
+document.getElementById('exp').addEventListener('click',e=>exportImg(e.currentTarget,drawTL,st.title));
+document.getElementById('texp').addEventListener('click',e=>exportImg(e.currentTarget,drawTM,team.name));
+
+/* ---------- team builder drag and drop ---------- */
+{
+const vtm=document.getElementById('v-tm');let td=null,suppress=0;
+const slotAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest('#form [data-slot]')};
+const inForm=(x,y)=>{const el=document.elementFromPoint(x,y);return !!(el&&el.closest('#form'))};
+function tdStart(src,x,y){
+  const fromSlot=src.dataset.slot!=null?+src.dataset.slot:null,id=fromSlot!=null?team.slots[fromSlot]:src.dataset.id;if(!id)return false;
+  const r=(fromSlot!=null?src.querySelector('img'):src).getBoundingClientRect(),sz=Math.min(r.width,96);
+  const g=document.createElement('div');g.className='tile ghost';g.style.cssText=`--rc:${RC[BY[id].rarity]};width:${sz}px;height:${sz}px`;g.innerHTML=AV[id]?`<img src="${AV[id]}" alt="">`:`<span class="tx">${esc(BY[id].name)}</span>`;document.body.appendChild(g);
+  td={id,fromSlot,g,sz,over:null,on:true};selSlot=null;document.querySelectorAll('#form .slot.sel').forEach(s=>s.classList.remove('sel'));
+  src.classList.add(fromSlot!=null?'lift':'dragging');td.src=src;document.body.classList.add('tmdrag');tdMove(x,y);if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}return true}
+function tdMove(x,y){if(!td)return;td.x=x;td.y=y;if(!td.raf)td.raf=requestAnimationFrame(tdScroll);td.g.style.transform=`translate(${x-td.sz/2}px,${y-td.sz/2}px) rotate(-3deg)`;
+  const s=slotAt(x,y);if(td.over&&td.over!==s)td.over.classList.remove('over');td.over=s;if(s)s.classList.add('over');
+  document.body.classList.toggle('tmrm',td.fromSlot!=null&&!s&&!inForm(x,y))}
+function tdEnd(x,y,ok){if(!td)return;const d=td;td=null;d.g.remove();d.src.classList.remove('lift','dragging');if(d.over)d.over.classList.remove('over');document.body.classList.remove('tmdrag','tmrm');suppress=Date.now();
+  if(!ok)return;const s=slotAt(x,y);
+  if(s){const i=+s.dataset.slot;if(d.fromSlot!=null){if(i!==d.fromSlot)[team.slots[i],team.slots[d.fromSlot]]=[team.slots[d.fromSlot],team.slots[i]]}
+    else{const at=team.slots.indexOf(d.id);if(at>-1&&at!==i){team.slots[at]=team.slots[i];team.slots[i]=d.id}else if(at<0)team.slots[i]=d.id}
+    saveT();renderTeam();return}
+  if(d.fromSlot!=null&&!inForm(x,y)){team.slots[d.fromSlot]=null;saveT();renderTeam();toast(BY[d.id].name+' removed from the team.')}}
+function tdScroll(){if(!td)return;td.raf=0;const e=70,y=td.y,v=y<e?-(e-y)/3:y>innerHeight-e?(y-(innerHeight-e))/3:0;if(v){scrollBy(0,v);const s=slotAt(td.x,td.y);if(td.over&&td.over!==s)td.over.classList.remove('over');td.over=s;if(s)s.classList.add('over');td.raf=requestAnimationFrame(tdScroll)}}
+const srcOf=e=>{if(e.target.closest('[data-rm]'))return null;const s=e.target.closest('#form .slot.full');if(s)return s;return e.target.closest('#tpool .tile')};
+/* mouse and pen */
+let pm=null;
+vtm.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;const src=srcOf(e);if(!src)return;pm={src,x:e.clientX,y:e.clientY}});
+window.addEventListener('pointermove',e=>{if(!pm)return;if(!td){if(Math.hypot(e.clientX-pm.x,e.clientY-pm.y)<6)return;if(!tdStart(pm.src,e.clientX,e.clientY)){pm=null;return}}tdMove(e.clientX,e.clientY)});
+window.addEventListener('pointerup',e=>{if(pm&&td)tdEnd(e.clientX,e.clientY,true);pm=null});
+window.addEventListener('pointercancel',()=>{if(pm&&td)tdEnd(0,0,false);pm=null});
+/* touch: hold for a moment, then drag */
+let tt=null;
+vtm.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const src=srcOf(e);if(!src)return;const t=e.touches[0];
+  tt={src,x:t.clientX,y:t.clientY,timer:setTimeout(()=>{if(tt&&tdStart(tt.src,tt.x,tt.y))tt.live=true},220)}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!tt)return;const t=e.touches[0];
+  if(!tt.live){if(Math.hypot(t.clientX-tt.x,t.clientY-tt.y)>8){clearTimeout(tt.timer);tt=null}else{tt.x=t.clientX;tt.y=t.clientY}return}
+  e.preventDefault();tt.x=t.clientX;tt.y=t.clientY;tdMove(t.clientX,t.clientY)},{passive:false});
+document.addEventListener('touchend',e=>{if(!tt)return;clearTimeout(tt.timer);if(tt.live){e.preventDefault();tdEnd(tt.x,tt.y,true)}tt=null},{passive:false});
+document.addEventListener('touchcancel',()=>{if(!tt)return;clearTimeout(tt.timer);if(tt.live)tdEnd(0,0,false);tt=null});
+vtm.addEventListener('contextmenu',e=>{if(e.target.closest('#form .slot,#tpool .tile'))e.preventDefault()});
+/* a drop is not also a tap */
+vtm.addEventListener('click',e=>{if(Date.now()-suppress<120){e.stopImmediatePropagation();e.preventDefault()}},true);
+}
+
+/* ---------- start ---------- */
+function fromHash(fromLink){const p=parseCode(location.hash.slice(1));if(p&&/^#(tl|tm)-/.test(location.hash))openShared(p,fromLink)}
+function navHash(){const h=location.hash;if(h!=='#team'&&h!=='#tiers')return false;mode=h==='#team'?'tm':'tl';ls.set(K_MODE,mode);sel=null;selSlot=null;return true}
+window.addEventListener('hashchange',()=>{if(navHash())renderAll();else fromHash(true)});
+navHash();renderAll();fromHash(true);
+}
+</script>
+</body>
+</html>

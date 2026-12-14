@@ -1,0 +1,411 @@
+#!/usr/bin/env python3
+"""Adds the Articles section and the Daily Checklist to the ChronoMirage site.
+
+Input : SITE = a copy of the live site (download https://tfew.pages.dev: /, /tier-maker/, /articles/..., /daily/,
+        /img/<id>.webp, favicon.svg, robots.txt)
+        articles/<slug>.md next to this script (body only, no title) for new or changed articles; an article
+        without a .md keeps the body of its page in SITE
+        daily.html template next to this script (optional; without it the page in SITE is kept)
+        The ARTICLES list below: add new articles at the top (newest first).
+Usage : python3 build.py <SITE>   (needs: pip install markdown)
+Output: written into SITE in place: articles/index.html, articles/<slug>/index.html, daily/index.html,
+        patched nav in the two existing pages, _headers.
+Re-running is safe.
+"""
+import html, json, os, re, sys
+import markdown
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'site')
+YT = 'https://www.youtube.com/@chronomirageYT'
+
+# newest first; `yt` = YouTube video id when known (then the video is embedded)
+ARTICLES = [
+    dict(slug='tier-list-december-2026', kind='Tier list', date='December 2026',
+         title='Transformers: Eternal War Tier List (December 2026)', h1='Eternal War <b>Tier&nbsp;List</b>, December&nbsp;2026',
+         desc='All 38 bots ranked from SS to D, with the reasoning behind every placement.',
+         bots=['jetfire', 'grimlock', 'hook', 'optimus-prime'], yt=None),
+    dict(slug='hound-guide', kind='Bot guide', date='December 2026',
+         title='Hound Guide: RNG Is at the Mercy of You', h1='Hound Guide: <b>RNG Is at the Mercy of You</b>',
+         desc='The Holo-Field, his Supercharge and Talent, and how he compares with Prowl.',
+         bots=['hound'], yt=None),
+    dict(slug='mirage-chaos-explained', kind='Bot guide', date='December 2026',
+         title='Is Mirage Good? Chaos Explained', h1='Is Mirage Good? <b>Chaos Explained</b>',
+         desc='What Chaos really does, two test results, and why he wants Bumblebee without Jazz.',
+         bots=['mirage'], yt=None),
+    dict(slug='dead-end-guide', kind='Bot guide', date='December 2026',
+         title='Dead End Guide: Three Rules for Picking His Teammates', h1='Dead End Guide: <b>Three Rules for Picking His Teammates</b>',
+         desc='No control Ultimates, cast often, cast at different times, and the bots that fit.',
+         bots=['dead-end'], yt=None),
+    dict(slug='motormaster', kind='Bot guide', date='December 2026',
+         title='I Severely Underestimated Motormaster', h1='I Severely Underestimated <b>Motormaster</b>',
+         desc='The wrong skill description, why Vanguards matter, and what he becomes at high stars.',
+         bots=['motormaster'], yt=None),
+    dict(slug='prowl-guide', kind='Bot guide', date='December 2026',
+         title='Prowl Guide: How Enemy Skills Fail 74% of the Time', h1='Prowl Guide: <b>How Enemy Skills Fail 74% of the Time</b>',
+         desc='Battle Analysis, the 74% math, and how to get his first Ultimate out early.',
+         bots=['prowl'], yt=None),
+    dict(slug='swoop-guide', kind='Bot guide', date='December 2026',
+         title='Swoop Guide: B Tier, Until 9/9 Talent', h1='Swoop Guide: <b>B Tier, Until 9/9 Talent</b>',
+         desc='His skills, why he is B tier, and what he turns into with all 9 exclusive calibrators.',
+         bots=['swoop'], yt=None),
+    dict(slug='optimus-prime-has-no-weakness', kind='Bot guide', date='November 2026',
+         title='Optimus Prime Has No Weakness', h1='Optimus Prime Has <b>No Weakness</b>',
+         desc="Why you can't burst him down or wear him down, and how to build him.",
+         bots=['optimus-prime'], yt=None),
+    dict(slug='thundercracker-guide', kind='Bot guide', date='November 2026',
+         title='Thundercracker Guide: The Best F2P Damage Dealer', h1='Thundercracker Guide: <b>The Best F2P Damage Dealer</b>',
+         desc='How Time Bombs work, why he needs Optimus Prime and Hook, and what to build on him.',
+         bots=['thundercracker'], yt=None),
+]
+
+TIERS = ['SS', 'S', 'A', 'B', 'C', 'D']
+TIERC = {'SS': '#ff4d5e', 'S': '#ff9a3c', 'A': '#ffe34d', 'B': '#b9ff3a', 'C': '#5fe6ff', 'D': '#4da3ff'}
+RARC = {'Myth': '#ff4d5e', 'Legendary': '#ffc93d', 'Epic': '#b57bff'}
+esc = html.escape
+SHY = {'Thundercracker': 'Thunder&shy;cracker', 'Motormaster': 'Motor&shy;master', 'Bonecrusher': 'Bone&shy;crusher',
+       'Trailbreaker': 'Trail&shy;breaker', 'Cliffjumper': 'Cliff&shy;jumper', 'Sunstreaker': 'Sun&shy;streaker'}
+
+
+def slug(s):
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+def read(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+def write(p, s):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(s)
+
+
+# ---------- bots (from the Bot Database page already in the site) ----------
+db = read(os.path.join(SITE, 'index.html'))
+D = json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>', db, re.S).group(1))
+BOTS = {slug(b[0]): dict(id=slug(b[0]), name=b[0], tier=b[1], trait=b[2], cls=b[3], rarity=b[4]) for b in D['B']}
+for a in ARTICLES:
+    for b in a['bots']:
+        assert b in BOTS and os.path.exists(os.path.join(SITE, 'img', b + '.webp')), b
+
+# ---------- shared pieces ----------
+LINKS = [('/', 'db', 'Bot Database'), ('/tier-maker/#tiers', 'tl', 'Tier Maker'), ('/tier-maker/#team', 'tm', 'Team Builder'),
+         ('/articles/', 'ar', 'Articles'), ('/daily/', 'dc', 'Daily Checklist')]
+
+
+def nav_links(cur):
+    out = []
+    for href, key, label in LINKS:
+        dm = f' data-m="{key}"' if key in ('db', 'tl', 'tm') else ''
+        ac = ' aria-current="page"' if key == cur else ''
+        out.append(f'<a href="{href}"{dm}{ac}>{label}</a>')
+    return ''.join(out)
+
+
+def nav(cur):
+    return ('<nav class="site" aria-label="Site"><div class="in"><div class="brand">'
+            '<a class="bt1" href="/">Transformers: <b>Eternal War</b></a>'
+            f'<a class="cm" href="{YT}" target="_blank" rel="noopener"><img src="/img/chronomirage.jpg" width="22" height="22" alt="">by <span>ChronoMirage</span></a></div>'
+            f'<div class="nl">{nav_links(cur)}</div>'
+            f'<a class="yt" href="{YT}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">'
+            '<rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#e62117"/></svg>'
+            '<span class="lbl">YouTube</span></a></div></nav>')
+
+
+NAV_WRAP = '@media(max-width:760px){.nl{flex-wrap:wrap;overflow:visible;row-gap:2px}}'
+NAV2 = ('/*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}'
+        '.site .bt1{font:italic 900 22px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}'
+        '.site .bt1 b{color:#ffe34d;font-weight:900}'
+        '.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,sans-serif}'
+        '.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}'
+        '.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}'
+        '.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}'
+        '@media(max-width:1180px){.site .bt1{font-size:19px}}'
+        '@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}')
+FAN = ' Fan site, not affiliated with Hasbro or the game\'s publisher.'
+NAV_CSS = """
+.site{position:relative;z-index:6;border-bottom:1.5px solid #2a3558;background:rgba(9,10,12,.92)}
+.site .in{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:6px 22px;min-height:62px}
+.brand{font:italic 900 21px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font:800 10.5px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5fe6ff;font-style:normal;margin-top:3px}
+.nl{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nl a{color:#a3b0cf;text-decoration:none;font:800 14px Montserrat,sans-serif;padding:9px 13px;border-radius:10px;white-space:nowrap}
+.nl a:hover{color:#eef3ff;background:rgba(95,230,255,.09)}
+.nl a[aria-current=page]{color:#06122e;background:#5fe6ff}
+.nl a:focus-visible,.brand:focus-visible,.site .yt:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}
+.site .yt{height:40px;padding:0 14px 0 10px;font:800 13.5px Montserrat,sans-serif;border-radius:10px;display:inline-flex;align-items:center;gap:8px;background:#e62117;color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+.site .yt:hover{background:#ff2a1f}
+.site .yt svg{width:22px;height:22px}
+@media(max-width:760px){.site .in{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:8px 12px}.nl{order:3;flex-basis:100%;margin:0 -4px}.brand{flex:1}.site .yt .lbl{display:none}.site .yt{padding:0 9px}}
+""" + NAV_WRAP + NAV2
+
+BASE_CSS = """
+:root{color-scheme:dark;--deep:#111214;--plate:#12172a;--plate2:#171d35;--line:#2a3558;--ink:#eaf2ff;--soft:#a9b9dc;--cyan:#5fe6ff;--lime:#b9ff3a;--yel:#ffe34d;--red:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;background:var(--deep)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(95,230,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(95,230,255,.035) 1px,transparent 1px);background-size:60px 60px}
+a{color:var(--cyan);font-weight:700}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{position:relative;max-width:1400px;margin:0 auto;padding:0 max(3vw,16px)}
+h1{font:italic 900 clamp(28px,4.2vw,46px)/1.08 Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 b{color:var(--yel)}
+.sub{color:var(--soft);margin:10px 0 0;font-size:15px;max-width:70ch}
+footer{color:var(--soft);font-size:13px;padding:34px 0 30px}
+.tier{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;border-radius:7px;background:var(--c);color:#0b0e17;font:italic 900 14px/1 Montserrat,sans-serif;vertical-align:middle}
+.pt{border-radius:12px;border:2.5px solid var(--rc);background:#0b1024;display:block;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+"""
+
+ART_CSS = """
+.art{max-width:860px;margin:0 auto;padding:26px 0 0}
+.crumb{font:800 12.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.crumb a{color:var(--cyan);text-decoration:none}
+.ah{display:flex;gap:22px;align-items:center;margin:16px 0 0}
+.hero{display:flex;gap:8px;flex:none}
+.by{color:var(--soft);font-size:14.5px;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border:1.5px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;font:700 13.5px Montserrat,sans-serif}
+.toc a:hover{border-color:var(--cyan);color:var(--cyan)}
+.body{margin:22px 0 0;padding:clamp(18px,3.4vw,38px);background:var(--plate);border:1.5px solid var(--line);border-radius:16px;font-size:17px;line-height:1.72}
+.body>:first-child{margin-top:0}.body>:last-child{margin-bottom:0}
+.body p{margin:0 0 1.05em}
+.body>p:first-child{font-size:18.5px;color:#f4f8ff}
+.body h2{font:italic 900 clamp(23px,3vw,30px)/1.15 Montserrat,sans-serif;color:var(--yel);margin:1.9em 0 .6em;padding-top:.9em;border-top:1.5px solid var(--line);text-wrap:balance;scroll-margin-top:14px}
+.body h3{font:800 20px/1.25 Montserrat,sans-serif;color:var(--cyan);margin:1.7em 0 .5em;scroll-margin-top:14px}
+.body strong{color:#fff;font-weight:800}
+.body em{color:var(--soft)}
+.body ul,.body ol{margin:0 0 1.05em;padding-left:1.35em}
+.body li{margin:.35em 0}
+.body li::marker{color:var(--cyan);font-weight:800}
+.tw{overflow-x:auto;margin:0 0 1.2em;border:1.5px solid var(--line);border-radius:12px}
+.body table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:480px}
+.body th{text-align:left;font:800 12.5px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:#0c1124;padding:11px 14px}
+.body td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.body td:first-child{font-weight:800;color:#fff;white-space:nowrap}
+.formula{font:800 clamp(18px,2.6vw,24px)/1.4 Montserrat,sans-serif;color:var(--lime);text-align:center;background:#0c1124;border:1.5px solid var(--line);border-radius:12px;padding:16px 12px;font-variant-numeric:tabular-nums}
+.watch{margin:22px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;border:1.5px solid var(--line);border-radius:16px;background:var(--plate2)}
+.watch p{margin:0;flex:1 1 260px;color:var(--soft)}
+.watch p b{color:var(--ink);display:block;font-weight:800;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:11px;background:#e62117;color:#fff;font:800 14.5px Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ff2a1f}
+.btn.alt{background:transparent;border:1.5px solid var(--cyan);color:var(--cyan)}
+.btn.alt:hover{background:rgba(95,230,255,.1)}
+.video{margin:22px 0 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#000}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0}
+.pn a{display:block;padding:14px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--plate);text-decoration:none;color:var(--ink);font-weight:700;line-height:1.35}
+.pn a:hover{border-color:var(--cyan)}
+.pn small{display:block;font:800 11.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.pn .nx{text-align:right;grid-column:2}
+/* tier board */
+.tb{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 1.2em;background:#0c1124}
+.trw{display:flex;border-top:1.5px solid var(--line)}
+.trw:first-child{border-top:0}
+.tl{flex:none;width:64px;display:grid;place-items:center;background:var(--c);color:#0b0e17;font:italic 900 26px/1 Montserrat,sans-serif}
+.ti{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+.bt{width:78px;text-decoration:none;color:var(--ink);font:700 11px/1.2 Montserrat,sans-serif;text-align:center;border-radius:12px;overflow-wrap:anywhere}
+.bt img{width:78px;height:78px;margin-bottom:4px}
+.bt:hover img{box-shadow:0 0 0 3px rgba(95,230,255,.5)}
+.body h3.bh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--ink);font-size:21px;margin-top:1.9em}
+.bh .ps{display:flex;gap:6px}
+.bh img{width:52px;height:52px;border-radius:10px;border-width:2px}
+.bh .note{font:700 13.5px Montserrat,sans-serif;color:var(--soft)}
+.bh .dbl{margin-left:auto;font:800 12.5px Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){.ah{flex-direction:column;align-items:flex-start;gap:14px}.body{font-size:16.5px;border-radius:14px;margin-left:-6px;margin-right:-6px}.tl{width:46px;font-size:21px}.body>p:first-child{font-size:17.5px}.bt{width:60px;font-size:9.5px}.bt img{width:60px;height:60px}.pn{grid-template-columns:1fr}.pn .nx{grid-column:1;text-align:left}.bh .dbl{margin-left:0}}
+"""
+
+IDX_CSS = """
+.top{padding:28px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin:22px 0 0}
+.ac{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1.5px solid var(--line);border-radius:16px;background:var(--plate);text-decoration:none;color:var(--ink);transition:border-color .12s,transform .12s}
+.ac:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.ac.big{grid-column:1/-1;background:linear-gradient(120deg,#1a1430,#12172a 60%);border-color:#4a3a7a}
+.ap{flex:none;display:grid;grid-template-columns:repeat(2,auto);gap:5px}
+.ap.one{display:block}
+.ap img{width:84px;height:84px}
+.ap:not(.one) img{width:54px;height:54px;border-radius:9px;border-width:2px}
+.kind{font:800 11.5px Montserrat,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kind .d{color:var(--soft);letter-spacing:.04em;text-transform:none;font-weight:700}
+.ac h2{font:800 19px/1.25 Montserrat,sans-serif;margin:7px 0 6px;color:#fff;text-wrap:balance}
+.ac.big h2{font-size:clamp(21px,2.6vw,27px)}
+.ac p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.ap img{width:68px;height:68px}.ap:not(.one) img{width:44px;height:44px}}
+"""
+
+FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+        '<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">')
+
+
+def head(title, desc, css, typ='website'):
+    t, d = esc(title), esc(desc)
+    return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{t}</title>\n'
+            f'<meta name="description" content="{d}">\n<meta property="og:title" content="{t}">\n'
+            f'<meta property="og:description" content="{d}">\n<meta property="og:type" content="{typ}">\n'
+            f'<meta name="theme-color" content="#111214">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n{FONT}\n'
+            f'<style>{css}</style>\n</head>\n')
+
+
+FOOT = (f'<footer>Made by <a href="{YT}" target="_blank" rel="noopener">ChronoMirage</a> on YouTube. '
+        'Guides, tier lists and team builds for Transformers: Eternal War.' + FAN + '</footer>')
+
+
+def portrait(bid, size, cls='pt'):
+    b = BOTS[bid]
+    return (f'<img class="{cls}" src="/img/{bid}.webp" width="{size}" height="{size}" alt="{esc(b["name"])}" '
+            f'loading="lazy" style="--rc:{RARC[b["rarity"]]}">')
+
+
+def tier_chip(t):
+    return f'<span class="tier" style="--c:{TIERC[t]}">{t}</span>'
+
+
+# ---------- markdown -> html ----------
+def md_to_html(text):
+    m = markdown.Markdown(extensions=['tables', 'toc', 'sane_lists'])
+    h = m.convert(text)
+    h = h.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
+    return h
+
+
+def tier_board(anchors):
+    rows = []
+    for t in TIERS:
+        tiles = []
+        for b in BOTS.values():
+            if b['tier'] != t:
+                continue
+            tiles.append(f'<a class="bt" href="#{anchors.get(b["id"], "how-i-rank")}">{portrait(b["id"], 74)}{SHY.get(b["name"], esc(b["name"]))}</a>')
+        rows.append(f'<div class="trw"><div class="tl" style="--c:{TIERC[t]}">{t}</div><div class="ti">{"".join(tiles)}</div></div>')
+    return '<div class="tb" role="group" aria-label="Tier list">' + ''.join(rows) + '</div>'
+
+
+def tier_list_body(h):
+    """Bot headings 'Name: X tier[, note]' get a portrait, a tier chip and a database link."""
+    anchors = {}
+
+    def bot_h3(m):
+        text = re.sub(r'<[^>]+>', '', m.group(2))
+        mm = re.match(r'(.+?): (SS|S|A|B|C|D) tier(?:, (.+))?$', text)
+        if not mm:
+            return m.group(0)
+        names, t, note = mm.group(1), mm.group(2), mm.group(3)
+        ids = [slug(n) for n in re.split(r', | and ', names)]
+        assert all(i in BOTS for i in ids), names
+        assert all(BOTS[i]['tier'] == t for i in ids), (names, t)
+        hid = '-'.join(ids) if len(ids) > 1 else ids[0]
+        for i in ids:
+            anchors[i] = hid
+        ps = ''.join(portrait(i, 52) for i in ids)
+        dbl = f'<a class="dbl" href="/#{ids[0]}">Skills in the database →</a>' if len(ids) == 1 else ''
+        nt = f'<span class="note">{esc(note)}</span>' if note else ''
+        return f'<h3 class="bh" id="{hid}"><span class="ps">{ps}</span>{esc(names)} {tier_chip(t)}{nt}{dbl}</h3>'
+
+    h = re.sub(r'<h3 id="([^"]+)">(.*?)</h3>', bot_h3, h)
+    assert '[[TIERBOARD]]' in h
+    h = h.replace('<p>[[TIERBOARD]]</p>', tier_board(anchors))
+    assert len(anchors) >= 30, len(anchors)
+    return h
+
+
+def article_page(i, a):
+    src = os.path.join(HERE, 'articles', a['slug'] + '.md')
+    if os.path.exists(src):
+        body = md_to_html(read(src))
+        if a['kind'] == 'Tier list':
+            body = tier_list_body(body)
+    else:  # no markdown here: keep the body of the page already in the site
+        old = read(os.path.join(SITE, 'articles', a['slug'], 'index.html'))
+        body = re.search(r'<!--body-->\n(.*?)\n<!--/body-->', old, re.S).group(1)
+    assert '[Clip' not in body and '[Screenshot' not in body and '[[' not in body, a['slug']
+    toc = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+    toc_html = '<ul class="toc" aria-label="On this page">' + ''.join(f'<li><a href="#{i_}">{t}</a></li>' for i_, t in toc) + '</ul>'
+    if a['kind'] == 'Tier list':
+        hero = ''
+        by = 'By ChronoMirage · Make your own with the <a href="/tier-maker/#tiers">Tier Maker</a>'
+    else:
+        b = BOTS[a['bots'][0]]
+        hero = f'<div class="hero">{portrait(b["id"], 112)}</div>'
+        by = (f'By ChronoMirage · {tier_chip(b["tier"])} {esc(b["rarity"])} · {esc(b["cls"])} · {esc(b["trait"])} · '
+              f'<a href="/#{b["id"]}">{esc(b["name"])} in the Bot Database</a>')
+    if a.get('yt'):
+        video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{a["yt"]}" title="{esc(a["title"])}" '
+                 'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
+        watch = ''
+    else:
+        video = ''
+        watch = (f'<aside class="watch"><p><b>Prefer to watch?</b>This article is the written version of a ChronoMirage video.</p>'
+                 f'<a class="btn" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a></aside>')
+    newer = ARTICLES[i - 1] if i > 0 else None
+    older = ARTICLES[i + 1] if i + 1 < len(ARTICLES) else None
+    pn = '<nav class="pn" aria-label="More articles">'
+    if older:
+        pn += f'<a href="/articles/{older["slug"]}/"><small>← Older</small>{esc(older["title"])}</a>'
+    if newer:
+        pn += f'<a class="nx" href="/articles/{newer["slug"]}/"><small>Newer →</small>{esc(newer["title"])}</a>'
+    pn += '</nav>'
+    page = (head(f'{a["title"]} | ChronoMirage', a['desc'], BASE_CSS + NAV_CSS + ART_CSS, 'article')
+            + f'<body>\n{nav("ar")}\n<div class="wrap">\n<article class="art">\n'
+            + f'<p class="crumb"><a href="/articles/">Articles</a> / {esc(a["kind"])} / {esc(a["date"])}</p>\n'
+            + f'<header class="ah">{hero}<div><h1>{a["h1"]}</h1><p class="by">{by}</p></div></header>\n'
+            + video + toc_html + f'\n<div class="body">\n<!--body-->\n{body}\n<!--/body-->\n</div>\n' + watch + pn
+            + f'\n</article>\n{FOOT}\n</div>\n</body>\n</html>\n')
+    write(os.path.join(SITE, 'articles', a['slug'], 'index.html'), page)
+
+
+def index_page():
+    cards = []
+    for a in ARTICLES:
+        one = len(a['bots']) == 1
+        ps = ''.join(portrait(b, 84) for b in a['bots'])
+        chip = tier_chip(BOTS[a['bots'][0]]['tier']) if one else ''
+        cards.append(f'<a class="ac{"" if one else " big"}" href="/articles/{a["slug"]}/"><div class="ap{" one" if one else ""}">{ps}</div>'
+                     f'<div><span class="kind">{esc(a["kind"])} {chip}<span class="d">{esc(a["date"])}</span></span>'
+                     f'<h2>{esc(a["title"])}</h2><p>{esc(a["desc"])}</p></div></a>')
+    desc = 'Bot guides, tier lists and test reports for Transformers: Eternal War, written from the ChronoMirage videos.'
+    page = (head('Transformers: Eternal War Guides and Articles | ChronoMirage', desc, BASE_CSS + NAV_CSS + IDX_CSS)
+            + f'<body>\n{nav("ar")}\n<div class="wrap">\n<header class="top"><h1>Eternal War <b>Articles</b></h1>'
+            + f'<p class="sub">{desc} Skills for every bot are in the <a href="/">Bot Database</a>.</p></header>\n'
+            + f'<main class="grid">\n' + '\n'.join(cards) + f'\n</main>\n{FOOT}\n</div>\n</body>\n</html>\n')
+    write(os.path.join(SITE, 'articles', 'index.html'), page)
+
+
+def daily_page():
+    if not os.path.exists(os.path.join(HERE, 'daily.html')):  # no template here: keep the page already in the site
+        return patch_existing('daily/index.html', 'dc')
+    t = read(os.path.join(HERE, 'daily.html'))
+    desc = 'A daily checklist for Transformers: Eternal War that clears itself at each reset, with live countdowns in your local time.'
+    t = t.replace('__HEAD__', head('Eternal War Daily Checklist | ChronoMirage', desc, BASE_CSS + NAV_CSS + '__CSS__'))
+    css = re.search(r'<style id="page">(.*?)</style>', t, re.S).group(1)
+    t = re.sub(r'<style id="page">.*?</style>\n?', '', t, flags=re.S).replace('__CSS__', css)
+    t = t.replace('__NAV__', nav('dc')).replace('__FOOT__', FOOT)
+    assert '__' not in re.sub(r'<script>.*?</script>', '', t, flags=re.S), 'placeholder left'
+    write(os.path.join(SITE, 'daily', 'index.html'), t)
+
+
+def patch_existing(path, cur):
+    p = os.path.join(SITE, path)
+    h = read(p)
+    h, n = re.subn(r'<nav class="site".*?</nav>', lambda m: nav(cur), h, count=1, flags=re.S)
+    assert n == 1, path
+    if NAV_WRAP not in h:
+        h = h.replace('</style>', NAV_WRAP + '\n</style>', 1)
+    if '/*nav2*/' not in h:
+        h = h.replace('</style>', NAV2 + '\n</style>', 1)
+    if 'not affiliated' not in h:
+        h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1) + FAN + m.group(2), h, count=1, flags=re.S)
+        assert n == 1, path
+    write(p, h)
+
+
+for i, a in enumerate(ARTICLES):
+    article_page(i, a)
+index_page()
+daily_page()
+patch_existing('index.html', 'db')
+patch_existing('tier-maker/index.html', 'tl')
+write(os.path.join(SITE, '_headers'), '/img/*\n  Cache-Control: public, max-age=604800\n')
+print('built', len(ARTICLES), 'articles into', os.path.abspath(SITE))

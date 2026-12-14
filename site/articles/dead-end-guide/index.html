@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead End Guide: Three Rules for Picking His Teammates | ChronoMirage</title>
+<meta name="description" content="No control Ultimates, cast often, cast at different times, and the bots that fit.">
+<meta property="og:title" content="Dead End Guide: Three Rules for Picking His Teammates | ChronoMirage">
+<meta property="og:description" content="No control Ultimates, cast often, cast at different times, and the bots that fit.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#111214;--plate:#12172a;--plate2:#171d35;--line:#2a3558;--ink:#eaf2ff;--soft:#a9b9dc;--cyan:#5fe6ff;--lime:#b9ff3a;--yel:#ffe34d;--red:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;background:var(--deep)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(95,230,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(95,230,255,.035) 1px,transparent 1px);background-size:60px 60px}
+a{color:var(--cyan);font-weight:700}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{position:relative;max-width:1400px;margin:0 auto;padding:0 max(3vw,16px)}
+h1{font:italic 900 clamp(28px,4.2vw,46px)/1.08 Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 b{color:var(--yel)}
+.sub{color:var(--soft);margin:10px 0 0;font-size:15px;max-width:70ch}
+footer{color:var(--soft);font-size:13px;padding:34px 0 30px}
+.tier{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;border-radius:7px;background:var(--c);color:#0b0e17;font:italic 900 14px/1 Montserrat,sans-serif;vertical-align:middle}
+.pt{border-radius:12px;border:2.5px solid var(--rc);background:#0b1024;display:block;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.site{position:relative;z-index:6;border-bottom:1.5px solid #2a3558;background:rgba(9,10,12,.92)}
+.site .in{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:6px 22px;min-height:62px}
+.brand{font:italic 900 21px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font:800 10.5px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5fe6ff;font-style:normal;margin-top:3px}
+.nl{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nl a{color:#a3b0cf;text-decoration:none;font:800 14px Montserrat,sans-serif;padding:9px 13px;border-radius:10px;white-space:nowrap}
+.nl a:hover{color:#eef3ff;background:rgba(95,230,255,.09)}
+.nl a[aria-current=page]{color:#06122e;background:#5fe6ff}
+.nl a:focus-visible,.brand:focus-visible,.site .yt:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}
+.site .yt{height:40px;padding:0 14px 0 10px;font:800 13.5px Montserrat,sans-serif;border-radius:10px;display:inline-flex;align-items:center;gap:8px;background:#e62117;color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+.site .yt:hover{background:#ff2a1f}
+.site .yt svg{width:22px;height:22px}
+@media(max-width:760px){.site .in{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:8px 12px}.nl{order:3;flex-basis:100%;margin:0 -4px}.brand{flex:1}.site .yt .lbl{display:none}.site .yt{padding:0 9px}}
+@media(max-width:760px){.nl{flex-wrap:wrap;overflow:visible;row-gap:2px}}/*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
+.art{max-width:860px;margin:0 auto;padding:26px 0 0}
+.crumb{font:800 12.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.crumb a{color:var(--cyan);text-decoration:none}
+.ah{display:flex;gap:22px;align-items:center;margin:16px 0 0}
+.hero{display:flex;gap:8px;flex:none}
+.by{color:var(--soft);font-size:14.5px;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border:1.5px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;font:700 13.5px Montserrat,sans-serif}
+.toc a:hover{border-color:var(--cyan);color:var(--cyan)}
+.body{margin:22px 0 0;padding:clamp(18px,3.4vw,38px);background:var(--plate);border:1.5px solid var(--line);border-radius:16px;font-size:17px;line-height:1.72}
+.body>:first-child{margin-top:0}.body>:last-child{margin-bottom:0}
+.body p{margin:0 0 1.05em}
+.body>p:first-child{font-size:18.5px;color:#f4f8ff}
+.body h2{font:italic 900 clamp(23px,3vw,30px)/1.15 Montserrat,sans-serif;color:var(--yel);margin:1.9em 0 .6em;padding-top:.9em;border-top:1.5px solid var(--line);text-wrap:balance;scroll-margin-top:14px}
+.body h3{font:800 20px/1.25 Montserrat,sans-serif;color:var(--cyan);margin:1.7em 0 .5em;scroll-margin-top:14px}
+.body strong{color:#fff;font-weight:800}
+.body em{color:var(--soft)}
+.body ul,.body ol{margin:0 0 1.05em;padding-left:1.35em}
+.body li{margin:.35em 0}
+.body li::marker{color:var(--cyan);font-weight:800}
+.tw{overflow-x:auto;margin:0 0 1.2em;border:1.5px solid var(--line);border-radius:12px}
+.body table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:480px}
+.body th{text-align:left;font:800 12.5px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:#0c1124;padding:11px 14px}
+.body td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.body td:first-child{font-weight:800;color:#fff;white-space:nowrap}
+.formula{font:800 clamp(18px,2.6vw,24px)/1.4 Montserrat,sans-serif;color:var(--lime);text-align:center;background:#0c1124;border:1.5px solid var(--line);border-radius:12px;padding:16px 12px;font-variant-numeric:tabular-nums}
+.watch{margin:22px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;border:1.5px solid var(--line);border-radius:16px;background:var(--plate2)}
+.watch p{margin:0;flex:1 1 260px;color:var(--soft)}
+.watch p b{color:var(--ink);display:block;font-weight:800;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:11px;background:#e62117;color:#fff;font:800 14.5px Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ff2a1f}
+.btn.alt{background:transparent;border:1.5px solid var(--cyan);color:var(--cyan)}
+.btn.alt:hover{background:rgba(95,230,255,.1)}
+.video{margin:22px 0 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#000}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0}
+.pn a{display:block;padding:14px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--plate);text-decoration:none;color:var(--ink);font-weight:700;line-height:1.35}
+.pn a:hover{border-color:var(--cyan)}
+.pn small{display:block;font:800 11.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.pn .nx{text-align:right;grid-column:2}
+/* tier board */
+.tb{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 1.2em;background:#0c1124}
+.trw{display:flex;border-top:1.5px solid var(--line)}
+.trw:first-child{border-top:0}
+.tl{flex:none;width:64px;display:grid;place-items:center;background:var(--c);color:#0b0e17;font:italic 900 26px/1 Montserrat,sans-serif}
+.ti{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+.bt{width:78px;text-decoration:none;color:var(--ink);font:700 11px/1.2 Montserrat,sans-serif;text-align:center;border-radius:12px;overflow-wrap:anywhere}
+.bt img{width:78px;height:78px;margin-bottom:4px}
+.bt:hover img{box-shadow:0 0 0 3px rgba(95,230,255,.5)}
+.body h3.bh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--ink);font-size:21px;margin-top:1.9em}
+.bh .ps{display:flex;gap:6px}
+.bh img{width:52px;height:52px;border-radius:10px;border-width:2px}
+.bh .note{font:700 13.5px Montserrat,sans-serif;color:var(--soft)}
+.bh .dbl{margin-left:auto;font:800 12.5px Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){.ah{flex-direction:column;align-items:flex-start;gap:14px}.body{font-size:16.5px;border-radius:14px;margin-left:-6px;margin-right:-6px}.tl{width:46px;font-size:21px}.body>p:first-child{font-size:17.5px}.bt{width:60px;font-size:9.5px}.bt img{width:60px;height:60px}.pn{grid-template-columns:1fr}.pn .nx{grid-column:1;text-align:left}.bh .dbl{margin-left:0}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Site"><div class="in"><div class="brand"><a class="bt1" href="/">Transformers: <b>Eternal War</b></a><a class="cm" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><img src="/img/chronomirage.jpg" width="22" height="22" alt="">by <span>ChronoMirage</span></a></div><div class="nl"><a href="/" data-m="db">Bot Database</a><a href="/tier-maker/#tiers" data-m="tl">Tier Maker</a><a href="/tier-maker/#team" data-m="tm">Team Builder</a><a href="/articles/" aria-current="page">Articles</a><a href="/daily/">Daily Checklist</a></div><a class="yt" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#e62117"/></svg><span class="lbl">YouTube</span></a></div></nav>
+<div class="wrap">
+<article class="art">
+<p class="crumb"><a href="/articles/">Articles</a> / Bot guide / December 2026</p>
+<header class="ah"><div class="hero"><img class="pt" src="/img/dead-end.webp" width="112" height="112" alt="Dead End" loading="lazy" style="--rc:#ff4d5e"></div><div><h1>Dead End Guide: <b>Three Rules for Picking His Teammates</b></h1><p class="by">By ChronoMirage · <span class="tier" style="--c:#ff9a3c">S</span> Myth · Assault · Fearless · <a href="/#dead-end">Dead End in the Bot Database</a></p></div></header>
+<ul class="toc" aria-label="On this page"><li><a href="#ability-breakdown">Ability breakdown</a></li><li><a href="#the-three-rules">The three rules</a></li><li><a href="#bots-that-pair-well-with-dead-end">Bots that pair well with Dead End</a></li><li><a href="#supercharge-and-talent">Supercharge and Talent</a></li><li><a href="#summary-and-my-squad">Summary and my squad</a></li></ul>
+<div class="body">
+<!--body-->
+<p>Dead End is one of the strongest bots in Transformers: Eternal War (<strong>S tier</strong>), but he is a little strange. To get the most out of him, you have to be picky about his teammates. He wants three things:</p>
+<ol>
+<li>His allies' Ultimates should <strong>not</strong> be control skills, especially AOE control.</li>
+<li>His allies should cast their Ultimates <strong>often</strong>.</li>
+<li>His allies should cast their Ultimates <strong>at different times</strong>, with gaps between them, not all at once.</li>
+</ol>
+<h2 id="ability-breakdown">Ability breakdown</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Air Blast</td>
+<td>Ultimate</td>
+<td>Hits all enemies for 170% Attack damage (230% at level 2) and Seals them for 3 seconds (4.5 seconds at level 3)</td>
+</tr>
+<tr>
+<td>EMP Blockade</td>
+<td>Loop</td>
+<td>Hits the enemy opposite him for 230% Attack damage (340% at level 2) and Staggers it for 3 seconds (4 seconds at level 3); at level 4, if the target is already Sealed, the Seal is extended to 4 seconds</td>
+</tr>
+<tr>
+<td>Trap</td>
+<td>Opening</td>
+<td>Lowers all enemies' Attack and Attack Speed by 15% for the first 5 seconds of battle (25% at level 2, 35% at 3 red stars)</td>
+</tr>
+<tr>
+<td>Complete Lockdown</td>
+<td>Passive</td>
+<td>Whenever any other ally casts an Ultimate, Seals all enemies for 1.5 seconds (2 seconds at 4 red stars, 2.5 seconds at 5 red stars)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A Sealed enemy cannot cast its Ultimate.</p>
+<p>Complete Lockdown is the skill that makes Dead End special. In practice, it adds a Seal to every Ultimate your teammates cast. That is where the three rules come from.</p>
+<h2 id="the-three-rules">The three rules</h2>
+<h3 id="rule-1-no-control-ultimates">Rule 1: No control Ultimates</h3>
+<p>This is the one most people miss. If a teammate's Ultimate is already a control skill, especially AOE control, Dead End's Seal lands on top of it and adds nothing new.</p>
+<p>The clearest example is Soundwave. His Ultimate Silences the enemies, so they already can't use active skills. When Dead End Seals them at the same moment, that Seal is completely wasted.</p>
+<p>Control effects on Loop skills are fine. When those go off, the enemy is not necessarily Sealed, so they don't overlap much.</p>
+<p>We usually think control skills are strong. But if you want Dead End to matter, build the opposite way. Fill the other four slots with bots that protect, heal or deal big damage, but have no control. A team like that is missing control, and that is exactly when Dead End as the fifth bot feels amazing. Your units with strong AOE control can go to another team.</p>
+<h3 id="rule-2-cast-ultimates-often">Rule 2: Cast Ultimates often</h3>
+<p>Every Ultimate from a teammate means another Seal. The more Ultimates your team casts, the more often the enemy is locked down. With his Talent, every Seal also gives Dead End 1000 Energy, so his own Ultimate comes back faster too.</p>
+<p>But it is not only about how fast your team generates Energy. It is also about rhythm and tempo.</p>
+<h3 id="rule-3-cast-ultimates-at-different-times">Rule 3: Cast Ultimates at different times</h3>
+<p>If all your teammates gain Energy at the same speed, they cast their Ultimates at the same time. Then the Seals overlap, and they are wasted again. Dead End likes teammates who charge their Ultimates on their own rhythm.</p>
+<h2 id="bots-that-pair-well-with-dead-end">Bots that pair well with Dead End</h2>
+<h3 id="ratchet">Ratchet</h3>
+<p>Ratchet is a great partner, and not because they have a Link. Their Link raises their damage against low-Health bots, but neither of them is a damage dealer. There are three real reasons:</p>
+<ol>
+<li>Ratchet's Ultimate has no control.</li>
+<li>At level 3, his Ultimate restores 400 Energy per second to all allies for 5 seconds. More Energy means more Ultimates, and more Seals.</li>
+<li>His passive Pull Together raises his Attack Speed by 8% while 3 or more allies are in battle, up to 20% at 5 red stars. He gains Energy faster than the average teammate, so he casts on his own rhythm.</li>
+</ol>
+<p>There is also a special interaction. When an ally takes lethal damage, Ratchet's Field Medic pulls them out of battle to heal them. If that ally is Dead End, his passive keeps working while he is out. Every Ultimate your team casts still Seals the enemy.</p>
+<p>So with Ratchet, you can put Dead End in the frontline, in position 2, and let him soak some damage before he gets pulled out. Dead End is an Assault bot, so his base stats are a bit tankier. Damage is not his main job, so you can invest mainly in his Health and Defense instead of Attack.</p>
+<h3 id="grimlock">Grimlock</h3>
+<p>Grimlock is very strong, and his Ultimate is damage and Burn, not control. In Dino form he restores 400 Energy every second (600 at 3 red stars), for himself only. So his Ultimate runs on its own rhythm, different from everyone else's.</p>
+<h3 id="wheeljack">Wheeljack</h3>
+<p>Wheeljack's own Energy gain is 20% faster than normal (30% at 5 red stars), so he casts on a different rhythm from the rest of the team. His Ultimate does have some control: its missiles can randomly Stagger or Silence. But that control is unreliable and not AOE, so it doesn't overlap much with the Seal.</p>
+<h3 id="hook">Hook</h3>
+<p>Hook makes the whole team cast Ultimates faster. His Opening skill gives every ally extra Energy for the first 5 seconds of battle. His Loop skill restores Health and Energy to the two allies with the lowest Health. Because it only hits two allies at a time, it also pushes your team to cast at different times, which is exactly what Dead End needs. And his Ultimate protects your frontline, with no control.</p>
+<h3 id="the-exception-optimus-prime">The exception: Optimus Prime</h3>
+<p>Optimus Prime is the only bot with an AOE control Ultimate that still pairs really well with Dead End. His Ultimate Knocks down all enemies, so that part overlaps. But his aura gives all allies extra Energy every 3 seconds, which fits Dead End's Ultimate-heavy style perfectly. They are both Fearless, and they share a Link. Most Links aren't strong, and you shouldn't change your team for one. This one is the best in my opinion: from 10 seconds into the battle, it increases Attack and Energy recovery, exactly what Dead End needs.</p>
+<p>If you don't want Optimus Prime as your Vanguard, use <strong>Motormaster</strong> or <strong>Trailbreaker</strong> instead.</p>
+<h3 id="prowl">Prowl</h3>
+<p>Prowl's Ultimate is not a control skill either. His biggest weakness is the start of the battle, before he casts his first Ultimate, and Dead End's Trap covers exactly that window by lowering the enemies' Attack and Attack Speed right at the start.</p>
+<h2 id="supercharge-and-talent">Supercharge and Talent</h2>
+<p>Dead End is already very strong without these two upgrades, but both make him a lot stronger.</p>
+<h3 id="supercharge">Supercharge</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Charge level</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lv.1</td>
+<td>EMP Blockade deals 420% Attack damage</td>
+</tr>
+<tr>
+<td>Lv.10</td>
+<td>EMP Blockade Staggers for 5 seconds</td>
+</tr>
+<tr>
+<td>Lv.20</td>
+<td>Trap lasts 7 seconds, long enough to cover enemy Loop skills that come up at 6 to 7 seconds</td>
+</tr>
+<tr>
+<td>Lv.30</td>
+<td>Trap also lowers all enemies' Energy recovery by 30% and their Defense by 50%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="talent-total-lockdown">Talent: Total Lockdown</h3>
+<p>Not every bot's Talent is worth it, but Dead End's is very strong.</p>
+<p><strong>3/9:</strong> every time an enemy is Sealed, Dead End instantly restores 1000 Energy (4-second cooldown). So every time a teammate casts an Ultimate, Dead End gets Energy. His own Ultimate Seals too, so if the cooldown is ready, it also refunds 1000 Energy. Usually a teammate casts first, Dead End gets 1000 Energy, and then he casts his own Ultimate sooner. His damage isn't very high, but it is AOE, so sometimes it finishes off a low-Health enemy. I have the 3/9 Talent myself. It is good, but not crazy.</p>
+<p><strong>9/9</strong> is where it gets crazy: while Dead End is on the field, Sealed enemies cannot recover Energy at all. Normally the danger is that your Seals leave a small gap, and the enemy squeezes an Ultimate through it and turns the fight around. That matters most when you challenge a stronger enemy, where even one of their Ultimates is too much. With 9/9 that can't happen: while Sealed, they can't cast their Ultimate, and they can't charge it either. In my opinion, this is one of the strongest Talents in the game, second only to truly broken ones like Swoop's.</p>
+<h2 id="summary-and-my-squad">Summary and my squad</h2>
+<p>Dead End is very strong, but strange. He wants teammates without control Ultimates, who cast often, and at different times. Build around that, and every Ultimate your team casts locks the enemy down.</p>
+<p>My own lineup with him:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Bots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontline</td>
+<td>Grimlock, Trailbreaker</td>
+</tr>
+<tr>
+<td>Backline</td>
+<td>Prowl, Hook, Dead End</td>
+</tr>
+</tbody>
+</table></div>
+<p>Optimus Prime and Ratchet go to my second team.</p>
+<!--/body-->
+</div>
+<aside class="watch"><p><b>Prefer to watch?</b>This article is the written version of a ChronoMirage video.</p><a class="btn" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener">Watch on YouTube</a></aside><nav class="pn" aria-label="More articles"><a href="/articles/motormaster/"><small>← Older</small>I Severely Underestimated Motormaster</a><a class="nx" href="/articles/mirage-chaos-explained/"><small>Newer →</small>Is Mirage Good? Chaos Explained</a></nav>
+</article>
+<footer>Made by <a href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener">ChronoMirage</a> on YouTube. Guides, tier lists and team builds for Transformers: Eternal War. Fan site, not affiliated with Hasbro or the game's publisher.</footer>
+</div>
+</body>
+</html>
