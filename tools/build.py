@@ -2,7 +2,7 @@
 """Adds the Articles section and the Daily Checklist to the ChronoMirage site.
 
 Input : SITE = a copy of the live site (download https://tfew.pages.dev: /, /tier-maker/, /articles/..., /daily/,
-        /img/<id>.webp, favicon.svg, robots.txt)
+        /img/<id>.webp, favicon.ico, robots.txt)
         articles/<slug>.md next to this script (body only, no title) for new or changed articles; an article
         without a .md keeps the body of its page in SITE
         daily.html template next to this script (optional; without it the page in SITE is kept)
@@ -245,7 +245,7 @@ def head(title, desc, css, typ='website'):
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{t}</title>\n'
             f'<meta name="description" content="{d}">\n<meta property="og:title" content="{t}">\n'
             f'<meta property="og:description" content="{d}">\n<meta property="og:type" content="{typ}">\n'
-            f'<meta name="theme-color" content="#111214">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n{FONT}\n'
+            f'<meta name="theme-color" content="#111214">\n<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">\n{FONT}\n'
             f'<style>{css}</style>\n</head>\n')
 
 
