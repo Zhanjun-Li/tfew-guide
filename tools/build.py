@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'site')
 YT = 'https://www.youtube.com/@chronomirageYT'
 # AdSense publisher id, e.g. 'ca-pub-1234567890123456'. None = no ad code and no ads.txt.
-ADSENSE = None
+ADSENSE = 'ca-pub-6483284745609256'
 
 # newest first; `yt` = YouTube video id when known (then the video is embedded)
 ARTICLES = [
