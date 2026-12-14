@@ -196,7 +196,7 @@ footer{color:var(--soft);font-size:13px;padding:0 0 30px}
 const D=JSON.parse(document.getElementById('data').textContent);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const TIERC={SS:'#ff4d5e',S:'#ff9a3c',A:'#ffe34d',B:'#b9ff3a',C:'#5fe6ff',D:'#4da3ff'};
+const TIERC={SS:'#b57bff',S:'#ff4d5e',A:'#ff9a3c',B:'#ffe34d',C:'#b9ff3a',D:'#5fe6ff'};
 const RC={Myth:'var(--myth)',Legendary:'var(--leg)',Epic:'var(--epic)'};
 const TRC={Fearless:'#4da3ff',Resolute:'#c3cbe0',Dynamic:'#ff9a3c',Resourceful:'#4fd18b',Inspiring:'#ffe34d'};
 const TYC={Ultimate:'#ffe34d',Loop:'#5fe6ff',Passive:'#ff7ad9',Aura:'#b9ff3a',Opening:'#7dffb0',Combo:'#ff9a3c'};

@@ -60,7 +60,7 @@ ARTICLES = [
 ]
 
 TIERS = ['SS', 'S', 'A', 'B', 'C', 'D']
-TIERC = {'SS': '#ff4d5e', 'S': '#ff9a3c', 'A': '#ffe34d', 'B': '#b9ff3a', 'C': '#5fe6ff', 'D': '#4da3ff'}
+TIERC = {'SS': '#b57bff', 'S': '#ff4d5e', 'A': '#ff9a3c', 'B': '#ffe34d', 'C': '#b9ff3a', 'D': '#5fe6ff'}
 RARC = {'Myth': '#ff4d5e', 'Legendary': '#ffc93d', 'Epic': '#b57bff'}
 esc = html.escape
 SHY = {'Thundercracker': 'Thunder&shy;cracker', 'Motormaster': 'Motor&shy;master', 'Bonecrusher': 'Bone&shy;crusher',

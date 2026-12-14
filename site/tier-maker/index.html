@@ -169,6 +169,12 @@ body.tmrm .pool{box-shadow:0 0 0 2px #ff4d5e}
 body.tmrm .rmtip{display:block}
 @media(max-width:700px){#v-tm:not([hidden]){display:flex;flex-direction:column}#v-tm .squad{display:contents}#v-tm .sum{order:5;margin-top:16px}#v-tm .hint{order:6}}
 /*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
+#palpop{position:fixed;z-index:90;background:#0c1022;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 12px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+#palpop .pt{font:800 12px Montserrat,sans-serif;color:var(--soft);margin:0 0 8px}
+#palpop .pg{display:grid;grid-template-columns:repeat(4,36px);gap:8px}
+#palpop .pc{width:36px;height:36px;border-radius:9px;border:2px solid rgba(255,255,255,.18);cursor:pointer;padding:0}
+#palpop .pc:hover,#palpop .pc:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#palpop .pc.on{border:3px solid #06122e;box-shadow:0 0 0 2px #fff}
 </style>
 </head>
 <body>
@@ -246,16 +252,18 @@ const RCHEX={Myth:'#ff4d5e',Legendary:'#ffc93d',Epic:'#b57bff'};
 const TRAITS=['Fearless','Resolute','Dynamic','Resourceful','Inspiring'];
 const TRC={Fearless:'#4da3ff',Resolute:'#c3cbe0',Dynamic:'#ff9a3c',Resourceful:'#4fd18b',Inspiring:'#ffe34d'};
 const CLASSES=['Vanguard','Assault','Firepower','Recon','Support'];
-const PAL=['#ff4d5e','#ff9a3c','#ffe34d','#b9ff3a','#5fe6ff','#4da3ff','#b57bff','#ff7ad9','#c3cbe0'];
+const PAL=['#ff4d5e','#ff9a3c','#ffe34d','#b9ff3a','#5fe6ff','#4da3ff','#b57bff','#ff7ad9','#c3cbe0','#4fd18b','#2ee6c4','#ffc93d','#d9a066','#ff9fb2','#8f9bb8','#ffffff'];/* share codes store the index: append only */
+const PAL_ORDER=[0,1,11,2,3,9,10,4,5,6,7,13,12,15,8,14];/* order shown in the colour picker */
+const TIER_COL={SS:6,S:0,A:1,B:2,C:3,D:4};
 const LINKS=[{ids:['hound','ratchet','prowl'],eff:'Hit and Dodge +5% / +10% / +15% at Link Power Lv.10 / 20 / 30'},{ids:['ratchet','swoop'],eff:'All damage taken -3% / -6% / -9% at Link Power Lv.10 / 20 / 30'}];
 const K_TL='tew-tiermaker-v1',K_TM='tew-team-v1',K_MODE='tew-mode';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let uid=1;const nid=()=>'t'+Date.now().toString(36)+(uid++);
-function preset(){const L=['SS','S','A','B','C','D'];return{title:'My Eternal War Tier List',names:true,tiers:L.map((l,i)=>({id:nid(),label:l,color:PAL[i],items:BOTS.filter(b=>b.tier===l).map(b=>b.id)}))}}
+function preset(fill){const L=['SS','S','A','B','C','D'];return{title:'My Eternal War Tier List',names:true,tiers:L.map(l=>({id:nid(),label:l,color:PAL[TIER_COL[l]],items:fill?BOTS.filter(b=>b.tier===l).map(b=>b.id):[]}))}}
 function blankTeam(){return{name:'My Eternal War Team',slots:[null,null,null,null,null]}}
 function loadJSON(k){try{const r=ls.get(k);return r?JSON.parse(r):null}catch(e){return null}}
-let st=loadJSON(K_TL);if(!st||!Array.isArray(st.tiers))st=preset();
+let st=loadJSON(K_TL);if(!st||!Array.isArray(st.tiers))st=preset(false);
 for(const t of st.tiers)t.items=t.items.filter(id=>BY[id]);
 let team=loadJSON(K_TM);if(!team||!Array.isArray(team.slots)||team.slots.length!==5)team=blankTeam();
 team.slots=team.slots.map(id=>BY[id]?id:null);
@@ -295,7 +303,7 @@ function openShared(p,fromLink){
 function leaveShared(keep){
   const k=viewing;viewing=null;
   if(keep){if(k==='tl')save();else saveT();toast('Saved as your own.')}
-  else{if(k==='tl'){st=loadJSON(K_TL)||preset();undo.length=0;document.getElementById('undo').disabled=true}else{team=loadJSON(K_TM)||blankTeam()}}
+  else{if(k==='tl'){st=loadJSON(K_TL)||preset(false);undo.length=0;document.getElementById('undo').disabled=true}else{team=loadJSON(K_TM)||blankTeam()}}
   try{if(/^#(tl|tm)-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   renderAll();
 }
@@ -347,15 +355,34 @@ function move(id,zone,idx){
   if(zone!=='pool'){const t=st.tiers.find(t=>t.id===zone);if(t){if(idx==null||idx<0||idx>t.items.length)t.items.push(id);else t.items.splice(idx,0,id)}}
   save();render();
 }
+
+/* colour picker for a tier */
+function closePal(){const p=document.getElementById('palpop');if(p)p.remove();document.removeEventListener('pointerdown',palOut,true);document.removeEventListener('keydown',palKey,true)}
+function palOut(e){if(!e.target.closest('#palpop')&&!e.target.closest('[data-act="color"]'))closePal()}
+function palKey(e){if(e.key==='Escape'){e.stopPropagation();closePal()}}
+function openPal(btn){
+  const was=document.getElementById('palpop');const same=was&&was.dataset.tier===btn.dataset.tier;closePal();if(same)return;
+  const t=st.tiers.find(t=>t.id===btn.dataset.tier);if(!t)return;
+  const p=document.createElement('div');p.id='palpop';p.dataset.tier=t.id;p.setAttribute('role','dialog');p.setAttribute('aria-label','Tier colour');
+  p.innerHTML='<div class="pt">Tier colour</div><div class="pg">'+PAL_ORDER.map(k=>`<button type="button" class="pc${PAL[k]===t.color?' on':''}" data-c="${k}" style="background:${PAL[k]}" aria-label="Colour ${k+1}"></button>`).join('')+'</div>';
+  document.body.appendChild(p);
+  const r=btn.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+  let x=r.right-w,y=r.bottom+8;if(x<8)x=8;if(x+w>innerWidth-8)x=innerWidth-8-w;if(y+h>innerHeight-8)y=Math.max(8,r.top-8-h);
+  p.style.left=x+'px';p.style.top=y+'px';
+  p.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const col=PAL[+c.dataset.c];if(col!==t.color){snap();t.color=col;save();render()}closePal()});
+  document.addEventListener('pointerdown',palOut,true);document.addEventListener('keydown',palKey,true);
+  addEventListener('scroll',closePal,{once:true,passive:true});
+  const on=p.querySelector('.on')||p.querySelector('.pc');on.focus({preventScroll:true});
+}
 let justDragged=false;
 document.getElementById('v-tl').addEventListener('click',e=>{
   if(justDragged){justDragged=false;return}
   const tile=e.target.closest('.tile');if(tile){sel=sel===tile.dataset.id?null:tile.dataset.id;render();return}
   const zone=e.target.closest('[data-zone]');if(zone&&sel){const id=sel;sel=null;move(id,zone.dataset.zone,null);return}
   const act=e.target.closest('[data-act]');
+  if(act&&act.dataset.act==='color'){openPal(act);return}
   if(act){const a=act.dataset.act,i=st.tiers.findIndex(t=>t.id===act.dataset.tier);snap();
     if(a==='add')st.tiers.push({id:nid(),label:String.fromCharCode(65+Math.min(st.tiers.length,25)),color:PAL[st.tiers.length%PAL.length],items:[]});
-    if(a==='color'){const t=st.tiers[i];t.color=PAL[(PAL.indexOf(t.color)+1)%PAL.length]}
     if(a==='up'&&i>0)[st.tiers[i-1],st.tiers[i]]=[st.tiers[i],st.tiers[i-1]];
     if(a==='down'&&i<st.tiers.length-1)[st.tiers[i+1],st.tiers[i]]=[st.tiers[i],st.tiers[i+1]];
     if(a==='del'){if(st.tiers.length<=1){undo.pop();toast('Keep at least one tier.');return}st.tiers.splice(i,1)}
@@ -370,8 +397,8 @@ document.getElementById('names').addEventListener('click',()=>{st.names=!st.name
 document.getElementById('edit').addEventListener('click',()=>{editing=!editing;render()});
 document.getElementById('undo').addEventListener('click',doUndo);
 function doUndo(){if(!undo.length)return;st=JSON.parse(undo.pop());sel=null;save();render();document.getElementById('undo').disabled=!undo.length}
-document.getElementById('preset').addEventListener('click',()=>{snap();const n=st.names;st=preset();st.names=n;sel=null;save();render();toast('Loaded the ChronoMirage tier list. Undo to go back.')});
-document.getElementById('clear').addEventListener('click',()=>{snap();const s=preset();s.title=st.title;s.names=st.names;s.tiers.forEach(t=>t.items=[]);st=s;sel=null;save();render();toast('Board cleared. Undo to go back.')});
+document.getElementById('preset').addEventListener('click',()=>{snap();const n=st.names;st=preset(true);st.names=n;sel=null;save();render();toast('Loaded the ChronoMirage tier list. Undo to go back.')});
+document.getElementById('clear').addEventListener('click',()=>{snap();const s=preset(false);s.title=st.title;s.names=st.names;s.tiers.forEach(t=>t.items=[]);st=s;sel=null;save();render();toast('Board cleared. Undo to go back.')});
 document.addEventListener('keydown',e=>{
   if(document.getElementById('modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
   if(mode!=='tl')return;
