@@ -169,7 +169,7 @@ body.tmrm .pool{box-shadow:0 0 0 2px #ff4d5e}
 body.tmrm .rmtip{display:block}
 @media(max-width:700px){#v-tm:not([hidden]){display:flex;flex-direction:column}#v-tm .squad{display:contents}#v-tm .sum{order:5;margin-top:16px}#v-tm .hint{order:6}}
 /*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
-#palpop{position:fixed;z-index:90;background:#0c1022;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 12px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+#palpop{position:absolute;z-index:90;background:#0c1022;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 12px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
 #palpop .pt{font:800 12px Montserrat,sans-serif;color:var(--soft);margin:0 0 8px}
 #palpop .pg{display:grid;grid-template-columns:repeat(4,36px);gap:8px}
 #palpop .pc{width:36px;height:36px;border-radius:9px;border:2px solid rgba(255,255,255,.18);cursor:pointer;padding:0}
@@ -203,7 +203,7 @@ body.tmrm .rmtip{display:block}
 <button class="btn" id="edit" aria-pressed="false">Edit tiers</button>
 <button class="btn" id="names" aria-pressed="true">Names</button>
 <button class="btn" id="preset">Load ChronoMirage list</button>
-<button class="btn" id="clear">Clear board</button>
+<button class="btn" id="rtiers" title="Back to SS, S, A, B, C, D with the default colours. Bots stay where they are.">Reset tiers</button><button class="btn" id="clear" title="Send every bot back to the pool. Your tiers stay as they are.">Clear bots</button>
 </div>
 <div class="board" id="board"></div>
 <section class="pool">
@@ -368,10 +368,9 @@ function openPal(btn){
   document.body.appendChild(p);
   const r=btn.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
   let x=r.right-w,y=r.bottom+8;if(x<8)x=8;if(x+w>innerWidth-8)x=innerWidth-8-w;if(y+h>innerHeight-8)y=Math.max(8,r.top-8-h);
-  p.style.left=x+'px';p.style.top=y+'px';
+  p.style.left=(x+scrollX)+'px';p.style.top=(y+scrollY)+'px';
   p.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const col=PAL[+c.dataset.c];if(col!==t.color){snap();t.color=col;save();render()}closePal()});
   document.addEventListener('pointerdown',palOut,true);document.addEventListener('keydown',palKey,true);
-  addEventListener('scroll',closePal,{once:true,passive:true});
   const on=p.querySelector('.on')||p.querySelector('.pc');on.focus({preventScroll:true});
 }
 let justDragged=false;
@@ -398,7 +397,8 @@ document.getElementById('edit').addEventListener('click',()=>{editing=!editing;r
 document.getElementById('undo').addEventListener('click',doUndo);
 function doUndo(){if(!undo.length)return;st=JSON.parse(undo.pop());sel=null;save();render();document.getElementById('undo').disabled=!undo.length}
 document.getElementById('preset').addEventListener('click',()=>{snap();const n=st.names;st=preset(true);st.names=n;sel=null;save();render();toast('Loaded the ChronoMirage tier list. Undo to go back.')});
-document.getElementById('clear').addEventListener('click',()=>{snap();const s=preset(false);s.title=st.title;s.names=st.names;s.tiers.forEach(t=>t.items=[]);st=s;sel=null;save();render();toast('Board cleared. Undo to go back.')});
+document.getElementById('clear').addEventListener('click',()=>{if(!st.tiers.some(t=>t.items.length)){toast('No bots on the board.');return}snap();st.tiers.forEach(t=>t.items=[]);sel=null;save();render();toast('All bots are back in the pool. Undo to go back.')});
+document.getElementById('rtiers').addEventListener('click',()=>{snap();const s=preset(false);s.title=st.title;s.names=st.names;const left=[];st.tiers.forEach((t,i)=>{const m=s.tiers.find(d=>d.label.toUpperCase()===String(t.label).trim().toUpperCase());(m?m.items:left).push(...t.items)});/* tiers whose name isn't SS..D: their bots go back to the pool */st=s;sel=null;save();render();toast(left.length?'Tiers reset. Bots from renamed or extra tiers went back to the pool. Undo to go back.':'Tiers reset to SS, S, A, B, C, D. Undo to go back.')});
 document.addEventListener('keydown',e=>{
   if(document.getElementById('modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
   if(mode!=='tl')return;
