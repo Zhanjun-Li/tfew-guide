@@ -89,7 +89,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{
 .empty{color:var(--soft);font-size:14px;padding:22px 6px;width:100%;text-align:center}
 .hint{color:var(--soft);font-size:13px;margin:10px 2px 0}
 .hint kbd{font:800 12px Montserrat,sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
-.squad{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.squad{display:flex;flex-direction:column;gap:14px}
 .form{border:2px solid var(--line);border-radius:14px;background:radial-gradient(500px 260px at 50% 0,#1d2a55,#10152a 70%);padding:14px 14px 18px}
 .lane{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .lane+.lane{margin-top:14px}
@@ -103,17 +103,17 @@ button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{
 .slot .sm{color:var(--soft);font:700 11px/1.3 Montserrat,sans-serif;text-align:center;padding:0 3px 5px}
 .slot .sm .dot{margin-right:4px;vertical-align:0}
 .x{position:absolute;z-index:2;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);background:#e62117;color:#fff;font:900 15px Montserrat,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
-.sum{border:2px solid var(--line);border-radius:14px;background:var(--row2);padding:16px;display:flex;flex-direction:column;gap:14px}
+.sum{border:2px solid var(--line);border-radius:14px;background:var(--row2);padding:14px 18px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 40px}
+.tbo{min-width:240px}
+.tp{display:flex;flex-wrap:wrap;gap:8px}
+.tp span{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);font:700 13px Montserrat,sans-serif}
+.tp span b{font:900 15px Montserrat,sans-serif;color:var(--ink);margin-left:2px}
+.tp span.z{opacity:.4}
+@media(max-width:700px){.sum{padding:12px 14px;gap:10px 24px}.tbo{min-width:0}.sum .big b{font-size:24px}.tp{gap:6px}.tp span{height:30px;padding:0 10px;font-size:12px;gap:5px}.tp span b{font-size:13px}}
 .big{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
 .big b{font:italic 900 clamp(30px,3.6vw,44px)/1 Montserrat,sans-serif;color:var(--lime);white-space:nowrap}
 .big span{color:var(--soft);font-weight:800}
 .sumh{font:800 13px Montserrat,sans-serif;color:var(--cyan);margin:0 0 6px}
-.bars{display:grid;gap:5px}
-.br{display:grid;grid-template-columns:110px minmax(0,1fr) 24px;gap:8px;align-items:center;font-size:13.5px}
-.br i{display:block;height:12px;border-radius:6px;background:var(--c)}
-.br em{font-style:normal;font-weight:900;text-align:right}
-.lk{font-size:14px;line-height:1.45}
-.lk b{color:var(--yel)}
 .note{font-size:13px;color:var(--soft)}
 .mv{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0c1022;border-top:2px solid var(--yel);padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom,0px));display:none}
 .mv.on{display:block}
@@ -167,7 +167,7 @@ body.tmrm .form{box-shadow:inset 0 0 0 2px #ff4d5e}
 body.tmrm .pool{box-shadow:0 0 0 2px #ff4d5e}
 .rmtip{position:fixed;z-index:51;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 14px;border-radius:10px;background:#ff4d5e;color:#fff;font:800 14px Montserrat,sans-serif;pointer-events:none;display:none}
 body.tmrm .rmtip{display:block}
-@media(max-width:700px){#v-tm:not([hidden]){display:flex;flex-direction:column}#v-tm .squad{display:contents}#v-tm .sum{order:5;margin-top:16px}#v-tm .hint{order:6}}
+@media(max-width:700px){#v-tm:not([hidden]){display:flex;flex-direction:column}#v-tm .squad{display:contents}#v-tm .sum{margin-bottom:14px}#v-tm .hint{order:6}}
 /*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
 #palpop{position:absolute;z-index:90;background:#0c1022;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 12px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
 #palpop .pt{font:800 12px Montserrat,sans-serif;color:var(--soft);margin:0 0 8px}
@@ -223,8 +223,8 @@ body.tmrm .rmtip{display:block}
 <button class="btn" id="tclear">Clear team</button>
 </div>
 <div class="squad">
-<div class="form" id="form"></div>
 <div class="sum" id="sum"></div>
+<div class="form" id="form"></div>
 </div>
 <section class="pool">
 <div class="ph2"><h2>Bots</h2><input class="search" id="tq" type="search" placeholder="Find a bot" aria-label="Find a bot for the team" autocomplete="off"><div class="chips" id="tchips"></div></div>
@@ -257,7 +257,6 @@ const CLASSES=['Vanguard','Assault','Firepower','Recon','Support'];
 const PAL=['#ff4d5e','#ff9a3c','#ffe34d','#b9ff3a','#5fe6ff','#4da3ff','#b57bff','#ff7ad9','#c3cbe0','#4fd18b','#2ee6c4','#ffc93d','#d9a066','#ff9fb2','#8f9bb8','#ffffff'];/* share codes store the index: append only */
 const PAL_ORDER=[0,1,11,2,3,9,10,4,5,6,7,13,12,15,8,14];/* order shown in the colour picker */
 const TIER_COL={SS:6,S:0,A:1,B:2,C:3,D:4};
-const LINKS=[{ids:['hound','ratchet','prowl'],eff:'Hit and Dodge +5% / +10% / +15% at Link Power Lv.10 / 20 / 30'},{ids:['ratchet','swoop'],eff:'All damage taken -3% / -6% / -9% at Link Power Lv.10 / 20 / 30'}];
 const K_TL='tew-tiermaker-v1',K_TM='tew-team-v1',K_MODE='tew-mode';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -450,17 +449,12 @@ function renderTeam(){
   const nm=document.getElementById('tmname');if(document.activeElement!==nm)nm.value=team.name;
   const slotHTML=i=>{const id=team.slots[i],lab=`Position ${i+1} (${i<2?'front':'back'} row)`;
     if(!id)return`<button class="slot${selSlot===i?' sel':''}" data-slot="${i}" aria-label="${lab}, empty"><span class="ph3">${i+1}</span><span class="sn" style="color:var(--soft)">${i<2?'Front':'Back'}</span><span class="sm">&nbsp;</span></button>`;
-    const b=BY[id];return`<div style="position:relative"><button class="slot full${selSlot===i?' sel':''}" data-slot="${i}" style="--rc:${RC[b.rarity]}" aria-label="${lab}: ${esc(b.name)}"><span class="pn">${i+1}</span>${AV[id]?`<img src="${AV[id]}" alt="" draggable="false">`:''}<span class="sn">${esc(b.name)}</span><span class="sm"><i class="dot" style="background:${TRC[b.trait]}"></i>${b.trait} · ${b.cls}</span></button><button class="x" data-rm="${i}" aria-label="Remove ${esc(b.name)}">✕</button></div>`};
+    const b=BY[id];return`<div style="position:relative"><button class="slot full${selSlot===i?' sel':''}" data-slot="${i}" style="--rc:${RC[b.rarity]}" aria-label="${lab}: ${esc(b.name)}"><span class="pn">${i+1}</span>${AV[id]?`<img src="${AV[id]}" alt="" draggable="false">`:''}<span class="sn">${esc(b.name)}</span><span class="sm"><i class="dot" style="background:${TRC[b.trait]}"></i>${b.trait}</span></button><button class="x" data-rm="${i}" aria-label="Remove ${esc(b.name)}">✕</button></div>`};
   document.getElementById('form').innerHTML=`<p class="lt">Front row</p><div class="lane">${[1,0].map(slotHTML).join('')}</div><p class="lt" style="margin-top:14px">Back row</p><div class="lane">${[4,3,2].map(slotHTML).join('')}</div>`;
   const ids=team.slots.filter(Boolean),bonus=traitBonus(ids);
   const cnt=(key,vals)=>vals.map(v=>[v,ids.filter(id=>BY[id][key]===v).length]);
-  const bars=(rows,col)=>rows.map(([v,c])=>`<div class="br"><span>${v}</span><span><i style="--c:${col(v)};width:${c*20}%"></i></span><em>${c}</em></div>`).join('');
-  const links=LINKS.filter(l=>l.ids.every(id=>ids.includes(id)));
-  const near=LINKS.filter(l=>!links.includes(l)&&l.ids.filter(id=>ids.includes(id)).length>=l.ids.length-1&&ids.length<5).map(l=>l.ids.find(id=>!ids.includes(id)));
-  document.getElementById('sum').innerHTML=`<div><p class="sumh">Trait bonus</p>${bonus?`<div class="big"><b>ATK +${bonus.a}%</b><b>HP +${bonus.h}%</b></div><span class="note">${bonus.name}${ids.some(id=>BY[id].trait==='Inspiring')?' · Inspiring counted as the best Trait for this team':''}</span>`:`<div class="big"><b style="color:var(--soft)">No bonus yet</b></div><span class="note">${ids.length<3?'Add at least 3 bots.':'Needs 3 of one Trait, or 5 different Traits.'}</span>`}</div>
-<div><p class="sumh">Traits</p><div class="bars">${bars(cnt('trait',TRAITS),v=>TRC[v])}</div></div>
-<div><p class="sumh">Classes</p><div class="bars">${bars(cnt('cls',CLASSES),()=> 'var(--cyan)')}</div></div>
-<div><p class="sumh">Links</p><div class="lk">${links.length?links.map(l=>`<div><b>${l.ids.map(id=>esc(BY[id].name)).join(' + ')}</b>: ${l.eff}</div>`).join(''):'<span class="note">No recorded Link in this team.</span>'}${near.length?`<div class="note">Add ${near.map(id=>esc(BY[id].name)).join(' or ')} to complete a Link.</div>`:''}</div></div>`;
+  document.getElementById('sum').innerHTML=`<div class="tbo"><p class="sumh">Trait bonus</p>${bonus?`<div class="big"><b>ATK +${bonus.a}%</b><b>HP +${bonus.h}%</b></div><span class="note">${bonus.name}${ids.some(id=>BY[id].trait==='Inspiring')?' · Inspiring counted as the best Trait for this team':''}</span>`:`<div class="big"><b style="color:var(--soft)">No bonus yet</b></div><span class="note">${ids.length<3?'Add at least 3 bots.':'Needs 3 of one Trait, or 5 different Traits.'}</span>`}</div>
+<div class="ttr"><p class="sumh">Traits</p><div class="tp">${cnt('trait',TRAITS).map(([v,c])=>`<span class="${c?'':'z'}"><i class="dot" style="background:${TRC[v]}"></i>${v}<b>${c}</b></span>`).join('')}</div></div>`;
   const qq=tq.trim().toLowerCase(),vis=BOTS.filter(b=>(!tf||b.trait===tf)&&(!qq||b.name.toLowerCase().includes(qq)));
   document.getElementById('tpool').innerHTML=vis.length?vis.map(b=>tileHTML(b.id,team.slots.includes(b.id)?' used':'')).join(''):'<div class="empty">No bot matches.</div>';
   document.getElementById('tchips').innerHTML=['All',...TRAITS].map(t=>`<button class="chip" data-tf="${t}" aria-pressed="${(t==='All'&&!tf)||tf===t}">${t!=='All'?`<i class="dot" style="background:${TRC[t]}"></i>`:''}${t}</button>`).join('');
@@ -497,7 +491,7 @@ async function drawTL(){
   let y=HEAD;st.tiers.forEach((t,ri)=>{const h=hs[ri];x.fillStyle=t.color;x.fillRect(20,y,LAB,h);x.fillStyle='#1a2036';x.fillRect(20+LAB,y,W-40-LAB,h);
     x.fillStyle='#06122e';x.textAlign='center';const lab=t.label||'';fit(x,lab,LAB-20,lab.length<=2?64:40,900,'italic');x.fillText(lab,20+LAB/2,y+h/2);x.textAlign='left';
     t.items.forEach((id,k)=>portrait(x,id,20+LAB+P+(k%cols)*(T+G),y+P+Math.floor(k/cols)*(T+G),T,st.names));y+=h+3});
-  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat, sans-serif';x.fillText('Made with the ChronoMirage Eternal War tier maker · youtube.com/@chronomirageYT',30,H-FOOT/2);return c}
+  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat, sans-serif';x.fillText('Made with the ChronoMirage Tier Maker · tfew.guide',30,H-FOOT/2);return c}
 async function drawTM(){
   await fonts();const W=1400,H=820,T=210,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.textBaseline='middle';
   const g=x.createRadialGradient(W/2,0,40,W/2,0,700);g.addColorStop(0,'#1d2a55');g.addColorStop(1,'#111214');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -508,8 +502,8 @@ async function drawTM(){
   x.fillStyle='#a3b0cf';x.font='800 16px Montserrat, sans-serif';x.textAlign='center';x.fillText('FRONT ROW',W/2,rowY[0]-16);x.fillText('BACK ROW',W/2,rowY[1]-16);x.textAlign='left';
   team.slots.forEach((id,i)=>{const r=i<2?0:1,k=i<2?1-i:4-i,n=i<2?2:3,cx=cell(n,k),cy=rowY[r];const num=()=>{x.save();x.fillStyle='rgba(5,8,18,.85)';x.fillRect(cx+T-48,cy+T-44,40,36);x.fillStyle='#5fe6ff';x.font='900 24px Montserrat, sans-serif';x.textAlign='center';x.fillText(String(i+1),cx+T-28,cy+T-25);x.restore()};
     if(!id){x.strokeStyle='#2a3558';x.setLineDash([10,8]);x.lineWidth=3;x.strokeRect(cx,cy,T,T);x.setLineDash([]);x.save();x.fillStyle='rgba(95,230,255,.5)';x.font='italic 900 72px Montserrat, sans-serif';x.textAlign='center';x.fillText(String(i+1),cx+T/2,cy+T/2);x.restore();return}
-    portrait(x,id,cx,cy,T,false);num();const bt=BY[id];x.fillStyle='#fff';x.textAlign='center';fit(x,bt.name,T,20,800);x.fillText(bt.name,cx+T/2,cy+T+16);x.fillStyle=TRC[bt.trait];x.font='700 14px Montserrat, sans-serif';x.fillText(`${bt.trait} · ${bt.cls}`,cx+T/2,cy+T+38);x.textAlign='left'});
-  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat, sans-serif';x.fillText('Made with the ChronoMirage Eternal War team builder · youtube.com/@chronomirageYT',30,H-28);return c}
+    portrait(x,id,cx,cy,T,false);num();const bt=BY[id];x.fillStyle='#fff';x.textAlign='center';fit(x,bt.name,T,20,800);x.fillText(bt.name,cx+T/2,cy+T+16);x.fillStyle=TRC[bt.trait];x.font='700 14px Montserrat, sans-serif';x.fillText(bt.trait,cx+T/2,cy+T+38);x.textAlign='left'});
+  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat, sans-serif';x.fillText('Made with the ChronoMirage Team Builder · tfew.guide',30,H-28);return c}
 async function exportImg(btn,draw,name){btn.disabled=true;try{const c=await draw();const fn=(name||'eternal-war').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'eternal-war';const blob=await new Promise(r=>c.toBlob(r,'image/png'));
   const url=URL.createObjectURL(blob);
   if(matchMedia('(pointer:coarse)').matches){openModal(`<h3>Your image</h3><p>Long-press the image to save it to your photos, or use Download.</p><img src="${url}" alt="Exported image"><div class="mrow"><a class="btn pri" href="${url}" download="${fn}.png" style="display:inline-flex;align-items:center;text-decoration:none">Download</a><button class="btn" data-close>Close</button></div>`,true);return}

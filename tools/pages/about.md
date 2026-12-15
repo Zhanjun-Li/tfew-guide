@@ -4,7 +4,7 @@
 
 - **[Bot Database](/)**: every bot's skills by level, plus Supercharge and Talents, with tiers from the ChronoMirage tier list.
 - **[Tier Maker](/tier-maker/#tiers)**: rank the bots yourself, then save your list as an image or share it as a link.
-- **[Team Builder](/tier-maker/#team)**: plan a five-bot formation laid out like the in-game screen, with Trait bonuses and Links worked out for you.
+- **[Team Builder](/tier-maker/#team)**: plan a five-bot formation laid out like the in-game screen, with the Trait bonus worked out for you.
 - **[Articles](/articles/)**: written versions of the ChronoMirage videos, including bot guides and tier lists.
 - **[Daily Checklist](/daily/)**: the daily tasks, reset on the game's schedule and shown in your local time.
 
