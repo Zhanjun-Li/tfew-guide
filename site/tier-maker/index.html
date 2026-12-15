@@ -178,33 +178,22 @@ body.tmrm .rmtip{display:block}
 </style>
 <style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}
 /*tmside*/
-@media(min-width:1100px){
-#v-tm:not([hidden]){display:grid;column-gap:20px;align-items:start}
+@media(min-width:1280px){
+#v-tm:not([hidden]){display:grid;grid-template-columns:260px minmax(0,1fr) 460px;grid-template-rows:auto auto auto 1fr;grid-template-areas:"n n p" "b b p" "s f p" "h h p";column-gap:0;align-items:start}
 #v-tm .squad{display:contents}
-#v-tm .tname{grid-area:n}#v-tm .bar{grid-area:b}#v-tm .sum{grid-area:s}#v-tm .form{grid-area:f}#v-tm .hint{grid-area:h}
-#v-tm .pool{grid-area:p;margin-top:0;position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+#v-tm .tname{grid-area:n}#v-tm .bar{grid-area:b}#v-tm .sum{grid-area:s}#v-tm .form{grid-area:f}#v-tm .hint{grid-area:h;margin-right:20px}
+#v-tm .pool{grid-area:p;margin:0 0 0 20px;position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
 #v-tm .pool .ph2 .search{flex:1 1 100%;max-width:none}
 #v-tm .poolbox{flex:1;overflow-y:auto;--t:76px;justify-content:flex-start}
-#v-tm .form{margin-top:14px}
-#v-tm[data-lay=a]{grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"n p" "b p" "s p" "f p" "h p"}
-#v-tm[data-lay=a] .sum{padding:22px 24px;gap:18px 48px}
-#v-tm[data-lay=a] .sum .big b{font-size:46px}
-#v-tm[data-lay=a] .tp span{height:44px;padding:0 16px;font-size:14.5px}
-#v-tm[data-lay=a] .tp span b{font-size:17px}
-#v-tm[data-lay=b]{grid-template-columns:260px minmax(0,1fr) 420px;grid-template-rows:auto auto auto 1fr;grid-template-areas:"n n p" "b b p" "s f p" "h h p"}
-#v-tm[data-lay=b] .sum{margin-top:14px;align-self:stretch}
-#v-tm[data-lay=c]{grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"n p" "b p" "f p" "s p" "h p"}
-#v-tm[data-lay=c] .sum{margin-top:14px;padding:20px 24px;gap:18px 48px}
-#v-tm[data-lay=c] .sum .big b{font-size:44px}
-#v-tm[data-lay=b] .sum,#v-tm[data-lay=c] .ttr{flex-direction:column}
-#v-tm[data-lay=b] .sum{flex-direction:column;flex-wrap:nowrap;gap:22px}
-#v-tm[data-lay=b] .sum .big{flex-direction:column;gap:2px}
-#v-tm[data-lay=b] .sum .big b{font-size:34px}
-#v-tm[data-lay=b] .tp,#v-tm[data-lay=c] .tp{flex-direction:column;gap:8px}
-#v-tm[data-lay=c] .ttr{flex:1;min-width:280px}
-#v-tm[data-lay=c] .tp{display:grid;grid-template-columns:1fr 1fr}
-#v-tm[data-lay=b] .tp span,#v-tm[data-lay=c] .tp span{height:42px;font-size:14px;padding:0 14px}
-#v-tm[data-lay=b] .tp span b,#v-tm[data-lay=c] .tp span b{margin-left:auto;font-size:17px}
+#v-tm .sum,#v-tm .form{margin-top:14px;align-self:stretch}
+#v-tm .sum{align-items:stretch;border-right:1.5px solid var(--line);border-radius:14px 0 0 14px;flex-direction:column;flex-wrap:nowrap;gap:22px;padding:18px 18px 20px;min-width:0}
+#v-tm .form{border-left:0;border-radius:0 14px 14px 0}
+#v-tm .tbo{min-width:0}
+#v-tm .sum .big{flex-direction:column;gap:2px}
+#v-tm .sum .big b{font-size:32px;line-height:1.1;overflow-wrap:anywhere}
+#v-tm .tp{flex-direction:column;gap:8px}
+#v-tm .tp span{width:100%;box-sizing:border-box;height:42px;font-size:14px;padding:0 14px}
+#v-tm .tp span b{margin-left:auto;font-size:17px}
 }
 </style>
 <!--ads--><meta name="google-adsense-account" content="ca-pub-6483284745609256"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6483284745609256" crossorigin="anonymous"></script><!--/ads-->
@@ -589,7 +578,6 @@ function navHash(){const h=location.hash;if(h!=='#team'&&h!=='#tiers')return fal
 window.addEventListener('hashchange',()=>{if(navHash())renderAll();else fromHash(true)});
 navHash();renderAll();fromHash(true);
 }
-try{const L=new URLSearchParams(location.search).get('lay');document.getElementById('v-tm').dataset.lay=/^[abc]$/.test(L||'')?L:'a'}catch(e){document.getElementById('v-tm').dataset.lay='a'}
 </script>
 </body>
 </html>
