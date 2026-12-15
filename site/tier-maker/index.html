@@ -196,7 +196,13 @@ body.tmrm .rmtip{display:block}
 #v-tm .tp span b{margin-left:auto;font-size:17px}
 }
 </style>
-<style>/*nav3*/.site .ls{display:none}@media(max-width:600px){.site .in{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px 6px}.site .brand{flex-direction:row;align-items:center;gap:8px;flex:1 1 0;min-width:0}.site .cm{order:-1;gap:0;font-size:0;flex:none}.site .cm span{display:none}.site .cm img{width:26px;height:26px;margin:0}.site .bt1{font-size:17px}.site .yt{order:2;flex:none;height:34px;padding:0 10px}.site .nl{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow:visible;margin:0 -4px}.site .nl a{font-size:12.5px;padding:7px 7px;border-radius:8px}.site .lf{display:none}.site .ls{display:inline}}/*/nav3*/</style>
+<style>/*nav3*/.site .ls{display:none}@media(max-width:600px){.site .in{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px 6px}.site .brand{flex-direction:row;align-items:center;gap:8px;flex:1 1 0;min-width:0}.site .cm{order:-1;gap:0;font-size:0;flex:none}.site .cm span{display:none}.site .cm img{width:26px;height:26px;margin:0}.site .bt1{font-size:17px}.site .yt{order:2;flex:none;height:34px;padding:0 10px}.site .nl{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow:visible;margin:0 -4px}.site .nl a{font-size:12.5px;padding:7px 7px;border-radius:8px}.site .lf{display:none}.site .ls{display:inline}}/*/nav3*//*icbtn*/@media(max-width:700px){:root{--s:min(96px,calc((100vw - 96px)/3))}#v-tm .lane{flex-wrap:nowrap;gap:6px}#v-tm .form{padding:12px 8px 14px}}
+#v-tl .tile{-webkit-touch-callout:none}
+.btn .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn .ic.av{width:22px;height:22px;border-radius:50%;stroke:none}
+.bar .btn{display:inline-flex;align-items:center;gap:7px;padding:0 12px;font-size:13.5px}.bar{gap:6px}
+@media(max-width:700px){header .sub{display:none}.bar{gap:4px}.bar .sp{display:none}.bar .btn{width:36px;height:38px;border-radius:9px;padding:0;justify-content:center}.bar .btn .bl{display:none}.bar .btn .ic{width:20px;height:20px}.bar .btn .ic.av{width:26px;height:26px}}
+</style>
 <!--ads--><meta name="google-adsense-account" content="ca-pub-6483284745609256"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6483284745609256" crossorigin="anonymous"></script><!--/ads-->
 </head>
 <body>
@@ -204,43 +210,39 @@ body.tmrm .rmtip{display:block}
 <div class="wrap">
 <header>
 <div>
-<h1>Eternal War <b>Tier Maker</b></h1>
+<h1 id="h1">Tier <b>Maker</b></h1>
 <p class="sub">Rank every bot, build a squad, share it with a code. Bot details: <a href="/">Eternal War Bot Database</a></p>
 </div>
 </header>
-<div class="tabs" role="tablist">
-<button class="tab" role="tab" id="tab-tl" data-mode="tl">Tier list</button>
-<button class="tab" role="tab" id="tab-tm" data-mode="tm">Team builder</button>
-</div>
 <div class="banner" id="banner"><span id="btext"></span><button class="btn yel" id="bkeep">Save as mine</button><button class="btn" id="bback">Back to mine</button></div>
 
 <section id="v-tl">
 <input class="tname" id="title" maxlength="60" aria-label="Tier list title" spellcheck="false">
 <div class="bar">
-<button class="btn pri" id="exp">Save as image</button>
-<button class="btn" id="share">Share code</button>
-<button class="btn" id="copy">Copy as text</button>
-<button class="btn" id="undo" disabled>Undo</button>
+<button class="btn pri" id="exp" title="Save as image" aria-label="Save as image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="bl">Save as image</span></button>
+<button class="btn" id="share" title="Share code" aria-label="Share code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="bl">Share code</span></button>
+<button class="btn" id="copy" title="Copy as text" aria-label="Copy as text"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="bl">Copy as text</span></button>
+<button class="btn" id="undo" disabled title="Undo" aria-label="Undo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="bl">Undo</span></button>
 <span class="sp"></span>
-<button class="btn" id="edit" aria-pressed="false">Edit tiers</button>
-<button class="btn" id="names" aria-pressed="true">Names</button>
-<button class="btn" id="preset">Load ChronoMirage list</button>
-<button class="btn" id="rtiers" title="Back to SS, S, A, B, C, D with the default colours. Bots stay where they are.">Reset tiers</button><button class="btn" id="clear" title="Send every bot back to the pool. Your tiers stay as they are.">Clear bots</button>
+<button class="btn" id="edit" aria-pressed="false" title="Edit tiers" aria-label="Edit tiers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span class="bl">Edit tiers</span></button>
+<button class="btn" id="names" aria-pressed="true" title="Names" aria-label="Names"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg><span class="bl">Names</span></button>
+<button class="btn" id="preset" title="Load ChronoMirage list" aria-label="Load ChronoMirage list"><img class="ic av" src="/img/chronomirage.jpg" alt="" width="22" height="22"><span class="bl">Load ChronoMirage list</span></button>
+<button class="btn" id="rtiers" title="Back to SS, S, A, B, C, D with the default colours. Bots stay where they are." aria-label="Reset tiers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="bl">Reset tiers</span></button><button class="btn" id="clear" title="Send every bot back to the pool. Your tiers stay as they are." aria-label="Clear bots"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="bl">Clear bots</span></button>
 </div>
 <div class="board" id="board"></div>
 <section class="pool">
 <div class="ph2"><h2>Bots</h2><span class="ct" id="pct"></span><input class="search" id="q" type="search" placeholder="Find a bot" aria-label="Find a bot" autocomplete="off"></div>
 <div class="items poolbox" id="pool" data-zone="pool"></div>
 </section>
-<p class="hint">Mouse: drag a portrait anywhere, drop it back in Bots to unrank it. Touch: tap a bot, then tap a tier. Keys: select a bot, then <kbd>1</kbd>–<kbd>9</kbd> for a tier, <kbd>0</kbd> to unrank, <kbd>Esc</kbd> to cancel.</p>
+<p class="hint">Mouse: drag a portrait anywhere, drop it back in Bots to unrank it. Touch: hold a portrait, then drag it to a tier, or tap a bot, then tap a tier. Keys: select a bot, then <kbd>1</kbd>–<kbd>9</kbd> for a tier, <kbd>0</kbd> to unrank, <kbd>Esc</kbd> to cancel.</p>
 </section>
 
 <section id="v-tm" hidden>
 <input class="tname" id="tmname" maxlength="40" aria-label="Team name" spellcheck="false">
 <div class="bar">
-<button class="btn pri" id="texp">Save as image</button>
-<button class="btn" id="tshare">Share code</button>
-<button class="btn" id="tclear">Clear team</button>
+<button class="btn pri" id="texp" title="Save as image" aria-label="Save as image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="bl">Save as image</span></button>
+<button class="btn" id="tshare" title="Share code" aria-label="Share code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="bl">Share code</span></button>
+<button class="btn" id="tclear" title="Clear team" aria-label="Clear team"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="bl">Clear team</span></button>
 </div>
 <div class="squad">
 <div class="sum" id="sum"></div>
@@ -344,13 +346,12 @@ document.getElementById('tshare').addEventListener('click',()=>shareModal('tm'))
 /* ---------- tabs + banner ---------- */
 function renderAll(){
   document.getElementById('v-tl').hidden=mode!=='tl';document.getElementById('v-tm').hidden=mode!=='tm';
-  document.getElementById('tab-tl').setAttribute('aria-selected',mode==='tl');document.getElementById('tab-tm').setAttribute('aria-selected',mode==='tm');
+  document.getElementById('h1').innerHTML=mode==='tm'?'Team <b>Builder</b>':'Tier <b>Maker</b>';document.title=(mode==='tm'?'Team Builder':'Tier Maker')+' | Transformers: Eternal War | ChronoMirage';
   const bn=document.getElementById('banner');bn.classList.toggle('on',!!viewing&&viewing===mode);
   document.getElementById('btext').textContent=viewing==='tl'?'You are viewing a shared tier list. Your own board is safe until you save this one.':'You are viewing a shared team. Your own team is safe until you save this one.';
   document.querySelectorAll('.nl a[data-m]').forEach(a=>a.setAttribute('aria-current',a.dataset.m===mode?'page':'false'));
   if(mode==='tl')render();else renderTeam();
 }
-document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;mode=t.dataset.mode;ls.set(K_MODE,mode);sel=null;selSlot=null;try{const nh=mode==='tm'?'#team':'#tiers';if(location.hash!==nh)history.pushState(null,'',location.pathname+nh)}catch(e){}renderAll()});
 
 /* ---------- tier list ---------- */
 function tileHTML(id,extra){const b=BY[id],a=AV[id];return`<button class="tile${sel===id?' sel':''}${extra||''}" data-id="${id}" style="--rc:${RC[b.rarity]}" aria-label="${esc(b.name)}, ${b.rarity}" title="${esc(b.name)}">${a?`<img src="${a}" alt="" draggable="false">`:`<span class="tx">${esc(b.name)}</span>`}<span class="nm">${esc(b.name)}</span></button>`}
@@ -432,21 +433,37 @@ document.addEventListener('keydown',e=>{
 let dr=null,ph=null,ghost=null,lastOver=null;
 document.getElementById('v-tl').addEventListener('pointerdown',e=>{const tile=e.target.closest('.tile');if(!tile||e.pointerType==='touch'||e.button!==0)return;dr={id:tile.dataset.id,el:tile,x:e.clientX,y:e.clientY,on:false,zone:null,idx:null}});
 function slot(zone,x,y){const ts=[...zone.querySelectorAll('.tile:not(.dragging)')];for(let i=0;i<ts.length;i++){const r=ts[i].getBoundingClientRect();if(y<r.top||(y<=r.bottom&&x<r.left+r.width/2))return{i,before:ts[i]}}return{i:ts.length,before:null}}
-window.addEventListener('pointermove',e=>{
-  if(!dr)return;
-  if(!dr.on){if(Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<6)return;dr.on=true;sel=null;document.getElementById('mv').classList.remove('on');document.querySelectorAll('.tile.sel').forEach(t=>t.classList.remove('sel'));
-    const r=dr.el.getBoundingClientRect();dr.ox=dr.x-r.left;dr.oy=dr.y-r.top;ghost=dr.el.cloneNode(true);ghost.classList.add('ghost');ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';document.body.appendChild(ghost);dr.el.classList.add('dragging');ph=document.createElement('div');ph.className='ph'}
-  ghost.style.transform=`translate(${e.clientX-dr.ox}px,${e.clientY-dr.oy}px) rotate(-3deg)`;
-  const under=document.elementFromPoint(e.clientX,e.clientY),zone=under&&under.closest('#v-tl [data-zone]');
+function drBegin(){dr.on=true;sel=null;document.getElementById('mv').classList.remove('on');document.querySelectorAll('.tile.sel').forEach(t=>t.classList.remove('sel'));
+    const r=dr.el.getBoundingClientRect();dr.ox=dr.touch?r.width/2:dr.x-r.left;dr.oy=dr.touch?r.height/2:dr.y-r.top;ghost=dr.el.cloneNode(true);ghost.classList.add('ghost');ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';document.body.appendChild(ghost);dr.el.classList.add('dragging');ph=document.createElement('div');ph.className='ph'}
+function drMove(x,y){
+  dr.cx=x;dr.cy=y;
+  ghost.style.transform=`translate(${x-dr.ox}px,${y-dr.oy}px) rotate(-3deg)`;
+  const under=document.elementFromPoint(x,y),zone=under&&under.closest('#v-tl [data-zone]');
   if(lastOver&&lastOver!==zone)lastOver.classList.remove('over');
   if(!zone){ph.remove();dr.zone=null;lastOver=null;return}
   zone.classList.add('over');lastOver=zone;dr.zone=zone.dataset.zone;
   if(dr.zone==='pool'){ph.remove();dr.idx=null;return}
-  const s=slot(zone,e.clientX,e.clientY);dr.idx=s.i;if(s.before)zone.insertBefore(ph,s.before);else zone.appendChild(ph);
+  const s=slot(zone,x,y);dr.idx=s.i;if(s.before)zone.insertBefore(ph,s.before);else zone.appendChild(ph);
+}
+window.addEventListener('pointermove',e=>{
+  if(!dr||dr.touch)return;
+  if(!dr.on){if(Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<6)return;drBegin()}
+  drMove(e.clientX,e.clientY);
 });
+/* touch: hold a portrait for a moment, then drag it */
+let tl=null;
+function tlScroll(){if(!tl||!tl.live||!dr)return;tl.raf=0;const E=70,y=dr.cy,v=y<E?-(E-y)/3:y>innerHeight-E?(y-(innerHeight-E))/3:0;if(v){scrollBy(0,v);drMove(dr.cx,dr.cy);tl.raf=requestAnimationFrame(tlScroll)}}
+document.getElementById('v-tl').addEventListener('touchstart',e=>{if(e.touches.length!==1||editing)return;const tile=e.target.closest('.tile');if(!tile)return;const t=e.touches[0];
+  tl={x:t.clientX,y:t.clientY,timer:setTimeout(()=>{if(!tl)return;dr={id:tile.dataset.id,el:tile,x:tl.x,y:tl.y,on:false,zone:null,idx:null,touch:true};drBegin();drMove(tl.x,tl.y);tl.live=true;if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}},220)}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!tl)return;const t=e.touches[0];
+  if(!tl.live){if(Math.hypot(t.clientX-tl.x,t.clientY-tl.y)>8){clearTimeout(tl.timer);tl=null}else{tl.x=t.clientX;tl.y=t.clientY}return}
+  e.preventDefault();drMove(t.clientX,t.clientY);if(!tl.raf)tl.raf=requestAnimationFrame(tlScroll)},{passive:false});
+document.addEventListener('touchend',e=>{if(!tl)return;clearTimeout(tl.timer);if(tl.live){e.preventDefault();endDrag(true);justDragged=true;setTimeout(()=>justDragged=false,150)}tl=null},{passive:false});
+document.addEventListener('touchcancel',()=>{if(!tl)return;clearTimeout(tl.timer);if(tl.live)endDrag(false);tl=null});
+document.getElementById('v-tl').addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
 function endDrag(ok){if(!dr)return;const d=dr;dr=null;if(!d.on)return;justDragged=true;setTimeout(()=>justDragged=false,50);ghost&&ghost.remove();ph&&ph.remove();lastOver&&lastOver.classList.remove('over');lastOver=null;d.el.classList.remove('dragging');if(ok&&d.zone)move(d.id,d.zone,d.idx)}
-window.addEventListener('pointerup',()=>endDrag(true));
-window.addEventListener('pointercancel',()=>endDrag(false));
+window.addEventListener('pointerup',()=>{if(dr&&dr.touch)return;endDrag(true)});
+window.addEventListener('pointercancel',()=>{if(dr&&dr.touch)return;endDrag(false)});
 function asText(){return st.title+'\n'+st.tiers.map(t=>`${t.label||'?'}: ${t.items.map(id=>BY[id].name).join(', ')||'-'}`).join('\n')+'\n\nOpen it: '+PAGE+'#'+encTL(st)}
 document.getElementById('copy').addEventListener('click',async()=>{const t=asText();try{await navigator.clipboard.writeText(t);toast('Tier list copied as text, with a link.')}catch(e){openModal(`<h3>Copy your tier list</h3><textarea id="ta" readonly style="height:220px">${esc(t)}</textarea><div class="mrow"><button class="btn" data-close>Close</button></div>`);document.getElementById('ta').select()}});
 

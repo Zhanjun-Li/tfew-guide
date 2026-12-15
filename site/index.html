@@ -167,9 +167,15 @@ footer{color:var(--soft);font-size:13px;padding:0 0 30px}
 @media(max-width:600px){.tier .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tier .card .nm{font-size:9.5px;padding:12px 2px 5px}.tier .card{width:auto;height:auto;aspect-ratio:1}}
 /*nav2*/.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
 .vid{display:inline-flex;align-items:center;gap:7px;margin:10px 0 0;color:var(--soft);font:700 13px Montserrat,sans-serif;text-decoration:none}.vid svg{width:20px;height:20px;flex:none}.vid:hover{color:var(--ink);text-decoration:underline}
-/*ftog*/.ftog{display:none}
+/*ftog*/.ftog{display:none}.count .cs{display:none}
 @media(max-width:600px){
-.ftog{display:inline-flex;align-items:center;gap:8px;margin-top:12px;height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 14px Montserrat,sans-serif;cursor:pointer}
+.count .cf{display:none}.count .cs{display:inline;font:800 15px Montserrat,sans-serif}
+.hrow .sub{display:none}
+.tools{gap:10px}
+.tools .sortg{order:5;flex-basis:100%}
+.tools .count{margin-left:auto}
+.tools .ftog{margin:0}
+.ftog{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 auto;height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 14px Montserrat,sans-serif;cursor:pointer}
 .ftog svg{width:18px;height:18px}
 .ftog b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--cyan);color:#06122e;font:900 12px Montserrat,sans-serif}
 .ftog b:empty{display:none}
@@ -187,13 +193,12 @@ footer{color:var(--soft);font-size:13px;padding:0 0 30px}
 <nav class="site" aria-label="Site"><div class="in"><div class="brand"><a class="bt1" href="/">Transformers: <b>Eternal War</b></a><a class="cm" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><img src="/img/chronomirage.jpg" width="22" height="22" alt="">by <span>ChronoMirage</span></a></div><div class="nl"><a href="/" data-m="db" aria-current="page"><span class="lf">Bot Database</span><span class="ls">Bot DB</span></a><a href="/tier-maker/#tiers" data-m="tl">Tier Maker</a><a href="/tier-maker/#team" data-m="tm">Team Builder</a><a href="/articles/">Articles</a><a href="/daily/"><span class="lf">Daily Checklist</span><span class="ls">Dailies</span></a></div><a class="yt" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#e62117"/></svg><span class="lbl">YouTube</span></a></div></nav>
 <div class="wrap">
 <header>
-<div class="hrow"><div><h1>Eternal War <b>Bot Database</b></h1>
+<div class="hrow"><div><h1>Bot <b>Database</b></h1>
 <p class="sub">Every bot's skills by level, Supercharge and Talents for Transformers: Eternal War. Tiers from the ChronoMirage tier list. Want your own? Try the <a href="/tier-maker/#tiers">Tier Maker</a>.</p></div></div>
 <div class="tools">
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg><input id="q" type="search" placeholder="Search bots, skills or effects: Stun, Shield, Energy…" autocomplete="off" aria-label="Search"></label>
-<div class="vw" id="vw" role="group" aria-label="View"><button type="button" data-view="tiers" aria-pressed="true">Tiers</button><button type="button" data-view="list" aria-pressed="false">List</button></div><div class="sortg" id="sortg" role="group" aria-label="Sort" hidden><span>Sort</span><button type="button" class="chip" data-sort="az" aria-pressed="true">A to Z</button><button type="button" class="chip" data-sort="rarity" aria-pressed="false">Rarity</button><button type="button" class="chip" data-sort="tier" aria-pressed="false">Tier</button></div><span class="count" id="count"></span>
+<div class="vw" id="vw" role="group" aria-label="View"><button type="button" data-view="tiers" aria-pressed="false">Tiers</button><button type="button" data-view="list" aria-pressed="true">List</button></div><div class="sortg" id="sortg" role="group" aria-label="Sort" hidden><span>Sort</span><button type="button" class="chip" data-sort="az" aria-pressed="true">A to Z</button><button type="button" class="chip" data-sort="rarity" aria-pressed="false">Rarity</button><button type="button" class="chip" data-sort="tier" aria-pressed="false">Tier</button></div><span class="count" id="count"></span><button type="button" class="ftog" id="ftog" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Filters<b id="fcount"></b><i class="chev" aria-hidden="true"></i></button>
 </div>
-<button type="button" class="ftog" id="ftog" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Filters<b id="fcount"></b><i class="chev" aria-hidden="true"></i></button>
 <div class="filters" id="filters"></div>
 </header>
 <main>
@@ -241,7 +246,7 @@ const hl=s=>{const t=esc(s);if(q.length<2)return t;const k=esc(q).replace(/[.*+?
 function hitOf(b){if(q.length<2||b.n.toLowerCase().includes(q))return'';const s=(skills[b.n]||[]).find(s=>(s[2]+' '+s[6]).toLowerCase().includes(q));if(s)return s[2]||s[1];const sc=D.SC[b.n];if(sc&&sc.e.join(' ').toLowerCase().includes(q))return'Supercharge';return'Talent'}
 function visible(b){for(const k in sel)if(sel[k].size&&!sel[k].has(b[k]))return false;return!q||b.text.includes(q)}
 let view='tiers',sortBy='az';
-try{view=localStorage.getItem('tew-view')==='list'?'list':'tiers';sortBy=localStorage.getItem('tew-sort')||'az'}catch(e){}
+view='list';try{sortBy=localStorage.getItem('tew-sort')||'az'}catch(e){}
 if(!['az','rarity','tier'].includes(sortBy))sortBy='az';
 const SHY={Thundercracker:'Thunder&shy;cracker',Motormaster:'Motor&shy;master',Bonecrusher:'Bone&shy;crusher',Trailbreaker:'Trail&shy;breaker',Cliffjumper:'Cliff&shy;jumper',Sunstreaker:'Sun&shy;streaker'};
 const TORD=['SS','S','A','B','C','D'],RORD=['Myth','Legendary','Epic'];
@@ -249,7 +254,7 @@ function tileHTML(b){const h=hitOf(b),a=AV[b.id];return`<button class="card" id=
 function rowHTML(b){const h=hitOf(b),a=AV[b.id];const inner=`<span class="nm">${esc(b.n)}</span><span class="mt"><i class="dot" style="background:${TRC[b.tr]}"></i>${b.tr}<br><span class="sep"> · </span>${b.c} · <em>${b.r}</em></span>${h?`<span class="hit">in ${esc(h)}</span>`:''}`;return`<button class="card${a?' av':''}" id="c-${b.id}" data-id="${b.id}" style="--rc:${RC[b.r]}" aria-current="${cur&&cur.id===b.id}">${a?`<img src="${a}" alt="" width="56" height="56" loading="lazy"><span class="tx">${inner}</span>`:inner}<span class="tc" style="background:${TIERC[b.t]}" aria-label="Tier ${b.t}">${b.t}</span></button>`}
 function renderRoster(){
   const vis=bots.filter(visible);
-  document.getElementById('count').textContent=`${vis.length} of ${bots.length} bots`;
+  document.getElementById('count').innerHTML=`<span class="cf">${vis.length} of ${bots.length} bots</span><span class="cs">${vis.length}/${bots.length}</span>`;
   document.querySelectorAll('#vw button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.view===view));
   document.querySelectorAll('#sortg .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sort===sortBy));
   document.getElementById('sortg').hidden=view!=='list';
