@@ -26,39 +26,47 @@ ARTICLES = [
     dict(slug='tier-list-december-2026', kind='Tier list', date='December 2026',
          title='Transformers: Eternal War Tier List (December 2026)', h1='Eternal War <b>Tier&nbsp;List</b>, December&nbsp;2026',
          desc='All 38 bots ranked from SS to D, with the reasoning behind every placement.',
-         bots=['jetfire', 'grimlock', 'hook', 'optimus-prime'],yt='vtQ8nGE-sf8'),
+         bots=['jetfire', 'grimlock', 'hook', 'optimus-prime'], yt='vtQ8nGE-sf8'),
     dict(slug='hound-guide', kind='Bot guide', date='December 2026',
          title='Hound Guide: RNG Is at the Mercy of You', h1='Hound Guide: <b>RNG Is at the Mercy of You</b>',
          desc='The Holo-Field, his Supercharge and Talent, and how he compares with Prowl.',
-         bots=['hound'],yt='fYOiyTtqVX0'),
+         bots=['hound'], yt='fYOiyTtqVX0'),
     dict(slug='mirage-chaos-explained', kind='Bot guide', date='December 2026',
          title='Is Mirage Good? Chaos Explained', h1='Is Mirage Good? <b>Chaos Explained</b>',
          desc='What Chaos really does, two test results, and why he wants Bumblebee without Jazz.',
-         bots=['mirage'],yt='lGhXHJtsMnM'),
+         bots=['mirage'], yt='lGhXHJtsMnM'),
     dict(slug='dead-end-guide', kind='Bot guide', date='December 2026',
          title='Dead End Guide: Three Rules for Picking His Teammates', h1='Dead End Guide: <b>Three Rules for Picking His Teammates</b>',
          desc='No control Ultimates, cast often, cast at different times, and the bots that fit.',
-         bots=['dead-end'],yt='8hdx0agNaow'),
+         bots=['dead-end'], yt='8hdx0agNaow'),
     dict(slug='motormaster', kind='Bot guide', date='December 2026',
          title='I Severely Underestimated Motormaster', h1='I Severely Underestimated <b>Motormaster</b>',
          desc='The wrong skill description, why Vanguards matter, and what he becomes at high stars.',
-         bots=['motormaster'],yt='Jc6JZeCQKGc'),
+         bots=['motormaster'], yt='Jc6JZeCQKGc'),
     dict(slug='prowl-guide', kind='Bot guide', date='December 2026',
          title='Prowl Guide: How Enemy Skills Fail 74% of the Time', h1='Prowl Guide: <b>How Enemy Skills Fail 74% of the Time</b>',
          desc='Battle Analysis, the 74% math, and how to get his first Ultimate out early.',
-         bots=['prowl'],yt='wvkKBATSxPo'),
+         bots=['prowl'], yt='wvkKBATSxPo'),
     dict(slug='swoop-guide', kind='Bot guide', date='December 2026',
          title='Swoop Guide: B Tier, Until 9/9 Talent', h1='Swoop Guide: <b>B Tier, Until 9/9 Talent</b>',
          desc='His skills, why he is B tier, and what he turns into with all 9 exclusive calibrators.',
-         bots=['swoop'],yt='NqJrdPhauLk'),
+         bots=['swoop'], yt='NqJrdPhauLk'),
+    dict(slug='things-you-might-miss', kind='Tips', date='December 2026',
+         title='Things You Might Miss in Eternal War', h1='Things You Might <b>Miss</b>',
+         desc='The best event-shop deal, the two best Combat Cores, the full-stars trick for Warrior Trial, and what the December 2 update meant.',
+         bots=['grimlock', 'optimus-prime', 'starscream', 'swoop'], yt='uj3uF_SR9ck'),
     dict(slug='optimus-prime-has-no-weakness', kind='Bot guide', date='November 2026',
          title='Optimus Prime Has No Weakness', h1='Optimus Prime Has <b>No Weakness</b>',
          desc="Why you can't burst him down or wear him down, and how to build him.",
-         bots=['optimus-prime'],yt='Hd6S5dCCioY'),
+         bots=['optimus-prime'], yt='Hd6S5dCCioY'),
     dict(slug='thundercracker-guide', kind='Bot guide', date='November 2026',
          title='Thundercracker Guide: The Best F2P Damage Dealer', h1='Thundercracker Guide: <b>The Best F2P Damage Dealer</b>',
          desc='How Time Bombs work, why he needs Optimus Prime and Hook, and what to build on him.',
-         bots=['thundercracker'],yt='u2EgvoCCfOY'),
+         bots=['thundercracker'], yt='u2EgvoCCfOY'),
+    dict(slug='how-to-counter-starscream', kind='Strategy', date='November 2026',
+         title='How to Counter Starscream and Ratchet', h1='How to Counter <b>Starscream</b> and Ratchet',
+         desc="Their control skills hit your highest-Attack bot. Make that your tank and your damage dealers are free.",
+         bots=['starscream', 'ratchet'], yt='SAdbRYIATfk'),
 ]
 
 TIERS = ['SS', 'S', 'A', 'B', 'C', 'D']
@@ -328,6 +336,9 @@ def article_page(i, a):
     if a['kind'] == 'Tier list':
         hero = ''
         by = 'By ChronoMirage · Make your own with the <a href="/tier-maker/#tiers">Tier Maker</a>'
+    elif a['kind'] == 'Tips':
+        hero = ''
+        by = 'By ChronoMirage · Bot details in the <a href="/">Bot Database</a>'
     else:
         b = BOTS[a['bots'][0]]
         hero = f'<div class="hero">{portrait(b["id"], 112)}</div>'
