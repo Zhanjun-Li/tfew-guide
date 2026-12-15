@@ -207,6 +207,18 @@ body.tmrm .rmtip{display:block}
 #delpop button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:9px;border:1.5px solid var(--line);background:#161b2e;color:var(--ink);text-align:left;cursor:pointer}
 #delpop b{font:800 14px Montserrat,sans-serif}#delpop small{color:var(--soft);font-size:12px;line-height:1.35}
 @media(max-width:700px){.btn.mob{display:inline-flex}.btn.desk{display:none!important}.bar .btn:has(.keep){width:auto;padding:0 12px}.bar .btn .bl.keep{display:inline;font-size:13px}#v-tm .sum{display:none}}
+/*ftog*/.ftog{display:none}
+@media(max-width:700px){
+#v-tm .ph2 h2{display:none}#v-tm .ph2 .search{flex:1 1 0;min-width:0}
+.ftog{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 14px Montserrat,sans-serif;cursor:pointer;flex:none}
+.ftog svg{width:18px;height:18px}
+.ftog b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--cyan);color:#06122e;font:900 12px Montserrat,sans-serif}
+.ftog b:empty{display:none}
+.ftog .chev{width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px;transition:transform .15s}
+.ftog[aria-expanded=true] .chev{transform:rotate(225deg) translateY(-2px)}
+#tchips{display:none;flex-basis:100%}
+#tchips.open{display:flex}
+}
 </style>
 <!--ads--><meta name="google-adsense-account" content="ca-pub-6483284745609256"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6483284745609256" crossorigin="anonymous"></script><!--/ads-->
 </head>
@@ -253,7 +265,7 @@ body.tmrm .rmtip{display:block}
 <div class="form" id="form"></div>
 </div>
 <section class="pool">
-<div class="ph2"><h2>Bots</h2><input class="search" id="tq" type="search" placeholder="Find a bot" aria-label="Find a bot for the team" autocomplete="off"><div class="chips" id="tchips"></div></div>
+<div class="ph2"><h2>Bots</h2><input class="search" id="tq" type="search" placeholder="Find a bot" aria-label="Find a bot for the team" autocomplete="off"><button type="button" class="ftog" id="tftog" aria-expanded="false" aria-controls="tchips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Filters<b id="tfcount"></b><i class="chev" aria-hidden="true"></i></button><div class="chips" id="tchips"></div></div>
 <div class="items poolbox" id="tpool"></div>
 </section>
 <p class="hint">Spots are numbered like the game: front row 2 · 1, back row 5 · 4 · 3. Drag a bot onto a spot, drag between spots to swap, or drag it out of the formation to remove it. Tapping works too: tap a bot to fill the next empty spot, tap a spot first to choose where it goes, tap two spots to swap, ✕ removes.</p>
@@ -504,7 +516,7 @@ function renderTeam(){
 <div class="ttr"><p class="sumh">Traits</p><div class="tp">${cnt('trait',TRAITS).map(([v,c])=>`<span class="${c?'':'z'}"><i class="dot" style="background:${TRC[v]}"></i>${v}<b>${c}</b></span>`).join('')}</div></div>`;
   const qq=tq.trim().toLowerCase(),vis=BOTS.filter(b=>(!tf||b.trait===tf)&&(!qq||b.name.toLowerCase().includes(qq)));
   document.getElementById('tpool').innerHTML=vis.length?vis.map(b=>tileHTML(b.id,team.slots.includes(b.id)?' used':'')).join(''):'<div class="empty">No bot matches.</div>';
-  document.getElementById('tchips').innerHTML=['All',...TRAITS].map(t=>`<button class="chip" data-tf="${t}" aria-pressed="${(t==='All'&&!tf)||tf===t}">${t!=='All'?`<i class="dot" style="background:${TRC[t]}"></i>`:''}${t}</button>`).join('');
+  document.getElementById('tfcount').textContent=tf?'1':'';document.getElementById('tchips').innerHTML=['All',...TRAITS].map(t=>`<button class="chip" data-tf="${t}" aria-pressed="${(t==='All'&&!tf)||tf===t}">${t!=='All'?`<i class="dot" style="background:${TRC[t]}"></i>`:''}${t}</button>`).join('');
 }
 document.getElementById('v-tm').addEventListener('click',e=>{
   const rm=e.target.closest('[data-rm]');if(rm){team.slots[+rm.dataset.rm]=null;selSlot=null;saveT();renderTeam();return}
@@ -606,6 +618,7 @@ function navHash(){const h=location.hash;if(h!=='#team'&&h!=='#tiers')return fal
 window.addEventListener('hashchange',()=>{if(navHash())renderAll();else fromHash(true)});
 navHash();renderAll();fromHash(true);
 }
+document.getElementById('tftog').addEventListener('click',e=>{const t=e.currentTarget,o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);document.getElementById('tchips').classList.toggle('open',o)});
 </script>
 </body>
 </html>
