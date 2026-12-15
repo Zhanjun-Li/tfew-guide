@@ -229,20 +229,19 @@ ART_CSS = """
 
 IDX_CSS = """
 .top{padding:28px 0 6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin:22px 0 0}
-.ac{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1.5px solid var(--line);border-radius:16px;background:var(--plate);text-decoration:none;color:var(--ink);transition:border-color .12s,transform .12s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0 0}
+.ac{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:16px;background:var(--plate);text-decoration:none;color:var(--ink);overflow:hidden;transition:border-color .12s,transform .12s}
 .ac:hover{border-color:var(--cyan);transform:translateY(-2px)}
-.ac.big{grid-column:1/-1;background:linear-gradient(120deg,#1a1430,#12172a 60%);border-color:#4a3a7a}
-.ap{flex:none;display:grid;grid-template-columns:repeat(2,auto);gap:5px}
-.ap.one{display:block}
-.ap img{width:84px;height:84px}
-.ap:not(.one) img{width:54px;height:54px;border-radius:9px;border-width:2px}
+.th{aspect-ratio:16/9;background:#05080f;border-bottom:1.5px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th.pics{display:flex;align-items:center;justify-content:center;gap:8px}
+.th.pics img{width:84px;height:84px}
+.tx{padding:14px 16px 18px}
+.ac h2{font:800 18px/1.25 Montserrat,sans-serif;margin:7px 0 6px;color:#fff;text-wrap:balance}
+.ac p{margin:0;color:var(--soft);font-size:14px;line-height:1.5}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
 .kind{font:800 11.5px Montserrat,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .kind .d{color:var(--soft);letter-spacing:.04em;text-transform:none;font-weight:700}
-.ac h2{font:800 19px/1.25 Montserrat,sans-serif;margin:7px 0 6px;color:#fff;text-wrap:balance}
-.ac.big h2{font-size:clamp(21px,2.6vw,27px)}
-.ac p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.ap img{width:68px;height:68px}.ap:not(.one) img{width:44px;height:44px}}
 """
 
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -373,10 +372,14 @@ def index_page():
     cards = []
     for a in ARTICLES:
         one = len(a['bots']) == 1
-        ps = ''.join(portrait(b, 84) for b in a['bots'])
         chip = tier_chip(BOTS[a['bots'][0]]['tier']) if one else ''
-        cards.append(f'<a class="ac{"" if one else " big"}" href="/articles/{a["slug"]}/"><div class="ap{" one" if one else ""}">{ps}</div>'
-                     f'<div><span class="kind">{esc(a["kind"])} {chip}<span class="d">{esc(a["date"])}</span></span>'
+        if a.get('yt'):
+            pic = (f'<div class="th"><img src="https://i.ytimg.com/vi/{a["yt"]}/mqdefault.jpg" width="320" height="180" '
+                   f'alt="" loading="lazy"></div>')
+        else:
+            pic = '<div class="th pics">' + ''.join(portrait(b, 84) for b in a['bots'][:4]) + '</div>'
+        cards.append(f'<a class="ac" href="/articles/{a["slug"]}/">{pic}<div class="tx">'
+                     f'<span class="kind">{esc(a["kind"])} {chip}<span class="d">{esc(a["date"])}</span></span>'
                      f'<h2>{esc(a["title"])}</h2><p>{esc(a["desc"])}</p></div></a>')
     desc = 'Bot guides, tier lists and test reports for Transformers: Eternal War, written from the ChronoMirage videos.'
     page = (head('Transformers: Eternal War Guides and Articles | ChronoMirage', desc, BASE_CSS + NAV_CSS + IDX_CSS)
