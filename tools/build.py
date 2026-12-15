@@ -101,16 +101,18 @@ for a in ARTICLES:
         assert b in BOTS and os.path.exists(os.path.join(SITE, 'img', b + '.webp')), b
 
 # ---------- shared pieces ----------
-LINKS = [('/', 'db', 'Bot Database'), ('/tier-maker/#tiers', 'tl', 'Tier Maker'), ('/tier-maker/#team', 'tm', 'Team Builder'),
-         ('/articles/', 'ar', 'Articles'), ('/daily/', 'dc', 'Daily Checklist')]
+LINKS = [('/', 'db', 'Bot Database', 'Bot DB'), ('/tier-maker/#tiers', 'tl', 'Tier Maker', 'Tier Maker'),
+         ('/tier-maker/#team', 'tm', 'Team Builder', 'Team Builder'),
+         ('/articles/', 'ar', 'Articles', 'Articles'), ('/daily/', 'dc', 'Daily Checklist', 'Dailies')]
 
 
 def nav_links(cur):
     out = []
-    for href, key, label in LINKS:
+    for href, key, label, short in LINKS:
         dm = f' data-m="{key}"' if key in ('db', 'tl', 'tm') else ''
         ac = ' aria-current="page"' if key == cur else ''
-        out.append(f'<a href="{href}"{dm}{ac}>{label}</a>')
+        lab = label if label == short else f'<span class="lf">{label}</span><span class="ls">{short}</span>'
+        out.append(f'<a href="{href}"{dm}{ac}>{lab}</a>')
     return ''.join(out)
 
 
@@ -435,6 +437,18 @@ def info_page(pg):
 FOOT_LINKS = ' <span class="fl"><a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
 FOOT_CSS = '<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>'
 
+NAV3 = ('/*nav3*/.site .ls{display:none}'
+        '@media(max-width:600px){'
+        '.site .in{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px 6px}'
+        '.site .brand{flex-direction:row;align-items:center;gap:8px;flex:1 1 0;min-width:0}'
+        '.site .cm{order:-1;gap:0;font-size:0;flex:none}.site .cm span{display:none}.site .cm img{width:26px;height:26px;margin:0}'
+        '.site .bt1{font-size:17px}'
+        '.site .yt{order:2;flex:none;height:34px;padding:0 10px}'
+        '.site .nl{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow:visible;margin:0 -4px}'
+        '.site .nl a{font-size:12.5px;padding:7px 7px;border-radius:8px}'
+        '.site .lf{display:none}.site .ls{display:inline}'
+        '}/*/nav3*/')
+
 
 def finish_all():
     """Footer links, and the AdSense code (when ADSENSE is set) on every page."""
@@ -447,6 +461,10 @@ def finish_all():
             if 'href="/privacy/"' not in h:
                 h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1) + FOOT_LINKS + m.group(2), h, count=1, flags=re.S)
                 assert n == 1, p
+            h = re.sub(r'/\*nav3\*/.*?/\*/nav3\*/\n?', '', h, flags=re.S)
+            if '<nav class="site"' in h:
+                h = h.replace('</head>', '<style>' + NAV3 + '</style>\n</head>', 1)
+                h = h.replace('<style></style>\n', '')
             if '/*foot*/' not in h:
                 h = h.replace('</head>', FOOT_CSS + '\n</head>', 1)
             h = re.sub(r'<!--ads-->.*?<!--/ads-->\n?', '', h, flags=re.S)
