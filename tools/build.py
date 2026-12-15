@@ -20,6 +20,10 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'site')
 YT = 'https://www.youtube.com/@chronomirageYT'
 # AdSense publisher id, e.g. 'ca-pub-1234567890123456'. None = no ad code and no ads.txt.
 ADSENSE = 'ca-pub-6483284745609256'
+# Manual ad units from AdSense (Ads > By ad unit). None = the slot stays hidden on the live site
+# and shows as a placeholder only on the preview site. Example: {'slot': '1234567890'};
+# in-feed units also need their layout key: {'slot': '...', 'key': '-fb+5w+4e-db+86'}.
+AD_UNITS = {'display': None, 'inarticle': None, 'infeed': None}
 
 # newest first; `yt` = YouTube video id when known (then the video is embedded)
 ARTICLES = [
@@ -331,8 +335,10 @@ def article_page(i, a):
     else:  # no markdown here: keep the body of the page already in the site
         old = read(os.path.join(SITE, 'articles', a['slug'], 'index.html'))
         body = re.search(r'<!--body-->\n(.*?)\n<!--/body-->', old, re.S).group(1)
+        body = re.sub(r'\n?<div class="adslot"[^>]*></div>\n?', '\n', body).strip('\n')
     assert '[Clip' not in body and '[Screenshot' not in body and '[[' not in body, a['slug']
     toc = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+    body_ads = with_article_ads(body)
     toc_html = '<ul class="toc" aria-label="On this page">' + ''.join(f'<li><a href="#{i_}">{t}</a></li>' for i_, t in toc) + '</ul>'
     if a['kind'] == 'Tier list':
         hero = ''
@@ -365,7 +371,7 @@ def article_page(i, a):
             + f'<body>\n{nav("ar")}\n<div class="wrap">\n<article class="art">\n'
             + f'<p class="crumb"><a href="/articles/">Articles</a> / {esc(a["kind"])} / {esc(a["date"])}</p>\n'
             + f'<header class="ah">{hero}<div><h1>{a["h1"]}</h1><p class="by">{by}</p></div></header>\n'
-            + video + toc_html + f'\n<div class="body">\n<!--body-->\n{body}\n<!--/body-->\n</div>\n' + watch + pn
+            + video + toc_html + f'\n<div class="body">\n<!--body-->\n{body_ads}\n<!--/body-->\n</div>\n' + watch + pn
             + f'\n</article>\n{FOOT}\n</div>\n</body>\n</html>\n')
     write(os.path.join(SITE, 'articles', a['slug'], 'index.html'), page)
 
@@ -387,7 +393,7 @@ def index_page():
     page = (head('Transformers: Eternal War Guides and Articles | ChronoMirage', desc, BASE_CSS + NAV_CSS + IDX_CSS)
             + f'<body>\n{nav("ar")}\n<div class="wrap">\n<header class="top"><h1>Eternal War <b>Articles</b></h1>'
             + f'<p class="sub">{desc} Skills for every bot are in the <a href="/">Bot Database</a>.</p></header>\n'
-            + f'<main class="grid">\n' + '\n'.join(cards) + f'\n</main>\n{FOOT}\n</div>\n</body>\n</html>\n')
+            + f'<main class="grid">\n' + '\n'.join(cards[:4] + [ad_slot('articles-list')] + cards[4:]) + f'\n</main>\n{FOOT}\n</div>\n</body>\n</html>\n')
     write(os.path.join(SITE, 'articles', 'index.html'), page)
 
 
@@ -450,6 +456,49 @@ NAV3 = ('/*nav3*/.site .ls{display:none}'
         '}/*/nav3*/')
 
 
+def ad_slot(name, kind='display'):
+    """An ad position. Filled in the browser by the TFAD script (see finish_all)."""
+    return f'<div class="adslot" data-ad="{name}" data-kind="{kind}"></div>'
+
+
+def with_article_ads(body):
+    """Ad after the intro, one in the middle of the article, one at the end."""
+    hs = [m.start() for m in re.finditer(r'<h2[ >]', body)]
+    out = body
+    if len(hs) >= 3:
+        mid = hs[len(hs) // 2]
+        out = out[:mid] + ad_slot('article-mid', 'inarticle') + '\n' + out[mid:]
+    if hs and hs[0] > 0:
+        out = out[:hs[0]] + ad_slot('article-top') + '\n' + out[hs[0]:]
+    return out + '\n' + ad_slot('article-end')
+
+
+AD_CSS = ('/*ads*/.adslot{display:none;margin:32px 0;clear:both}.adslot.show,.adslot.live{display:block}'
+          '.adl{display:block;text-align:center;font:700 10.5px/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;'
+          'text-transform:uppercase;color:#7f8aa8;margin:0 0 8px}'
+          '.adbox{border:1.5px solid #283257;border-radius:14px;background:rgba(5,8,18,.45);padding:10px;min-height:250px;overflow:hidden}'
+          '.adph{display:grid;place-items:center;align-content:center;gap:6px;min-height:250px;border:1.5px dashed #3a4670;'
+          'border-radius:14px;background:rgba(5,8,18,.45);color:#8f9bb8;font:800 15px Montserrat,system-ui,sans-serif}'
+          '.adph small{font:600 12px system-ui,sans-serif;color:#6f7a96}'
+          '.adslot[data-ad=articles-list] .adph,.adslot[data-ad=articles-list] .adbox{min-height:140px}'
+          '.grid>.adslot{grid-column:1/-1;margin:4px 0}'
+          '.dos .adslot{margin:22px 0 6px}/*/ads*/')
+
+
+def ad_js():
+    units = json.dumps({k: v for k, v in AD_UNITS.items() if v})
+    return ('<script>/*tfad*/(function(){var U=' + units + ',C=' + json.dumps(ADSENSE or '') + ';'
+            'var pv=/^preview-/.test(location.hostname)||/[?&]adpreview/.test(location.search)||location.hostname==="localhost";'
+            'function fill(r){(r||document).querySelectorAll(".adslot:not([data-done])").forEach(function(s){s.setAttribute("data-done","1");'
+            'var k=s.getAttribute("data-kind"),u=U[k];'
+            'if(u&&C){var a=k==="inarticle"?\' data-ad-layout="in-article" data-ad-format="fluid"\':k==="infeed"?\' data-ad-format="fluid" data-ad-layout-key="\'+u.key+\'"\':\' data-ad-format="auto" data-full-width-responsive="true"\';'
+            's.innerHTML=\'<span class="adl">Advertisement</span><div class="adbox"><ins class="adsbygoogle" style="display:block\'+(k==="inarticle"?";text-align:center":"")+\'" data-ad-client="\'+C+\'" data-ad-slot="\'+u.slot+\'"\'+a+\'></ins></div>\';'
+            's.classList.add("live");try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}'
+            'else if(pv){s.innerHTML=\'<span class="adl">Advertisement</span><div class="adph">Ad slot<small>\'+s.getAttribute("data-ad")+\'</small></div>\';s.classList.add("show")}})}'
+            'window.TFAD={html:function(n,k){return \'<div class="adslot" data-ad="\'+n+\'" data-kind="\'+(k||"display")+\'"></div>\'},fill:fill};'
+            'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){fill()});else fill()})();/*/tfad*/</script>')
+
+
 def finish_all():
     """Footer links, and the AdSense code (when ADSENSE is set) on every page."""
     for root, _, files in os.walk(SITE):
@@ -465,6 +514,10 @@ def finish_all():
             if '<nav class="site"' in h:
                 h = h.replace('</head>', '<style>' + NAV3 + '</style>\n</head>', 1)
                 h = h.replace('<style></style>\n', '')
+            h = re.sub(r'<style>/\*ads\*/.*?/\*/ads\*/</style>\n?', '', h, flags=re.S)
+            h = re.sub(r'<script>/\*tfad\*/.*?/\*/tfad\*/</script>\n?', '', h, flags=re.S)
+            if 'class="adslot"' in h or 'TFAD' in h:
+                h = h.replace('</head>', '<style>' + AD_CSS + '</style>\n' + ad_js() + '\n</head>', 1)
             if '/*foot*/' not in h:
                 h = h.replace('</head>', FOOT_CSS + '\n</head>', 1)
             h = re.sub(r'<!--ads-->.*?<!--/ads-->\n?', '', h, flags=re.S)
