@@ -202,6 +202,11 @@ body.tmrm .rmtip{display:block}
 .btn .ic.av{width:22px;height:22px;border-radius:50%;stroke:none}
 .bar .btn{display:inline-flex;align-items:center;gap:7px;padding:0 12px;font-size:13.5px}.bar{gap:6px}
 @media(max-width:700px){header .sub{display:none}.bar{gap:4px}.bar .sp{display:none}.bar .btn{width:36px;height:38px;border-radius:9px;padding:0;justify-content:center}.bar .btn .bl{display:none}.bar .btn .ic{width:20px;height:20px}.bar .btn .ic.av{width:26px;height:26px}}
+.btn.mob{display:none}
+#delpop{position:absolute;z-index:90;display:flex;flex-direction:column;gap:6px;width:250px;padding:8px;background:#0c1022;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+#delpop button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:9px;border:1.5px solid var(--line);background:#161b2e;color:var(--ink);text-align:left;cursor:pointer}
+#delpop b{font:800 14px Montserrat,sans-serif}#delpop small{color:var(--soft);font-size:12px;line-height:1.35}
+@media(max-width:700px){.btn.mob{display:inline-flex}.btn.desk{display:none!important}.bar .btn:has(.keep){width:auto;padding:0 12px}.bar .btn .bl.keep{display:inline;font-size:13px}#v-tm .sum{display:none}}
 </style>
 <!--ads--><meta name="google-adsense-account" content="ca-pub-6483284745609256"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6483284745609256" crossorigin="anonymous"></script><!--/ads-->
 </head>
@@ -219,15 +224,14 @@ body.tmrm .rmtip{display:block}
 <section id="v-tl">
 <input class="tname" id="title" maxlength="60" aria-label="Tier list title" spellcheck="false">
 <div class="bar">
-<button class="btn pri" id="exp" title="Save as image" aria-label="Save as image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="bl">Save as image</span></button>
+<button class="btn pri" id="exp" title="Save as image" aria-label="Save as image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></svg><span class="bl">Save as image</span></button>
 <button class="btn" id="share" title="Share code" aria-label="Share code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="bl">Share code</span></button>
 <button class="btn" id="copy" title="Copy as text" aria-label="Copy as text"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="bl">Copy as text</span></button>
 <button class="btn" id="undo" disabled title="Undo" aria-label="Undo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="bl">Undo</span></button>
 <span class="sp"></span>
-<button class="btn" id="edit" aria-pressed="false" title="Edit tiers" aria-label="Edit tiers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span class="bl">Edit tiers</span></button>
-<button class="btn" id="names" aria-pressed="true" title="Names" aria-label="Names"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg><span class="bl">Names</span></button>
-<button class="btn" id="preset" title="Load ChronoMirage list" aria-label="Load ChronoMirage list"><img class="ic av" src="/img/chronomirage.jpg" alt="" width="22" height="22"><span class="bl">Load ChronoMirage list</span></button>
-<button class="btn" id="rtiers" title="Back to SS, S, A, B, C, D with the default colours. Bots stay where they are." aria-label="Reset tiers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="bl">Reset tiers</span></button><button class="btn" id="clear" title="Send every bot back to the pool. Your tiers stay as they are." aria-label="Clear bots"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="bl">Clear bots</span></button>
+<button class="btn" id="edit" aria-pressed="false" title="Edit tiers" aria-label="Edit tiers"><span class="bl keep">Edit tiers</span></button>
+<button class="btn" id="preset" title="Load ChronoMirage's List" aria-label="Load ChronoMirage's List"><img class="ic av" src="/img/chronomirage.jpg" alt="" width="22" height="22"><span class="bl keep">Load ChronoMirage's List</span></button>
+<button class="btn mob" id="tdel" title="Reset tiers or clear bots" aria-label="Reset tiers or clear bots" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><button class="btn desk" id="rtiers" title="Back to SS, S, A, B, C, D with the default colours. Bots stay where they are." aria-label="Reset tiers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="bl">Reset tiers</span></button><button class="btn desk" id="clear" title="Send every bot back to the pool. Your tiers stay as they are." aria-label="Clear bots"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="bl">Clear bots</span></button>
 </div>
 <div class="board" id="board"></div>
 <section class="pool">
@@ -240,7 +244,7 @@ body.tmrm .rmtip{display:block}
 <section id="v-tm" hidden>
 <input class="tname" id="tmname" maxlength="40" aria-label="Team name" spellcheck="false">
 <div class="bar">
-<button class="btn pri" id="texp" title="Save as image" aria-label="Save as image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="bl">Save as image</span></button>
+<button class="btn pri" id="texp" title="Save as image" aria-label="Save as image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></svg><span class="bl">Save as image</span></button>
 <button class="btn" id="tshare" title="Share code" aria-label="Share code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="bl">Share code</span></button>
 <button class="btn" id="tclear" title="Clear team" aria-label="Clear team"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="bl">Clear team</span></button>
 </div>
@@ -357,9 +361,9 @@ function renderAll(){
 function tileHTML(id,extra){const b=BY[id],a=AV[id];return`<button class="tile${sel===id?' sel':''}${extra||''}" data-id="${id}" style="--rc:${RC[b.rarity]}" aria-label="${esc(b.name)}, ${b.rarity}" title="${esc(b.name)}">${a?`<img src="${a}" alt="" draggable="false">`:`<span class="tx">${esc(b.name)}</span>`}<span class="nm">${esc(b.name)}</span></button>`}
 function labSize(l){const n=[...l].length;return n<=2?'':n<=4?'font-size:26px':n<=7?'font-size:18px':'font-size:14px'}
 function render(){
-  document.body.classList.toggle('nonames',!st.names);document.body.classList.toggle('editing',editing);document.body.classList.toggle('sel-on',!!sel);
+  document.body.classList.remove('nonames');document.body.classList.toggle('editing',editing);document.body.classList.toggle('sel-on',!!sel);
   const ti=document.getElementById('title');if(document.activeElement!==ti)ti.value=st.title;
-  document.getElementById('names').setAttribute('aria-pressed',st.names);document.getElementById('edit').setAttribute('aria-pressed',editing);
+  document.getElementById('edit').setAttribute('aria-pressed',editing);
   document.getElementById('board').innerHTML=st.tiers.map((t,i)=>`<div class="row" data-tier="${t.id}"><div class="lab" style="background:${t.color}"><input id="lab-${t.id}" data-tier="${t.id}" value="${esc(t.label)}" maxlength="14" aria-label="Tier ${i+1} name" style="${labSize(t.label)}" spellcheck="false"></div><div class="items" data-zone="${t.id}">${t.items.map(id=>tileHTML(id)).join('')}</div><div class="ctl"><button class="ib" data-act="color" data-tier="${t.id}" aria-label="Change colour"><span class="sw" style="background:${t.color}"></span></button><button class="ib" data-act="up" data-tier="${t.id}" aria-label="Move tier up" ${i===0?'disabled':''}>▲</button><button class="ib" data-act="down" data-tier="${t.id}" aria-label="Move tier down" ${i===st.tiers.length-1?'disabled':''}>▼</button><button class="ib" data-act="del" data-tier="${t.id}" aria-label="Delete tier">✕</button></div></div>`).join('')+(editing?`<div class="row" style="grid-template-columns:1fr;min-height:0"><button class="btn" data-act="add" style="margin:8px;justify-self:start">+ Add tier</button></div>`:'');
   const P=placed(),pool=BOTS.filter(b=>!P.has(b.id)),qq=q.trim().toLowerCase(),vis=pool.filter(b=>!qq||b.name.toLowerCase().includes(qq));
   document.getElementById('pool').innerHTML=vis.length?vis.map(b=>tileHTML(b.id)).join(''):`<div class="empty">${pool.length?'No bot matches that name.':'Every bot is ranked. Drag one back here to unrank it.'}</div>`;
@@ -414,12 +418,18 @@ document.getElementById('board').addEventListener('input',e=>{const inp=e.target
 document.getElementById('board').addEventListener('change',e=>{if(e.target.closest('.lab input'))renderMove()});
 document.getElementById('title').addEventListener('input',e=>{st.title=e.target.value;save()});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
-document.getElementById('names').addEventListener('click',()=>{st.names=!st.names;save();render()});
 document.getElementById('edit').addEventListener('click',()=>{editing=!editing;render()});
 document.getElementById('undo').addEventListener('click',doUndo);
 function doUndo(){if(!undo.length)return;st=JSON.parse(undo.pop());sel=null;save();render();document.getElementById('undo').disabled=!undo.length}
 document.getElementById('preset').addEventListener('click',()=>{snap();const n=st.names;st=preset(true);st.names=n;sel=null;save();render();toast('Loaded the ChronoMirage tier list. Undo to go back.')});
 document.getElementById('clear').addEventListener('click',()=>{if(!st.tiers.some(t=>t.items.length)){toast('No bots on the board.');return}snap();st.tiers.forEach(t=>t.items=[]);sel=null;save();render();toast('All bots are back in the pool. Undo to go back.')});
+/* phones: one trash button for Reset tiers / Clear bots */
+document.getElementById('tdel').addEventListener('click',e=>{e.stopPropagation();const old=document.getElementById('delpop');if(old){old.remove();return}
+  const b=e.currentTarget,r=b.getBoundingClientRect(),m=document.createElement('div');m.id='delpop';m.setAttribute('role','menu');
+  m.innerHTML='<button type="button" role="menuitem" data-a="rtiers"><b>Reset tiers</b><small>Back to SS–D and the default colours. Bots stay.</small></button><button type="button" role="menuitem" data-a="clear"><b>Clear bots</b><small>Every bot back to the pool. Tiers stay.</small></button>';
+  document.body.appendChild(m);const w=m.offsetWidth;m.style.left=Math.max(8,Math.min(innerWidth-8-w,r.right-w))+scrollX+'px';m.style.top=r.bottom+6+scrollY+'px';
+  m.addEventListener('click',ev=>{const x=ev.target.closest('[data-a]');if(!x)return;m.remove();document.getElementById(x.dataset.a).click()});
+  setTimeout(()=>document.addEventListener('click',function off(ev){if(!ev.target.closest('#delpop')){const p=document.getElementById('delpop');if(p)p.remove();document.removeEventListener('click',off)}}),0)});
 document.getElementById('rtiers').addEventListener('click',()=>{snap();const s=preset(false);s.title=st.title;s.names=st.names;const left=[];st.tiers.forEach((t,i)=>{const m=s.tiers.find(d=>d.label.toUpperCase()===String(t.label).trim().toUpperCase());(m?m.items:left).push(...t.items)});/* tiers whose name isn't SS..D: their bots go back to the pool */st=s;sel=null;save();render();toast(left.length?'Tiers reset. Bots from renamed or extra tiers went back to the pool. Undo to go back.':'Tiers reset to SS, S, A, B, C, D. Undo to go back.')});
 document.addEventListener('keydown',e=>{
   if(document.getElementById('modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
@@ -527,7 +537,7 @@ async function drawTL(){
   x.fillStyle='#111214';x.fillRect(0,0,W,H);x.fillStyle='#eef3ff';fit(x,st.title||'Tier list',W-60,52,900,'italic');x.fillText(st.title||'Tier list',30,HEAD/2);
   let y=HEAD;st.tiers.forEach((t,ri)=>{const h=hs[ri];x.fillStyle=t.color;x.fillRect(20,y,LAB,h);x.fillStyle='#1a2036';x.fillRect(20+LAB,y,W-40-LAB,h);
     x.fillStyle='#06122e';x.textAlign='center';const lab=t.label||'';fit(x,lab,LAB-20,lab.length<=2?64:40,900,'italic');x.fillText(lab,20+LAB/2,y+h/2);x.textAlign='left';
-    t.items.forEach((id,k)=>portrait(x,id,20+LAB+P+(k%cols)*(T+G),y+P+Math.floor(k/cols)*(T+G),T,st.names));y+=h+3});
+    t.items.forEach((id,k)=>portrait(x,id,20+LAB+P+(k%cols)*(T+G),y+P+Math.floor(k/cols)*(T+G),T,true));y+=h+3});
   x.fillStyle='#a3b0cf';x.font='700 18px Montserrat, sans-serif';x.fillText('Made with the ChronoMirage Tier Maker · tfew.guide',30,H-FOOT/2);return c}
 async function drawTM(){
   await fonts();const W=1400,H=820,T=210,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.textBaseline='middle';
