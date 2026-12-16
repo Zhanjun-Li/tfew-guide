@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#0b1230"/>
+  <g stroke="#1b2a5e" stroke-width="1">
+    <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M60 0V360M120 0V360M180 0V360M240 0V360M300 0V360M360 0V360M420 0V360M480 0V360M540 0V360M600 0V360"/>
+  </g>
+  <defs>
+    <path id="s" d="M0-15 4.4-4.6 15.6-4.6 6.6 2.4 9.9 13.2 0 6.8-9.9 13.2-6.6 2.4-15.6-4.6-4.4-4.6Z"/>
+  </defs>
+  <text x="320" y="92" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="58" fill="#ffffff">STAR <tspan fill="#ffe34d">COSTS</tspan></text>
+  <text x="320" y="128" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="20" fill="#5fe6ff" letter-spacing="2">SHARDS · COPIES · UP RECRUIT PITY</text>
+  <g transform="translate(0,200)">
+    <g fill="#b57bff"><use href="#s" x="62"/><use href="#s" x="96"/><use href="#s" x="130"/><use href="#s" x="164"/><use href="#s" x="198"/></g>
+    <g fill="#ffe34d"><use href="#s" x="250"/><use href="#s" x="284"/><use href="#s" x="318"/></g>
+    <g fill="#ff4d5e"><use href="#s" x="370"/><use href="#s" x="404"/><use href="#s" x="438"/><use href="#s" x="472"/><use href="#s" x="506"/></g>
+    <g fill="#ff9a3c"><use href="#s" x="562" transform="translate(562,0) scale(1.35) translate(-562,0)"/></g>
+  </g>
+  <g font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="26" text-anchor="middle">
+    <text x="130" y="275" fill="#b57bff">20</text>
+    <text x="284" y="275" fill="#ffe34d">40</text>
+    <text x="438" y="275" fill="#ff4d5e">70</text>
+    <text x="562" y="275" fill="#ff9a3c">120</text>
+  </g>
+  <text x="320" y="320" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="17" fill="#8f9bb8">shards per star</text>
+</svg>

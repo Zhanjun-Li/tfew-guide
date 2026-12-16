@@ -27,6 +27,10 @@ AD_UNITS = {'display': None, 'inarticle': None, 'infeed': None}
 
 # newest first; `yt` = YouTube video id when known (then the video is embedded)
 ARTICLES = [
+    dict(slug='star-upgrade-costs', kind='Reference', date='December 2026',
+         title='Star Upgrade Costs: Shards, Copies and UP Recruit Pity', h1='Star Upgrade <b>Costs</b>',
+         desc='How many shards, copies and UP Recruit pulls it takes to reach every star, with a calculator.',
+         bots=[], img='/img/star-costs.svg'),
     dict(slug='tier-list-december-2026', kind='Tier list', date='December 2026',
          title='Transformers: Eternal War Tier List (December 2026)', h1='Eternal War <b>Tier&nbsp;List</b>, December&nbsp;2026',
          desc='All 38 bots ranked from SS to D, with the reasoning behind every placement.',
@@ -282,7 +286,7 @@ def tier_chip(t):
 def md_to_html(text):
     m = markdown.Markdown(extensions=['tables', 'toc', 'sane_lists'])
     h = m.convert(text)
-    h = h.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
+    h = re.sub(r'<table(\s[^>]*)?>', lambda m: '<div class="tw">' + m.group(0), h).replace('</table>', '</table></div>')
     return h
 
 
@@ -343,7 +347,7 @@ def article_page(i, a):
     if a['kind'] == 'Tier list':
         hero = ''
         by = 'By ChronoMirage · Make your own with the <a href="/tier-maker/#tiers">Tier Maker</a>'
-    elif a['kind'] == 'Tips':
+    elif a['kind'] in ('Tips', 'Reference'):
         hero = ''
         by = 'By ChronoMirage · Bot details in the <a href="/">Bot Database</a>'
     else:
@@ -355,6 +359,8 @@ def article_page(i, a):
         video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{a["yt"]}" title="{esc(a["title"])}" '
                  'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
         watch = ''
+    elif a['kind'] == 'Reference':
+        video = watch = ''
     else:
         video = ''
         watch = (f'<aside class="watch"><p><b>Prefer to watch?</b>This article is the written version of a ChronoMirage video.</p>'
@@ -381,7 +387,9 @@ def index_page():
     for a in ARTICLES:
         one = len(a['bots']) == 1
         chip = tier_chip(BOTS[a['bots'][0]]['tier']) if one else ''
-        if a.get('yt'):
+        if a.get('img'):
+            pic = f'<div class="th"><img src="{a["img"]}" width="320" height="180" alt="" loading="lazy"></div>'
+        elif a.get('yt'):
             pic = (f'<div class="th"><img src="https://i.ytimg.com/vi/{a["yt"]}/mqdefault.jpg" width="320" height="180" '
                    f'alt="" loading="lazy"></div>')
         else:
