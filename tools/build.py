@@ -104,6 +104,8 @@ def write(p, s):
 db = read(os.path.join(SITE, 'index.html'))
 D = json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>', db, re.S).group(1))
 BOTS = {slug(b[0]): dict(id=slug(b[0]), name=b[0], tier=b[1], trait=b[2], cls=b[3], rarity=b[4]) for b in D['B']}
+# The December 2026 tier list article is a snapshot of the video: only the 38 bots ranked there.
+DEC_TIER_LIST = list(BOTS)[:38]
 for a in ARTICLES:
     for b in a['bots']:
         assert b in BOTS and os.path.exists(os.path.join(SITE, 'img', b + '.webp')), b
@@ -294,7 +296,7 @@ def tier_board(anchors):
     rows = []
     for t in TIERS:
         tiles = []
-        for b in BOTS.values():
+        for b in (BOTS[i] for i in DEC_TIER_LIST):
             if b['tier'] != t:
                 continue
             tiles.append(f'<a class="bt" href="#{anchors.get(b["id"], "how-i-rank")}">{portrait(b["id"], 74)}{SHY.get(b["name"], esc(b["name"]))}</a>')
