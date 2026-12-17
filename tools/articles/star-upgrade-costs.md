@@ -11,14 +11,16 @@
 .startable td:first-child{white-space:nowrap}
 .st{display:inline-block;min-width:76px;letter-spacing:1px}.st.p{color:#b57bff}.st.y{color:#ffe34d}.st.r{color:#ff4d5e}.st.o{color:#ff9a3c}.st.x{background:linear-gradient(90deg,#5fe6ff,#b57bff,#ff4d9a);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:600px){.scout b{font-size:22px}.st{display:none}.body .startable{font-size:12.5px;min-width:0}.startable th,.startable td{white-space:normal!important}.startable th,.startable td{padding:8px 6px!important}.startable th{font-size:10px;letter-spacing:.04em}}
-.credit{font-size:14px;color:#8f9bb8}
+.credit a.ytc{display:inline-flex;align-items:center;gap:6px;color:#ff4d5e;font-weight:800;text-decoration:none;white-space:nowrap}
+.credit a.ytc:hover{text-decoration:underline}
+.credit a.ytc svg{width:22px;height:16px;flex:none}
 .cost3 td:nth-child(n+2),.cost3 th:nth-child(n+2){text-align:right}
 .starcalc label{flex:1 1 150px}
 </style>
 
 Stars cost shards, and the price depends on the bot's rarity and on the colour of the star. Each colour costs more than the last: purple, then gold (yellow), red, gilded (orange) and prismatic.
 
-<p class="credit">Shard costs by rarity: <a href="https://www.youtube.com/@TheRealBehemothPlays" target="_blank" rel="noopener">TheRealBehemothPlays</a> on YouTube.</p>
+<p class="credit">Big thanks to <a class="ytc" href="https://www.youtube.com/@TheRealBehemothPlays" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>TheRealBehemothPlays</a> for the shard costs by rarity. Go check out his channel!</p>
 
 ## Cost of one star
 
