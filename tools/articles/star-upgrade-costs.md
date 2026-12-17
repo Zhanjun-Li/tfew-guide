@@ -9,23 +9,68 @@
 .scwarn{grid-column:1/-1;margin:0;color:#ff9a3c;font-weight:700}
 .startable td:nth-child(n+2),.startable th:nth-child(n+2){text-align:right;white-space:nowrap}
 .startable td:first-child{white-space:nowrap}
-.st{display:inline-block;min-width:76px;letter-spacing:1px}.st.p{color:#b57bff}.st.y{color:#ffe34d}.st.r{color:#ff4d5e}.st.o{color:#ff9a3c}
+.st{display:inline-block;min-width:76px;letter-spacing:1px}.st.p{color:#b57bff}.st.y{color:#ffe34d}.st.r{color:#ff4d5e}.st.o{color:#ff9a3c}.st.x{background:linear-gradient(90deg,#5fe6ff,#b57bff,#ff4d9a);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:600px){.scout b{font-size:22px}.st{display:none}.body .startable{font-size:12.5px;min-width:0}.startable th,.startable td{white-space:normal!important}.startable th,.startable td{padding:8px 6px!important}.startable th{font-size:10px;letter-spacing:.04em}}
+.credit{font-size:14px;color:#8f9bb8}
+.cost3 td:nth-child(n+2),.cost3 th:nth-child(n+2){text-align:right}
+.starcalc label{flex:1 1 150px}
 </style>
 
-Every copy of a bot you recruit turns into **20 shards**. Stars cost shards, and the price goes up each time the star colour changes: **20** per purple star, **40** per yellow star, **70** per red star and **120** for the first orange star.
+Stars cost shards, and the price depends on the bot's rarity and on the colour of the star. Each colour costs more than the last: purple, then gold (yellow), red, gilded (orange) and prismatic.
 
-On a **UP Recruit**, the featured bot is guaranteed every **40 pulls** (pity), and each guaranteed copy is 20 shards. So the number of copies you need tells you the most pulls it can take.
+<p class="credit">Shard costs by rarity: <a href="https://www.youtube.com/@TheRealBehemothPlays" target="_blank" rel="noopener">TheRealBehemothPlays</a> on YouTube.</p>
+
+## Cost of one star
+
+<table class="cost3">
+<thead><tr><th>Star colour</th><th>Myth</th><th>Legendary</th><th>Epic</th></tr></thead>
+<tbody>
+<tr><td><span class="st p">★</span> Purple</td><td>20</td><td>20</td><td>40</td></tr>
+<tr><td><span class="st y">★</span> Gold</td><td>40</td><td>60</td><td>90</td></tr>
+<tr><td><span class="st r">★</span> Red</td><td>70</td><td>100</td><td>150</td></tr>
+<tr><td><span class="st o">★</span> Gilded</td><td>120</td><td>180</td><td>270</td></tr>
+<tr><td><span class="st x">★</span> Prismatic</td><td>200</td><td>300</td><td>400</td></tr>
+</tbody>
+</table>
+
+Legendary bots pay the same as Myth for purple stars, then about 1.5× from gold onwards. Epic bots pay about 2× Myth for every colour.
 
 ## Star cost calculator
 
 <div class="starcalc" id="starcalc">
+<label>Rarity<select id="sc-r"><option>Myth</option><option>Legendary</option><option>Epic</option></select></label>
 <label>Current star<select id="sc-from"></select></label>
 <label>Target star<select id="sc-to"></select></label>
 <div class="scout" id="sc-out" aria-live="polite"></div>
 </div>
 
-## Full table
+## Total shards for each star
+
+Counted from an unlocked bot with 0 stars (the unlock itself isn't included).
+
+<table class="startable cost3">
+<thead><tr><th>Star</th><th>Myth</th><th>Legendary</th><th>Epic</th></tr></thead>
+<tbody>
+<tr><td><span class="st p">★</span> 1 Purple</td><td>20</td><td>20</td><td>40</td></tr>
+<tr><td><span class="st p">★★</span> 2 Purple</td><td>40</td><td>40</td><td>80</td></tr>
+<tr><td><span class="st p">★★★</span> 3 Purple</td><td>60</td><td>60</td><td>120</td></tr>
+<tr><td><span class="st p">★★★★</span> 4 Purple</td><td>80</td><td>80</td><td>160</td></tr>
+<tr><td><span class="st p">★★★★★</span> 5 Purple</td><td>100</td><td>100</td><td>200</td></tr>
+<tr><td><span class="st y">★</span> 1 Gold</td><td>140</td><td>160</td><td>290</td></tr>
+<tr><td><span class="st y">★★</span> 2 Gold</td><td>180</td><td>220</td><td>380</td></tr>
+<tr><td><span class="st y">★★★</span> 3 Gold</td><td>220</td><td>280</td><td>470</td></tr>
+<tr><td><span class="st r">★</span> 1 Red</td><td>290</td><td>380</td><td>620</td></tr>
+<tr><td><span class="st r">★★</span> 2 Red</td><td>360</td><td>480</td><td>770</td></tr>
+<tr><td><span class="st r">★★★</span> 3 Red</td><td>430</td><td>580</td><td>920</td></tr>
+<tr><td><span class="st r">★★★★</span> 4 Red</td><td>500</td><td>680</td><td>1,070</td></tr>
+<tr><td><span class="st r">★★★★★</span> 5 Red</td><td>570</td><td>780</td><td>1,220</td></tr>
+<tr><td><span class="st o">★</span> 1 Gilded</td><td>690</td><td>960</td><td>1,490</td></tr>
+</tbody>
+</table>
+
+## Myth bots: copies and UP Recruit pity
+
+Every copy of a Myth bot you recruit turns into **20 shards**, and unlocking one takes 20. On a **UP Recruit**, the featured bot is guaranteed every **40 pulls** (pity), so the number of copies you need tells you the most pulls it can take.
 
 <table class="startable">
 <thead><tr><th>Star</th><th>Shards</th><th>Total shards</th><th>Copies</th><th>Pulls at pity</th></tr></thead>
@@ -36,37 +81,40 @@ On a **UP Recruit**, the featured bot is guaranteed every **40 pulls** (pity), a
 <tr><td><span class="st p">★★★</span> 3 Purple</td><td>20</td><td>80</td><td>4</td><td>160</td></tr>
 <tr><td><span class="st p">★★★★</span> 4 Purple</td><td>20</td><td>100</td><td>5</td><td>200</td></tr>
 <tr><td><span class="st p">★★★★★</span> 5 Purple</td><td>20</td><td>120</td><td>6</td><td>240</td></tr>
-<tr><td><span class="st y">★</span> 1 Yellow</td><td>40</td><td>160</td><td>8</td><td>320</td></tr>
-<tr><td><span class="st y">★★</span> 2 Yellow</td><td>40</td><td>200</td><td>10</td><td>400</td></tr>
-<tr><td><span class="st y">★★★</span> 3 Yellow</td><td>40</td><td>240</td><td>12</td><td>480</td></tr>
+<tr><td><span class="st y">★</span> 1 Gold</td><td>40</td><td>160</td><td>8</td><td>320</td></tr>
+<tr><td><span class="st y">★★</span> 2 Gold</td><td>40</td><td>200</td><td>10</td><td>400</td></tr>
+<tr><td><span class="st y">★★★</span> 3 Gold</td><td>40</td><td>240</td><td>12</td><td>480</td></tr>
 <tr><td><span class="st r">★</span> 1 Red</td><td>70</td><td>310</td><td>16</td><td>640</td></tr>
 <tr><td><span class="st r">★★</span> 2 Red</td><td>70</td><td>380</td><td>19</td><td>760</td></tr>
 <tr><td><span class="st r">★★★</span> 3 Red</td><td>70</td><td>450</td><td>23</td><td>920</td></tr>
 <tr><td><span class="st r">★★★★</span> 4 Red</td><td>70</td><td>520</td><td>26</td><td>1,040</td></tr>
 <tr><td><span class="st r">★★★★★</span> 5 Red</td><td>70</td><td>590</td><td>30</td><td>1,200</td></tr>
-<tr><td><span class="st o">★</span> 1 Orange</td><td>120</td><td>710</td><td>36</td><td>1,440</td></tr>
+<tr><td><span class="st o">★</span> 1 Gilded</td><td>120</td><td>710</td><td>36</td><td>1,440</td></tr>
 </tbody>
 </table>
 
 ## How to read it
 
-- **Shards** is the cost of that one star. **Copies** is the total shards divided by 20, rounded up. Red stars cost 70, which isn't a multiple of 20, so 1, 3 and 5 red stars leave you 10 spare shards that carry over to the next star.
+- **Copies** is the total shards divided by 20, rounded up. Red stars cost 70, which isn't a multiple of 20, so 1, 3 and 5 red stars leave you 10 spare shards that carry over to the next star.
 - **Pulls at pity** is the most UP Recruit pulls it can take, if every copy comes from the guaranteed pull at 40. You'll often get the bot earlier, so your real number is usually lower.
 - Copies of a bot from anywhere else (normal summons, selectors, shop shards) count the same way, 20 shards per copy.
+- The tables stop at the first gilded star. Prismatic stars cost 200 / 300 / 400 shards each (Myth / Legendary / Epic).
 
 <script>
 (function(){
-var S=[ ["Unlock (0 stars)",20],["1 Purple",20],["2 Purple",20],["3 Purple",20],["4 Purple",20],["5 Purple",20],["1 Yellow",40],["2 Yellow",40],["3 Yellow",40],["1 Red",70],["2 Red",70],["3 Red",70],["4 Red",70],["5 Red",70],["1 Orange",120]];
-var tot=[],t=0;S.forEach(function(s){t+=s[1];tot.push(t)});
-var f=document.getElementById("sc-from"),g=document.getElementById("sc-to"),o=document.getElementById("sc-out");
-f.innerHTML='<option value="-1">Not unlocked</option>'+S.map(function(s,i){return '<option value="'+i+'">'+s[0]+'</option>'}).join("");
-g.innerHTML=S.map(function(s,i){return '<option value="'+i+'">'+s[0]+'</option>'}).join("");
-f.value="-1";g.value="13";
+var R={"Myth": [ ["1 Purple", 20], ["2 Purple", 20], ["3 Purple", 20], ["4 Purple", 20], ["5 Purple", 20], ["1 Gold", 40], ["2 Gold", 40], ["3 Gold", 40], ["1 Red", 70], ["2 Red", 70], ["3 Red", 70], ["4 Red", 70], ["5 Red", 70], ["1 Gilded", 120]], "Legendary": [ ["1 Purple", 20], ["2 Purple", 20], ["3 Purple", 20], ["4 Purple", 20], ["5 Purple", 20], ["1 Gold", 60], ["2 Gold", 60], ["3 Gold", 60], ["1 Red", 100], ["2 Red", 100], ["3 Red", 100], ["4 Red", 100], ["5 Red", 100], ["1 Gilded", 180]], "Epic": [ ["1 Purple", 40], ["2 Purple", 40], ["3 Purple", 40], ["4 Purple", 40], ["5 Purple", 40], ["1 Gold", 90], ["2 Gold", 90], ["3 Gold", 90], ["1 Red", 150], ["2 Red", 150], ["3 Red", 150], ["4 Red", 150], ["5 Red", 150], ["1 Gilded", 270]]};
+var r=document.getElementById("sc-r"),f=document.getElementById("sc-from"),g=document.getElementById("sc-to"),o=document.getElementById("sc-out");
 function n(x){return x.toLocaleString("en-US")}
-function up(){var a=+f.value,b=+g.value;
+function fill(){var M=r.value==="Myth",S=(M?[ ["Unlock (0 stars)",20] ]:[ ["Unlocked (0 stars)",0] ]).concat(R[r.value]);
+ f.innerHTML=(M?'<option value="-1">Not unlocked</option>':'')+S.map(function(s,i){return '<option value="'+i+'">'+s[0]+'</option>'}).join("");
+ g.innerHTML=S.map(function(s,i){return i?'<option value="'+i+'">'+s[0]+'</option>':''}).join("");
+ f.value=M?"-1":"0";g.value="13";fill.S=S;up()}
+function up(){var S=fill.S,M=r.value==="Myth",a=+f.value,b=+g.value,tot=[],t=0;S.forEach(function(s){t+=s[1];tot.push(t)});
  if(b<=a){o.innerHTML='<p class="scwarn">Pick a target star above your current star.</p>';return}
- var have=a<0?0:tot[a],need=tot[b]-have,c=Math.ceil(need/20);
+ var need=tot[b]-(a<0?0:tot[a]);
+ if(!M){o.innerHTML='<div style="grid-column:1/-1"><b>'+n(need)+'</b><small>shards</small></div>';return}
+ var c=Math.ceil(need/20);
  o.innerHTML='<div><b>'+n(need)+'</b><small>shards</small></div><div><b>'+n(c)+'</b><small>copies</small></div><div><b>'+n(c*40)+'</b><small>UP Recruit pulls at most</small></div>';}
-f.addEventListener("change",up);g.addEventListener("change",up);up();
+r.addEventListener("change",fill);f.addEventListener("change",up);g.addEventListener("change",up);fill();
 })();
 </script>

@@ -29,7 +29,7 @@ AD_UNITS = {'display': None, 'inarticle': None, 'infeed': None}
 ARTICLES = [
     dict(slug='star-upgrade-costs', kind='Reference', date='December 2026',
          title='Star Upgrade Costs: Shards, Copies and UP Recruit Pity', h1='Star Upgrade <b>Costs</b>',
-         desc='How many shards, copies and UP Recruit pulls it takes to reach every star, with a calculator.',
+         desc='Shard costs for every star on Myth, Legendary and Epic bots, plus copies and UP Recruit pity, with a calculator.',
          bots=[], img='/img/star-costs.svg'),
     dict(slug='tier-list-december-2026', kind='Tier list', date='December 2026',
          title='Transformers: Eternal War Tier List (December 2026)', h1='Eternal War <b>Tier&nbsp;List</b>, December&nbsp;2026',
