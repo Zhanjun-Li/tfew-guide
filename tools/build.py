@@ -103,6 +103,11 @@ def write(p, s):
 # ---------- bots (from the Bot Database page already in the site) ----------
 db = read(os.path.join(SITE, 'index.html'))
 D = json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>', db, re.S).group(1))
+import hashlib
+def imgv(bid):
+    try: return hashlib.md5(open(os.path.join(SITE, 'img', bid + '.webp'), 'rb').read()).hexdigest()[:8]
+    except OSError: return '0'
+
 BOTS = {slug(b[0]): dict(id=slug(b[0]), name=b[0], tier=b[1], trait=b[2], cls=b[3], rarity=b[4]) for b in D['B']}
 # The December 2026 tier list article is a snapshot of the video: only the 38 bots ranked there.
 DEC_TIER_LIST = list(BOTS)[:38]
@@ -276,7 +281,7 @@ FOOT = (f'<footer>Made by <a href="{YT}" target="_blank" rel="noopener">ChronoMi
 
 def portrait(bid, size, cls='pt'):
     b = BOTS[bid]
-    return (f'<img class="{cls}" src="/img/{bid}.webp" width="{size}" height="{size}" alt="{esc(b["name"])}" '
+    return (f'<img class="{cls}" src="/img/{bid}.webp?v={imgv(bid)}" width="{size}" height="{size}" alt="{esc(b["name"])}" '
             f'loading="lazy" style="--rc:{RARC[b["rarity"]]}">')
 
 
