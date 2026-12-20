@@ -180,7 +180,9 @@ body.tmrm .rmtip{display:block}
 <style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}
 /*tmside*/
 @media(min-width:1280px){
-#v-tm:not([hidden]){display:grid;grid-template-columns:260px minmax(0,1fr) 460px;grid-template-rows:auto auto auto 1fr;grid-template-areas:"n n p" "b b p" "s f p" "h h p";column-gap:0;align-items:start}
+#v-tm:not([hidden]){display:grid;grid-template-columns:260px minmax(0,1fr) 460px;grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"n n p" "b b p" "m m p" "s f p" "h h p";column-gap:0;align-items:start}
+#v-tm .tmodes{grid-area:m}
+#v-tm.multi .form{grid-area:auto;grid-row:4;grid-column:1 / 3;border-left:2px solid var(--line);border-radius:14px}
 #v-tm .squad{display:contents}
 #v-tm .tname{grid-area:n}#v-tm .bar{grid-area:b}#v-tm .sum{grid-area:s}#v-tm .form{grid-area:f}#v-tm .hint{grid-area:h;margin-right:20px}
 #v-tm .pool{grid-area:p;margin:0 0 0 20px;position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
@@ -221,6 +223,22 @@ body.tmrm .rmtip{display:block}
 #tchips.open{display:flex}
 }
 </style>
+<style>/*tmulti*/
+.tmodes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;background:#0c1022}
+.seg button{border:0;background:none;color:var(--soft);font:800 13.5px Montserrat,sans-serif;padding:9px 14px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--cyan);color:#06122e}
+.tog{display:inline-flex;align-items:center;gap:9px;border:0;background:none;color:var(--ink);font:700 13.5px Montserrat,sans-serif;cursor:pointer;padding:6px 2px}
+.tog .sw{position:relative;width:40px;height:22px;border-radius:11px;background:#2a3558;transition:background .15s;flex:none}
+.tog .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.tog[aria-pressed=true] .sw{background:var(--lime)}.tog[aria-pressed=true] .sw::after{left:21px}
+#v-tm.multi .mteam+.mteam{margin-top:16px;padding-top:14px;border-top:1px solid rgba(42,53,88,.8)}
+#v-tm.multi .lt{text-align:left;margin:0 0 10px 4px;color:var(--cyan);font:italic 900 15px Montserrat,sans-serif}
+#v-tm.multi .lane{flex-wrap:nowrap;justify-content:center}
+#v-tm.multi .slot .ph3{font:900 34px/1 Montserrat,sans-serif;opacity:.4}
+@media(max-width:700px){#v-tm.multi{--s:min(96px,calc((100vw - 64px)/5))}#v-tm.multi .lane{gap:5px}#v-tm.multi .slot{border-width:2px;min-height:calc(var(--s) + 26px)}#v-tm.multi .slot .sm{display:none}#v-tm.multi .slot .sn{font-size:10px;padding:3px 2px 4px}#v-tm.multi .x{width:22px;height:22px;top:-8px;right:-7px;font-size:11px}#v-tm.multi .form{padding:12px 8px 14px}.seg button{padding:8px 11px;font-size:12.5px}.tog{font-size:12.5px}}
+</style>
 <style>/*nav3*/.site .ls{display:none}@media(max-width:600px){.site .in{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px 6px}.site .brand{flex-direction:row;align-items:center;gap:8px;flex:1 1 0;min-width:0}.site .cm{order:-1;gap:0;font-size:0;flex:none}.site .cm span{display:none}.site .cm img{width:26px;height:26px;margin:0}.site .bt1{font-size:17px}.site .yt{order:2;flex:none;height:34px;padding:0 10px}.site .nl{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow:visible;margin:0 -4px}.site .nl a{font-size:12.5px;padding:7px 7px;border-radius:8px}.site .lf{display:none}.site .ls{display:inline}}/*/nav3*/</style>
 <!--ads--><meta name="google-adsense-account" content="ca-pub-6483284745609256"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6483284745609256" crossorigin="anonymous"></script><!--/ads-->
 </head>
@@ -260,8 +278,9 @@ body.tmrm .rmtip{display:block}
 <div class="bar">
 <button class="btn pri" id="texp" title="Save as image" aria-label="Save as image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></svg><span class="bl">Save as image</span></button>
 <button class="btn" id="tshare" title="Share code" aria-label="Share code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="bl">Share code</span></button>
-<button class="btn" id="tclear" title="Clear team" aria-label="Clear team"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="bl">Clear team</span></button>
+<button class="btn" id="tclear" title="Clear" aria-label="Clear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="bl">Clear team</span></button>
 </div>
+<div class="tmodes" id="tmodes"></div>
 <div class="squad">
 <div class="sum" id="sum"></div>
 <div class="form" id="form"></div>
@@ -270,7 +289,7 @@ body.tmrm .rmtip{display:block}
 <div class="ph2"><h2>Bots</h2><input class="search" id="tq" type="search" placeholder="Find a bot" aria-label="Find a bot for the team" autocomplete="off"><button type="button" class="ftog" id="tftog" aria-expanded="false" aria-controls="tchips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Filters<b id="tfcount"></b><i class="chev" aria-hidden="true"></i></button><div class="chips" id="tchips"></div></div>
 <div class="items poolbox" id="tpool"></div>
 </section>
-<p class="hint">Spots are numbered like the game: front row 2 · 1, back row 5 · 4 · 3. Drag a bot onto a spot, drag between spots to swap, or drag it out of the formation to remove it. Tapping works too: tap a bot to fill the next empty spot, tap a spot first to choose where it goes, tap two spots to swap, ✕ removes.</p>
+<p class="hint" id="thint">Spots are numbered like the game: front row 2 · 1, back row 5 · 4 · 3. Drag a bot onto a spot, drag between spots to swap, or drag it out of the formation to remove it. Tapping works too: tap a bot to fill the next empty spot, tap a spot first to choose where it goes, tap two spots to swap, ✕ removes.</p>
 <div class="rmtip" id="rmtip">Drop here to remove</div>
 </section>
 
@@ -308,11 +327,26 @@ let st=loadJSON(K_TL);if(!st||!Array.isArray(st.tiers))st=preset(false);
 for(const t of st.tiers)t.items=t.items.filter(id=>BY[id]);
 let team=loadJSON(K_TM);if(!team||!Array.isArray(team.slots)||team.slots.length!==5)team=blankTeam();
 team.slots=team.slots.map(id=>BY[id]?id:null);
+/* multiple teams: 2 or 3 rows of 5, slots[team*5+spot] */
+const K_TMS='tew-teams-v1',K_TMM='tew-tm-mode';
+function blankMulti(){return{name:'My Eternal War Teams',n:3,dup:false,slots:Array(15).fill(null)}}
+function fixMulti(m){if(!m||!Array.isArray(m.slots))return blankMulti();const sl=m.slots.slice(0,15);while(sl.length<15)sl.push(null);return{name:typeof m.name==='string'?m.name:'My Eternal War Teams',n:m.n===2?2:3,dup:!!m.dup,slots:sl.map(id=>BY[id]?id:null)}}
+let multi=fixMulti(loadJSON(K_TMS));
+let tmm=ls.get(K_TMM)==='single'?'single':'multi';
+const MT=()=>tmm==='multi',SL=()=>MT()?multi.slots:team.slots,NL=()=>MT()?multi.n*5:5,TMO=()=>MT()?multi:team;
+const DUP=()=>MT()&&multi.dup;
+/* where id already sits, as far as placing it at slot i goes (-1 = nowhere) */
+function findIn(id,i){const a=SL();if(DUP()){const t=Math.floor(i/5)*5;for(let k=t;k<t+5;k++)if(a[k]===id)return k;return -1}for(let k=0;k<NL();k++)if(a[k]===id)return k;return -1}
+function place(id,i){const a=SL(),at=findIn(id,i);if(at===i)return;if(at>-1){a[at]=a[i];a[i]=id}else a[i]=id}
+function legal(){const a=SL();if(DUP()){for(let t=0;t<multi.n;t++){const r=a.slice(t*5,t*5+5).filter(Boolean);if(new Set(r).size!==r.length)return false}return true}const r=a.slice(0,NL()).filter(Boolean);return new Set(r).size===r.length}
+function swapSlots(i,j){const a=SL();[a[i],a[j]]=[a[j],a[i]];if(!legal()){[a[i],a[j]]=[a[j],a[i]];toast("That team already has this bot.");return false}return true}
+/* drop repeats that the current rules don't allow; returns how many were removed */
+function tidy(){const a=SL();let n=0;if(DUP()){for(let t=0;t<multi.n;t++){const seen=new Set();for(let k=t*5;k<t*5+5;k++){if(a[k]&&seen.has(a[k])){a[k]=null;n++}else if(a[k])seen.add(a[k])}}return n}const seen=new Set();for(let k=0;k<NL();k++){if(a[k]&&seen.has(a[k])){a[k]=null;n++}else if(a[k])seen.add(a[k])}return n}
 let mode=ls.get(K_MODE)==='tm'?'tm':'tl';
 let viewing=null; /* 'tl' or 'tm' while looking at a shared code */
 const undo=[];let sel=null,editing=false,q='',tq='',tf=null,selSlot=null;
 const save=()=>{if(viewing!=='tl')ls.set(K_TL,JSON.stringify(st))};
-const saveT=()=>{if(viewing!=='tm')ls.set(K_TM,JSON.stringify(team))};
+const saveT=()=>{if(viewing!=='tm'){ls.set(K_TM,JSON.stringify(team));ls.set(K_TMS,JSON.stringify(multi));ls.set(K_TMM,tmm)}};
 const snap=()=>{undo.push(JSON.stringify(st));if(undo.length>60)undo.shift();document.getElementById('undo').disabled=false};
 const placed=()=>new Set(st.tiers.flatMap(t=>t.items));
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)}
@@ -325,10 +359,11 @@ const enc=new TextEncoder(),dec=new TextDecoder();
 function putStr(a,s,max){let str=String(s||'');let u=enc.encode(str);while(u.length>max){str=[...str].slice(0,-1).join('');u=enc.encode(str)}a.push(u.length,...u)}
 function getStr(r){const n=r.u[r.i++];const s=dec.decode(new Uint8Array(r.u.slice(r.i,r.i+n)));r.i+=n;if(r.i>r.u.length)throw 0;return s}
 function encTL(s){const a=[1,s.names?1:0];putStr(a,s.title,90);a.push(s.tiers.length);for(const t of s.tiers){putStr(a,t.label,30);a.push(Math.max(0,PAL.indexOf(t.color)));const ids=t.items.map(id=>ORDER.indexOf(id)).filter(i=>i>=0);a.push(ids.length,...ids)}return'tl-'+b32(a)}
-function encTM(t){const a=[1];putStr(a,t.name,90);for(const id of t.slots)a.push(id?ORDER.indexOf(id)+1:0);return'tm-'+b32(a)}
+function encTM(){if(MT()){const a=[2];putStr(a,multi.name,90);a.push(multi.n,multi.dup?1:0);for(const id of multi.slots.slice(0,multi.n*5))a.push(id?ORDER.indexOf(id)+1:0);return'tm-'+b32(a)}const a=[1];putStr(a,team.name,90);for(const id of team.slots)a.push(id?ORDER.indexOf(id)+1:0);return'tm-'+b32(a)}
 function parseCode(raw){
   const m=String(raw||'').trim().toLowerCase().match(/(tl|tm)-([0-9a-v]+)/);if(!m)return null;
-  try{const r={u:unb32(m[2]),i:0};if(r.u[r.i++]!==1)return null;
+  try{const r={u:unb32(m[2]),i:0};const ver=r.u[r.i++];if(ver!==1&&!(m[1]==='tm'&&ver===2))return null;
+    if(ver===2){const name=getStr(r);const n=r.u[r.i++]===2?2:3,dup=!!r.u[r.i++];const slots=Array(15).fill(null);for(let k=0;k<n*5;k++){const v=r.u[r.i++];const id=v?ORDER[v-1]:null;slots[k]=id&&BY[id]?id:null}if(r.i>r.u.length)return null;return{kind:'tm',data:{multi:{name,n,dup,slots}}}}
     if(m[1]==='tl'){const names=!!r.u[r.i++];const title=getStr(r);const n=r.u[r.i++];if(!(n>=1&&n<=20))return null;const tiers=[];const seen=new Set();
       for(let k=0;k<n;k++){const label=getStr(r);const color=PAL[r.u[r.i++]]||PAL[k%PAL.length];const c=r.u[r.i++];const items=[];for(let j=0;j<c;j++){const id=ORDER[r.u[r.i++]];if(id&&BY[id]&&!seen.has(id)){seen.add(id);items.push(id)}}if(r.i>r.u.length)return null;tiers.push({id:nid(),label,color,items})}
       return{kind:'tl',data:{title,names,tiers}}}
@@ -337,22 +372,22 @@ function parseCode(raw){
 }
 function openShared(p,fromLink){
   if(p.kind==='tl'){st=p.data;viewing='tl';mode='tl';undo.length=0;document.getElementById('undo').disabled=true}
-  else{team=p.data;viewing='tm';mode='tm'}
+  else{if(p.data.multi){multi=p.data.multi;tmm='multi';tidy()}else{team=p.data;tmm='single'}viewing='tm';mode='tm'}
   sel=null;selSlot=null;renderAll();
   if(!fromLink)toast('Shared '+(p.kind==='tl'?'tier list':'team')+' loaded.');
 }
 function leaveShared(keep){
   const k=viewing;viewing=null;
   if(keep){if(k==='tl')save();else saveT();toast('Saved as your own.')}
-  else{if(k==='tl'){st=loadJSON(K_TL)||preset(false);undo.length=0;document.getElementById('undo').disabled=true}else{team=loadJSON(K_TM)||blankTeam()}}
+  else{if(k==='tl'){st=loadJSON(K_TL)||preset(false);undo.length=0;document.getElementById('undo').disabled=true}else{team=loadJSON(K_TM)||blankTeam();multi=fixMulti(loadJSON(K_TMS));tmm=ls.get(K_TMM)==='single'?'single':'multi'}}
   try{if(/^#(tl|tm)-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   renderAll();
 }
 document.getElementById('bkeep').addEventListener('click',()=>leaveShared(true));
 document.getElementById('bback').addEventListener('click',()=>leaveShared(false));
 function shareModal(kind){
-  const code=kind==='tl'?encTL(st):encTM(team),link=PAGE+'#'+code;
-  openModal(`<h3>Share your ${kind==='tl'?'tier list':'team'}</h3><p>Send the code or the link. Anyone who opens the link, or pastes the code here, sees exactly what you made.</p><textarea class="code" id="mcode" readonly>${esc(code)}</textarea><div class="mrow"><button class="btn pri" id="ccode">Copy code</button><button class="btn" id="clink">Copy link</button></div><h4>Open someone else's code</h4><textarea class="code" id="incode" placeholder="Paste a code or a link here" spellcheck="false"></textarea><div class="err" id="inerr"></div><div class="mrow"><button class="btn yel" id="load">Open code</button><button class="btn" data-close>Close</button></div>`);
+  const code=kind==='tl'?encTL(st):encTM(),link=PAGE+'#'+code;
+  openModal(`<h3>Share your ${kind==='tl'?'tier list':MT()?'teams':'team'}</h3><p>Send the code or the link. Anyone who opens the link, or pastes the code here, sees exactly what you made.</p><textarea class="code" id="mcode" readonly>${esc(code)}</textarea><div class="mrow"><button class="btn pri" id="ccode">Copy code</button><button class="btn" id="clink">Copy link</button></div><h4>Open someone else's code</h4><textarea class="code" id="incode" placeholder="Paste a code or a link here" spellcheck="false"></textarea><div class="err" id="inerr"></div><div class="mrow"><button class="btn yel" id="load">Open code</button><button class="btn" data-close>Close</button></div>`);
   const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){const ta=document.getElementById('mcode');ta.value=t;ta.focus();ta.select();toast('Selected. Press Ctrl+C or Cmd+C to copy.')}};
   document.getElementById('ccode').onclick=()=>cp(code,'Code copied.');
   document.getElementById('clink').onclick=()=>cp(link,'Link copied.');
@@ -507,7 +542,21 @@ function traitBonus(ids){
   rec(0,base);return best;
 }
 function renderTeam(){
-  const nm=document.getElementById('tmname');if(document.activeElement!==nm)nm.value=team.name;
+  const nm=document.getElementById('tmname');if(document.activeElement!==nm)nm.value=TMO().name;
+  const M=MT(),A=SL(),vtmEl=document.getElementById('v-tm');vtmEl.classList.toggle('multi',M);document.querySelector('#tclear .bl').textContent=M?'Clear teams':'Clear team';
+  document.getElementById('tmodes').innerHTML=`<div class="seg" role="group" aria-label="Team Builder mode"><button type="button" data-tmm="single" aria-pressed="${!M}">Single team</button><button type="button" data-tmm="multi" aria-pressed="${M}">Multiple teams</button></div>`+(M?`<div class="seg" role="group" aria-label="Number of teams"><button type="button" data-tn="2" aria-pressed="${multi.n===2}">2 teams</button><button type="button" data-tn="3" aria-pressed="${multi.n===3}">3 teams</button></div><button type="button" class="tog" data-dup aria-pressed="${multi.dup}"><span class="sw" aria-hidden="true"></span>Same bot in more than one team</button>`:'');
+  document.getElementById('thint').innerHTML=M?(multi.dup?'A bot can be in more than one team, but only once per team.':'Each bot can only be in one team.')+' Drag a bot onto a spot, drag between spots to swap, or drag it out of the teams to remove it. Tapping works too: tap a bot to fill the next empty spot, tap a spot first to choose where it goes, tap two spots to swap, ✕ removes.':'Spots are numbered like the game: front row 2 · 1, back row 5 · 4 · 3. Drag a bot onto a spot, drag between spots to swap, or drag it out of the formation to remove it. Tapping works too: tap a bot to fill the next empty spot, tap a spot first to choose where it goes, tap two spots to swap, ✕ removes.';
+  if(M){const slotM=i=>{const id=A[i],t=Math.floor(i/5)+1,lab=`Team ${t}, spot ${i%5+1}`;
+      if(!id)return`<button class="slot${selSlot===i?' sel':''}" data-slot="${i}" aria-label="${lab}, empty"><span class="ph3">+</span><span class="sn">&nbsp;</span><span class="sm">&nbsp;</span></button>`;
+      const b=BY[id];return`<div style="position:relative"><button class="slot full${selSlot===i?' sel':''}" data-slot="${i}" style="--rc:${RC[b.rarity]}" aria-label="${lab}: ${esc(b.name)}">${AV[id]?`<img src="${AV[id]}" alt="" draggable="false">`:''}<span class="sn">${esc(b.name)}</span><span class="sm"><i class="dot" style="background:${TRC[b.trait]}"></i>${b.trait}</span></button><button class="x" data-rm="${i}" aria-label="Remove ${esc(b.name)}">✕</button></div>`};
+    let h='';for(let t=0;t<multi.n;t++)h+=`<div class="mteam"><p class="lt">Team ${t+1}</p><div class="lane">${[0,1,2,3,4].map(k=>slotM(t*5+k)).join('')}</div></div>`;
+    document.getElementById('form').innerHTML=h;document.getElementById('sum').hidden=true;
+    const used=new Set(multi.dup?[]:A.slice(0,NL()).filter(Boolean));
+    const qq=tq.trim().toLowerCase(),vis=BOTS.filter(b=>(!tf||b.trait===tf)&&(!qq||b.name.toLowerCase().includes(qq)));
+    document.getElementById('tpool').innerHTML=vis.length?vis.map(b=>tileHTML(b.id,used.has(b.id)?' used':'')).join(''):'<div class="empty">No bot matches.</div>';
+    document.getElementById('tfcount').textContent=tf?'1':'';document.getElementById('tchips').innerHTML=['All',...TRAITS].map(t=>`<button class="chip" data-tf="${t}" aria-pressed="${(t==='All'&&!tf)||tf===t}">${t!=='All'?`<i class="dot" style="background:${TRC[t]}"></i>`:''}${t}</button>`).join('');
+    return}
+  document.getElementById('sum').hidden=false;
   const slotHTML=i=>{const id=team.slots[i],lab=`Position ${i+1} (${i<2?'front':'back'} row)`;
     if(!id)return`<button class="slot${selSlot===i?' sel':''}" data-slot="${i}" aria-label="${lab}, empty"><span class="ph3">${i+1}</span><span class="sn" style="color:var(--soft)">${i<2?'Front':'Back'}</span><span class="sm">&nbsp;</span></button>`;
     const b=BY[id];return`<div style="position:relative"><button class="slot full${selSlot===i?' sel':''}" data-slot="${i}" style="--rc:${RC[b.rarity]}" aria-label="${lab}: ${esc(b.name)}"><span class="pn">${i+1}</span>${AV[id]?`<img src="${AV[id]}" alt="" draggable="false">`:''}<span class="sn">${esc(b.name)}</span><span class="sm"><i class="dot" style="background:${TRC[b.trait]}"></i>${b.trait}</span></button><button class="x" data-rm="${i}" aria-label="Remove ${esc(b.name)}">✕</button></div>`};
@@ -521,18 +570,23 @@ function renderTeam(){
   document.getElementById('tfcount').textContent=tf?'1':'';document.getElementById('tchips').innerHTML=['All',...TRAITS].map(t=>`<button class="chip" data-tf="${t}" aria-pressed="${(t==='All'&&!tf)||tf===t}">${t!=='All'?`<i class="dot" style="background:${TRC[t]}"></i>`:''}${t}</button>`).join('');
 }
 document.getElementById('v-tm').addEventListener('click',e=>{
-  const rm=e.target.closest('[data-rm]');if(rm){team.slots[+rm.dataset.rm]=null;selSlot=null;saveT();renderTeam();return}
+  const mm=e.target.closest('[data-tmm]');if(mm){tmm=mm.dataset.tmm;selSlot=null;saveT();renderTeam();return}
+  const tn=e.target.closest('[data-tn]');if(tn){multi.n=+tn.dataset.tn;selSlot=null;const n=tidy();saveT();renderTeam();if(n)toast(n+(n>1?' repeated bots were':' repeated bot was')+' taken out.');return}
+  if(e.target.closest('[data-dup]')){multi.dup=!multi.dup;selSlot=null;const n=tidy();saveT();renderTeam();toast(multi.dup?'A bot can now be in more than one team.':n?'Each bot in one team only. '+n+(n>1?' repeats were':' repeat was')+' taken out.':'Each bot can now be in one team only.');return}
+  const rm=e.target.closest('[data-rm]');if(rm){SL()[+rm.dataset.rm]=null;selSlot=null;saveT();renderTeam();return}
   const s=e.target.closest('[data-slot]');
-  if(s){const i=+s.dataset.slot;if(selSlot===i)selSlot=null;else if(selSlot!=null){[team.slots[selSlot],team.slots[i]]=[team.slots[i],team.slots[selSlot]];selSlot=null;saveT()}else selSlot=i;renderTeam();return}
+  if(s){const i=+s.dataset.slot;if(selSlot===i)selSlot=null;else if(selSlot!=null){if(swapSlots(selSlot,i))saveT();selSlot=null}else selSlot=i;renderTeam();return}
   const ch=e.target.closest('[data-tf]');if(ch){tf=ch.dataset.tf==='All'?null:ch.dataset.tf;renderTeam();return}
-  const tile=e.target.closest('.tile');if(tile){const id=tile.dataset.id,at=team.slots.indexOf(id);
-    if(at>-1){if(selSlot!=null&&selSlot!==at){[team.slots[selSlot],team.slots[at]]=[team.slots[at],team.slots[selSlot]];selSlot=null;saveT()}else toast(BY[id].name+' is already in the team.');renderTeam();return}
-    let i=selSlot!=null?selSlot:team.slots.indexOf(null);if(i<0){toast('Team is full. Tap a spot first to replace that bot.');return}
-    team.slots[i]=id;selSlot=null;saveT();renderTeam()}
+  const tile=e.target.closest('.tile');if(tile){const id=tile.dataset.id,a=SL();
+    if(selSlot!=null){place(id,selSlot);selSlot=null;saveT();renderTeam();return}
+    if(!DUP()&&findIn(id,0)>-1){toast(BY[id].name+(MT()?' is already in a team.':' is already in the team.'));return}
+    let i=-1;for(let k=0;k<NL();k++)if(!a[k]&&findIn(id,k)<0){i=k;break}
+    if(i<0){toast(MT()?'No free spot for this bot. Tap a spot first to replace that bot.':'Team is full. Tap a spot first to replace that bot.');return}
+    a[i]=id;saveT();renderTeam()}
 });
-document.getElementById('tmname').addEventListener('input',e=>{team.name=e.target.value;saveT()});
+document.getElementById('tmname').addEventListener('input',e=>{TMO().name=e.target.value;saveT()});
 document.getElementById('tq').addEventListener('input',e=>{tq=e.target.value;renderTeam()});
-document.getElementById('tclear').addEventListener('click',()=>{team.slots=[null,null,null,null,null];selSlot=null;saveT();renderTeam()});
+document.getElementById('tclear').addEventListener('click',()=>{const a=SL();for(let k=0;k<a.length;k++)a[k]=null;selSlot=null;saveT();renderTeam()});
 
 /* ---------- modal ---------- */
 function openModal(h,wide){const m=document.getElementById('modal'),b=document.getElementById('mbox');b.className='mbox'+(wide?' wide':'');b.innerHTML=h;m.classList.add('on')}
@@ -570,7 +624,18 @@ async function exportImg(btn,draw,name){btn.disabled=true;try{const c=await draw
   if(matchMedia('(pointer:coarse)').matches){openModal(`<h3>Your image</h3><p>Long-press the image to save it to your photos, or use Download.</p><img src="${url}" alt="Exported image"><div class="mrow"><a class="btn pri" href="${url}" download="${fn}.png" style="display:inline-flex;align-items:center;text-decoration:none">Download</a><button class="btn" data-close>Close</button></div>`,true);return}
   const a=document.createElement('a');a.href=url;a.download=fn+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Image saved to your downloads.')}finally{btn.disabled=false}}
 document.getElementById('exp').addEventListener('click',e=>exportImg(e.currentTarget,drawTL,st.title));
-document.getElementById('texp').addEventListener('click',e=>exportImg(e.currentTarget,drawTM,team.name));
+document.getElementById('texp').addEventListener('click',e=>exportImg(e.currentTarget,MT()?drawMT:drawTM,TMO().name));
+async function drawMT(){
+  await fonts();const n=multi.n,T=168,G=22,W=1400,top=150,rowH=T+92,H=top+n*rowH+40,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.textBaseline='middle';
+  const g=x.createRadialGradient(W/2,0,40,W/2,0,760);g.addColorStop(0,'#1d2a55');g.addColorStop(1,'#111214');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#eef3ff';fit(x,multi.name||'Teams',W-60,48,900,'italic');x.fillText(multi.name||'Teams',30,56);
+  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat, sans-serif';x.fillText(n+' teams'+(multi.dup?' · a bot can be in more than one team':''),30,104);
+  const rw=5*T+4*G,x0=170+(W-170-30-rw)/2;
+  for(let t=0;t<n;t++){const y=top+t*rowH;x.fillStyle='#5fe6ff';x.font='italic 900 30px Montserrat, sans-serif';x.fillText('TEAM '+(t+1),30,y+T/2);
+    for(let k=0;k<5;k++){const id=multi.slots[t*5+k],cx=x0+k*(T+G);
+      if(!id){x.strokeStyle='#2a3558';x.setLineDash([10,8]);x.lineWidth=3;x.strokeRect(cx,y,T,T);x.setLineDash([]);continue}
+      portrait(x,id,cx,y,T,false);const bt=BY[id];x.fillStyle='#fff';x.textAlign='center';fit(x,bt.name,T,19,800);x.fillText(bt.name,cx+T/2,y+T+18);x.textAlign='left'}}
+  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat, sans-serif';x.fillText('Made with the ChronoMirage Team Builder · tfew.guide',30,H-26);return c}
 
 /* ---------- team builder drag and drop ---------- */
 {
@@ -578,7 +643,7 @@ const vtm=document.getElementById('v-tm');let td=null,suppress=0;
 const slotAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest('#form [data-slot]')};
 const inForm=(x,y)=>{const el=document.elementFromPoint(x,y);return !!(el&&el.closest('#form'))};
 function tdStart(src,x,y){
-  const fromSlot=src.dataset.slot!=null?+src.dataset.slot:null,id=fromSlot!=null?team.slots[fromSlot]:src.dataset.id;if(!id)return false;
+  const fromSlot=src.dataset.slot!=null?+src.dataset.slot:null,id=fromSlot!=null?SL()[fromSlot]:src.dataset.id;if(!id)return false;
   const r=(fromSlot!=null?src.querySelector('img'):src).getBoundingClientRect(),sz=Math.min(r.width,96);
   const g=document.createElement('div');g.className='tile ghost';g.style.cssText=`--rc:${RC[BY[id].rarity]};width:${sz}px;height:${sz}px`;g.innerHTML=AV[id]?`<img src="${AV[id]}" alt="">`:`<span class="tx">${esc(BY[id].name)}</span>`;document.body.appendChild(g);
   td={id,fromSlot,g,sz,over:null,on:true};selSlot=null;document.querySelectorAll('#form .slot.sel').forEach(s=>s.classList.remove('sel'));
@@ -588,10 +653,10 @@ function tdMove(x,y){if(!td)return;td.x=x;td.y=y;if(!td.raf)td.raf=requestAnimat
   document.body.classList.toggle('tmrm',td.fromSlot!=null&&!s&&!inForm(x,y))}
 function tdEnd(x,y,ok){if(!td)return;const d=td;td=null;d.g.remove();d.src.classList.remove('lift','dragging');if(d.over)d.over.classList.remove('over');document.body.classList.remove('tmdrag','tmrm');suppress=Date.now();
   if(!ok)return;const s=slotAt(x,y);
-  if(s){const i=+s.dataset.slot;if(d.fromSlot!=null){if(i!==d.fromSlot)[team.slots[i],team.slots[d.fromSlot]]=[team.slots[d.fromSlot],team.slots[i]]}
-    else{const at=team.slots.indexOf(d.id);if(at>-1&&at!==i){team.slots[at]=team.slots[i];team.slots[i]=d.id}else if(at<0)team.slots[i]=d.id}
+  if(s){const i=+s.dataset.slot;if(d.fromSlot!=null){if(i!==d.fromSlot)swapSlots(i,d.fromSlot)}
+    else place(d.id,i);
     saveT();renderTeam();return}
-  if(d.fromSlot!=null&&!inForm(x,y)){team.slots[d.fromSlot]=null;saveT();renderTeam();toast(BY[d.id].name+' removed from the team.')}}
+  if(d.fromSlot!=null&&!inForm(x,y)){SL()[d.fromSlot]=null;saveT();renderTeam();toast(BY[d.id].name+' removed from the team.')}}
 function tdScroll(){if(!td)return;td.raf=0;const e=70,y=td.y,v=y<e?-(e-y)/3:y>innerHeight-e?(y-(innerHeight-e))/3:0;if(v){scrollBy(0,v);const s=slotAt(td.x,td.y);if(td.over&&td.over!==s)td.over.classList.remove('over');td.over=s;if(s)s.classList.add('over');td.raf=requestAnimationFrame(tdScroll)}}
 const srcOf=e=>{if(e.target.closest('[data-rm]'))return null;const s=e.target.closest('#form .slot.full');if(s)return s;return e.target.closest('#tpool .tile')};
 /* mouse and pen */
