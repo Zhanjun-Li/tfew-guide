@@ -110,7 +110,8 @@ def imgv(bid):
 
 BOTS = {slug(b[0]): dict(id=slug(b[0]), name=b[0], tier=b[1], trait=b[2], cls=b[3], rarity=b[4]) for b in D['B']}
 # The December 2026 tier list article is a snapshot of the video: only the 38 bots ranked there.
-DEC_TIER_LIST = list(BOTS)[:38]
+DEC_TIER = {"Jetfire": "SS", "Grimlock": "SS", "Hook": "SS", "Optimus Prime": "SS", "Hound": "S", "Prowl": "S", "Dead End": "S", "Skywarp": "S", "Bluestreak": "S", "Mirage": "S", "Megatron": "S", "Soundwave": "S", "Ratchet": "S", "Wheeljack": "A", "Thundercracker": "A", "First Aid": "A", "Starscream": "A", "Ironhide": "A", "Motormaster": "A", "Wildrider": "A", "Jazz": "A", "Bumblebee": "A", "Drag Strip": "B", "Sludge": "B", "Trailbreaker": "B", "Cliffjumper": "B", "Swoop": "B", "Snarl": "B", "Huffer": "B", "Shrapnel": "C", "Bonecrusher": "C", "Long Haul": "C", "Breakdown": "C", "Mixmaster": "D", "Scavenger": "D", "Sunstreaker": "D", "Scrapper": "D", "Sideswipe": "D"}  # tiers as ranked in the December 2026 video (frozen 2026-12-21)
+DEC_TIER_LIST = [slug(n) for n in DEC_TIER]
 for a in ARTICLES:
     for b in a['bots']:
         assert b in BOTS and os.path.exists(os.path.join(SITE, 'img', b + '.webp')), b
@@ -302,7 +303,7 @@ def tier_board(anchors):
     for t in TIERS:
         tiles = []
         for b in (BOTS[i] for i in DEC_TIER_LIST):
-            if b['tier'] != t:
+            if DEC_TIER[b['name']] != t:
                 continue
             tiles.append(f'<a class="bt" href="#{anchors.get(b["id"], "how-i-rank")}">{portrait(b["id"], 74)}{SHY.get(b["name"], esc(b["name"]))}</a>')
         rows.append(f'<div class="trw"><div class="tl" style="--c:{TIERC[t]}">{t}</div><div class="ti">{"".join(tiles)}</div></div>')
@@ -321,7 +322,7 @@ def tier_list_body(h):
         names, t, note = mm.group(1), mm.group(2), mm.group(3)
         ids = [slug(n) for n in re.split(r', | and ', names)]
         assert all(i in BOTS for i in ids), names
-        assert all(BOTS[i]['tier'] == t for i in ids), (names, t)
+        assert all(DEC_TIER[BOTS[i]['name']] == t for i in ids), (names, t)
         hid = '-'.join(ids) if len(ids) > 1 else ids[0]
         for i in ids:
             anchors[i] = hid
