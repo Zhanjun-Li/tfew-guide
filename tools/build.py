@@ -27,6 +27,10 @@ AD_UNITS = {'display': None, 'inarticle': None, 'infeed': None}
 
 # newest first; `yt` = YouTube video id when known (then the video is embedded)
 ARTICLES = [
+    dict(slug='haste-increases-attack-speed', kind='Test report', date='December 2026',
+         title='Test Report: Haste Really Does Increase Attack Speed', h1='Test Report: Haste Really Does Increase <b>Attack Speed</b>',
+         desc='Same team, same boss, +30 Haste from a Leg Core: both bots attacked about 15% faster. Ultimates, animations and cooldowns checked too.',
+         bots=['thundercracker', 'skywarp'], img='/img/haste-card.webp'),
     dict(slug='star-upgrade-costs', kind='Reference', date='December 2026',
          title='Star Upgrade Costs: Shards, Copies and UP Recruit Pity', h1='Star Upgrade <b>Costs</b>',
          desc='Shard costs for every star on Myth, Legendary and Epic bots, plus copies and UP Recruit pity, with a calculator.',
@@ -227,6 +231,9 @@ ART_CSS = """
 .body{margin:22px 0 0;padding:clamp(18px,3.4vw,38px);background:var(--plate);border:1.5px solid var(--line);border-radius:16px;font-size:17px;line-height:1.72}
 .body>:first-child{margin-top:0}.body>:last-child{margin-bottom:0}
 .body p{margin:0 0 1.05em}
+.body figure{margin:1.5em 0}
+.body figure img{display:block;max-width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line)}
+.body figcaption{color:var(--soft);font-size:14.5px;line-height:1.5;margin:8px 0 0}
 .body>p:first-child{font-size:18.5px;color:#f4f8ff}
 .body h2{font:italic 900 clamp(23px,3vw,30px)/1.15 Montserrat,sans-serif;color:var(--yel);margin:1.9em 0 .6em;padding-top:.9em;border-top:1.5px solid var(--line);text-wrap:balance;scroll-margin-top:14px}
 .body h3{font:800 20px/1.25 Montserrat,sans-serif;color:var(--cyan);margin:1.7em 0 .5em;scroll-margin-top:14px}
@@ -385,6 +392,9 @@ def article_page(i, a):
     elif a['kind'] in ('Tips', 'Reference'):
         hero = ''
         by = 'By ChronoMirage · Bot details in the <a href="/">Bot Database</a>'
+    elif a['kind'] == 'Test report':
+        hero = '<div class="hero">' + ''.join(portrait(b, 96) for b in a['bots']) + '</div>'
+        by = 'By ChronoMirage · Bot details in the <a href="/">Bot Database</a>'
     else:
         b = BOTS[a['bots'][0]]
         hero = f'<div class="hero">{portrait(b["id"], 112)}</div>'
@@ -394,7 +404,7 @@ def article_page(i, a):
         video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{a["yt"]}" title="{esc(a["title"])}" '
                  'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
         watch = ''
-    elif a['kind'] == 'Reference':
+    elif a['kind'] in ('Reference', 'Test report'):
         video = watch = ''
     else:
         video = ''
