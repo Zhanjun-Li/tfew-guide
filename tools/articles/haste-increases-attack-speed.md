@@ -28,7 +28,7 @@ Faster attacks mean more Energy, so the Ultimate comes around sooner too.
 - **Thundercracker:** 22.0 seconds between Ultimates without the Leg Core, 19.2 seconds with it. That's about 15% faster, the same as his attack speed, so his faster Ultimates come from the extra attacks.
 - **Skywarp:** almost no difference (about 19.1 vs 18.8 seconds). About 5.8 seconds of every cycle is his Ultimate itself, when he doesn't attack and gains no Energy, and Haste doesn't shorten that part. I also only got one full cycle without the Leg Core, so treat this one with care.
 
-## Result 3: animations are not faster
+## Result 3: animations of Ultimates and opening skills are not faster
 
 Haste does not speed up animations:
 
