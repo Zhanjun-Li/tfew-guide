@@ -1,0 +1,2391 @@
+{
+ "skills": {
+  "Arcee|Aim": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "attack-speed-up",
+    1
+   ]
+  ],
+  "Arcee|Energy Sharing": [
+   [
+    "energy-gain",
+    1
+   ]
+  ],
+  "Arcee|Precision Sniper": [
+   [
+    "def-penetration",
+    1
+   ],
+   [
+    "energy-gain",
+    1
+   ]
+  ],
+  "Arcee|Restorative Lash": [
+   [
+    "stun",
+    1
+   ],
+   [
+    "lifesteal",
+    3
+   ]
+  ],
+  "Blaster|Instant Response": [
+   [
+    "cleanse",
+    1
+   ],
+   [
+    "shield",
+    1
+   ]
+  ],
+  "Blaster|Ramhorn Charge": [
+   [
+    "shield",
+    1
+   ],
+   [
+    "unbalance",
+    1
+   ],
+   [
+    "knockdown",
+    3
+   ]
+  ],
+  "Blaster|Stand Up": [
+   [
+    "disrupted",
+    1
+   ],
+   [
+    "energy-gain-down",
+    3
+   ]
+  ],
+  "Blaster|Steeljaw's Roar": [
+   [
+    "attack-speed-up",
+    1
+   ],
+   [
+    "energy-gain",
+    2
+   ]
+  ],
+  "Blitzwing|Swift Shift": [
+   [
+    "crit-rate-up",
+    1
+   ],
+   [
+    "def-penetration",
+    1
+   ],
+   [
+    "knockdown",
+    1
+   ],
+   [
+    "transform",
+    1
+   ]
+  ],
+  "Blitzwing|Tactical Adaptation": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "attack-speed-up",
+    1
+   ],
+   [
+    "crit-damage-up",
+    1
+   ],
+   [
+    "lifesteal",
+    1
+   ]
+  ],
+  "Blitzwing|Tank Assault": [
+   [
+    "energy-steal",
+    1
+   ],
+   [
+    "knockdown",
+    1
+   ]
+  ],
+  "Blitzwing|Two Weapons": [
+   [
+    "overload",
+    2
+   ],
+   [
+    "stagger",
+    3
+   ]
+  ],
+  "Bluestreak|Fire at Will": [
+   [
+    "missing-hp-damage",
+    2
+   ]
+  ],
+  "Bluestreak|Ion Beam": [
+   [
+    "missile-lock",
+    1
+   ]
+  ],
+  "Bluestreak|Load & Launch": [
+   [
+    "cooldown-reduction",
+    1
+   ],
+   [
+    "knockback",
+    1
+   ]
+  ],
+  "Bluestreak|Press the Advantage": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "haste-up",
+    2
+   ]
+  ],
+  "Bombshell|Brain Invasion": [
+   [
+    "mind-control",
+    1
+   ]
+  ],
+  "Bombshell|Mind Control": [
+   [
+    "mind-control",
+    1
+   ]
+  ],
+  "Bombshell|Skull Cannon": [
+   [
+    "energy-steal",
+    1
+   ]
+  ],
+  "Bombshell|Utterly Cunning": [
+   [
+    "mind-control",
+    1
+   ]
+  ],
+  "Bonecrusher|Focused Demolition": [
+   [
+    "atk-up",
+    1
+   ]
+  ],
+  "Bonecrusher|Shield Barrier": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "skill-damage-up",
+    1
+   ],
+   [
+    "attack-speed-up",
+    2
+   ]
+  ],
+  "Bonecrusher|Shoot from the Hip": [
+   [
+    "guaranteed-crit",
+    3
+   ],
+   [
+    "stun",
+    4
+   ]
+  ],
+  "Bonecrusher|Wild Destruction": [
+   [
+    "shield-block",
+    1
+   ],
+   [
+    "shield-break",
+    1
+   ]
+  ],
+  "Breakdown|Cannon Volley": [
+   [
+    "paralyze",
+    1
+   ],
+   [
+    "cooldown-reduction",
+    3
+   ]
+  ],
+  "Breakdown|Lurking Lens": [
+   [
+    "damage-up",
+    1
+   ],
+   [
+    "paralyze",
+    1
+   ]
+  ],
+  "Breakdown|Sonic Paralysis": [
+   [
+    "energy-drain",
+    1
+   ],
+   [
+    "paralyze",
+    1
+   ]
+  ],
+  "Breakdown|Under Pressure": [
+   [
+    "haste-up",
+    1
+   ],
+   [
+    "damage-up",
+    2
+   ],
+   [
+    "paralyze",
+    2
+   ],
+   [
+    "atk-up",
+    3
+   ],
+   [
+    "crit-rate-up",
+    3
+   ]
+  ],
+  "Bumblebee|Bee Barrage": [
+   [
+    "knockdown",
+    1
+   ],
+   [
+    "rift",
+    2
+   ]
+  ],
+  "Bumblebee|Bee Kick": [
+   [
+    "knockback",
+    1
+   ],
+   [
+    "cooldown-reduction",
+    4
+   ]
+  ],
+  "Bumblebee|Energy Saving": [
+   [
+    "energy-retain",
+    1
+   ]
+  ],
+  "Bumblebee|Sonic Symphony": [
+   [
+    "knockdown",
+    1
+   ]
+  ],
+  "Bumblebee|Swift Speed": [
+   [
+    "attack-speed-up",
+    1
+   ]
+  ],
+  "Cliffjumper|Destructive Barrage": [
+   [
+    "atk-down",
+    1
+   ]
+  ],
+  "Cliffjumper|Glass Gas": [
+   [
+    "def-down",
+    1
+   ],
+   [
+    "environment",
+    1
+   ]
+  ],
+  "Cliffjumper|Last Strike": [
+   [
+    "energy-gain-up",
+    1
+   ],
+   [
+    "last-stand-ultimate",
+    1
+   ]
+  ],
+  "Cliffjumper|Wildfire Assault": [
+   [
+    "def-down",
+    1
+   ]
+  ],
+  "Dead End|Air Blast": [
+   [
+    "seal",
+    1
+   ]
+  ],
+  "Dead End|Complete Lockdown": [
+   [
+    "seal",
+    1
+   ]
+  ],
+  "Dead End|EMP Blockade": [
+   [
+    "stagger",
+    1
+   ],
+   [
+    "seal",
+    4
+   ]
+  ],
+  "Dead End|Trap": [
+   [
+    "atk-down",
+    1
+   ],
+   [
+    "attack-speed-down",
+    1
+   ]
+  ],
+  "Drag Strip|Gravity Field": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "attack-speed-up",
+    1
+   ],
+   [
+    "heal",
+    1
+   ],
+   [
+    "overheat",
+    1
+   ],
+   [
+    "knockdown",
+    2
+   ]
+  ],
+  "Drag Strip|Heat Siphon": [
+   [
+    "damage-up",
+    1
+   ],
+   [
+    "overheat",
+    1
+   ]
+  ],
+  "Drag Strip|Plasma Cannon": [
+   [
+    "overheat",
+    1
+   ],
+   [
+    "shield",
+    1
+   ],
+   [
+    "def-down",
+    2
+   ]
+  ],
+  "Drag Strip|Plundering Aura": [
+   [
+    "lifesteal",
+    1
+   ]
+  ],
+  "First Aid|Emergency Treatment": [
+   [
+    "heal",
+    1
+   ]
+  ],
+  "First Aid|Maintenance": [
+   [
+    "crit-resist-up",
+    1
+   ],
+   [
+    "def-up",
+    1
+   ]
+  ],
+  "First Aid|Peace Keeper": [
+   [
+    "heal",
+    1
+   ],
+   [
+    "stagger",
+    1
+   ]
+  ],
+  "First Aid|Selfless Repairs": [
+   [
+    "heal",
+    1
+   ],
+   [
+    "damage-taken-down",
+    2
+   ]
+  ],
+  "Grimlock|Bold and Assertive": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "damage-taken-down",
+    1
+   ],
+   [
+    "def-up",
+    1
+   ],
+   [
+    "max-hp-up",
+    1
+   ],
+   [
+    "transform",
+    1
+   ],
+   [
+    "energy-gain",
+    2
+   ]
+  ],
+  "Grimlock|Fire Blade Strike": [
+   [
+    "damage-up",
+    1
+   ],
+   [
+    "knockback",
+    1
+   ]
+  ],
+  "Grimlock|Flame Jet": [
+   [
+    "atk-down",
+    1
+   ],
+   [
+    "burn",
+    1
+   ]
+  ],
+  "Grimlock|Rending Bite": [
+   [
+    "erosion",
+    1
+   ]
+  ],
+  "Hook|Energy Charge": [
+   [
+    "energy-gain",
+    1
+   ],
+   [
+    "heal",
+    1
+   ]
+  ],
+  "Hook|Power Draw": [
+   [
+    "energy-gain",
+    1
+   ],
+   [
+    "heal",
+    1
+   ]
+  ],
+  "Hook|The Perfectionist": [
+   [
+    "anti-heal",
+    1
+   ],
+   [
+    "healing-up",
+    1
+   ]
+  ],
+  "Hook|Uplift": [
+   [
+    "delayed-damage",
+    1
+   ],
+   [
+    "heal",
+    1
+   ],
+   [
+    "invulnerable",
+    1
+   ]
+  ],
+  "Hound|Agility": [
+   [
+    "environment",
+    1
+   ]
+  ],
+  "Hound|Holo-Field": [
+   [
+    "accuracy-down",
+    1
+   ],
+   [
+    "control-immunity",
+    1
+   ],
+   [
+    "environment",
+    1
+   ],
+   [
+    "silence",
+    1
+   ]
+  ],
+  "Hound|Rapid Charging": [
+   [
+    "mark",
+    1
+   ],
+   [
+    "stun",
+    1
+   ]
+  ],
+  "Hound|Shoulder Cannon": [
+   [
+    "attack-speed-down",
+    1
+   ],
+   [
+    "knockdown",
+    3
+   ]
+  ],
+  "Huffer|Come and Get Me": [
+   [
+    "taunt",
+    1
+   ],
+   [
+    "heal",
+    3
+   ]
+  ],
+  "Huffer|Counterattack": [
+   [
+    "counter",
+    1
+   ],
+   [
+    "taunt",
+    1
+   ],
+   [
+    "heal",
+    2
+   ]
+  ],
+  "Huffer|Huffer Flare": [
+   [
+    "shield",
+    1
+   ],
+   [
+    "taunt",
+    1
+   ]
+  ],
+  "Huffer|Unyielding Aura": [
+   [
+    "crit-resist-up",
+    1
+   ]
+  ],
+  "Ironhide|Immobilize": [
+   [
+    "stuck",
+    1
+   ]
+  ],
+  "Ironhide|Master Shield": [
+   [
+    "shield",
+    1
+   ]
+  ],
+  "Ironhide|Probing Shot": [
+   [
+    "attack-speed-down",
+    1
+   ]
+  ],
+  "Ironhide|The Protector": [
+   [
+    "damage-taken-down",
+    1
+   ],
+   [
+    "energy-gain",
+    1
+   ]
+  ],
+  "Jazz|Damage Up": [
+   [
+    "damage-up",
+    1
+   ]
+  ],
+  "Jazz|Let's Rock": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "attack-speed-up",
+    1
+   ]
+  ],
+  "Jazz|Razzle Dazzle": [
+   [
+    "dazzle",
+    1
+   ],
+   [
+    "knockback",
+    1
+   ]
+  ],
+  "Jazz|Rhythmic Volley": [
+   [
+    "disable",
+    1
+   ],
+   [
+    "atk-down",
+    3
+   ]
+  ],
+  "Jetfire|Maximum Firepower": [
+   [
+    "damage-up",
+    1
+   ],
+   [
+    "dispel",
+    1
+   ],
+   [
+    "energy-consume",
+    1
+   ]
+  ],
+  "Jetfire|Reflective Barrier": [
+   [
+    "reflect",
+    1
+   ]
+  ],
+  "Jetfire|Skyward Surge": [
+   [
+    "attack-speed-up",
+    1
+   ],
+   [
+    "energy-cap-up",
+    1
+   ],
+   [
+    "energy-gain-up",
+    1
+   ],
+   [
+    "energy-steal",
+    1
+   ],
+   [
+    "evolution",
+    1
+   ],
+   [
+    "atk-up",
+    2
+   ],
+   [
+    "haste-up",
+    2
+   ]
+  ],
+  "Jetfire|Tracking Missile": [
+   [
+    "energy-steal",
+    1
+   ],
+   [
+    "stun",
+    2
+   ]
+  ],
+  "Kickback|Deadly Slash": [
+   [
+    "knockdown",
+    1
+   ]
+  ],
+  "Kickback|Innate Eccentricity": [
+   [
+    "attack-speed-up",
+    1
+   ],
+   [
+    "haste-up",
+    1
+   ]
+  ],
+  "Kickback|Locust Ravage": [
+   [
+    "energy-gain",
+    2
+   ]
+  ],
+  "Kickback|Weapon Boost": [
+   [
+    "attack-speed-up",
+    1
+   ],
+   [
+    "lifesteal",
+    2
+   ],
+   [
+    "interrupt",
+    3
+   ]
+  ],
+  "Long Haul|Armor": [
+   [
+    "healing-up",
+    1
+   ],
+   [
+    "max-hp-up",
+    1
+   ]
+  ],
+  "Long Haul|Coolant": [
+   [
+    "cooldown-reduction",
+    1
+   ],
+   [
+    "damage-taken-down",
+    1
+   ]
+  ],
+  "Long Haul|Laser Burn": [
+   [
+    "atk-down",
+    1
+   ],
+   [
+    "burn",
+    1
+   ]
+  ],
+  "Long Haul|Mighty Blow": [
+   [
+    "control-immunity",
+    1
+   ],
+   [
+    "energy-consume",
+    1
+   ],
+   [
+    "heal",
+    1
+   ]
+  ],
+  "Megatron|Fusion Cannon": [
+   [
+    "silence",
+    1
+   ],
+   [
+    "true-damage",
+    1
+   ]
+  ],
+  "Megatron|Oppressive Bombardment": [
+   [
+    "heal",
+    1
+   ],
+   [
+    "knockdown",
+    1
+   ],
+   [
+    "transform",
+    1
+   ],
+   [
+    "true-damage",
+    1
+   ]
+  ],
+  "Megatron|Resilient Leader": [
+   [
+    "control-immunity",
+    1
+   ],
+   [
+    "shield",
+    1
+   ],
+   [
+    "atk-up",
+    2
+   ],
+   [
+    "crit-damage-up",
+    2
+   ],
+   [
+    "crit-rate-up",
+    2
+   ],
+   [
+    "def-up",
+    2
+   ]
+  ],
+  "Megatron|Suppressive Fire": [
+   [
+    "true-damage",
+    1
+   ]
+  ],
+  "Mirage|Invisible": [
+   [
+    "cleanse",
+    1
+   ],
+   [
+    "heal",
+    1
+   ],
+   [
+    "invisible",
+    1
+   ],
+   [
+    "energy-gain",
+    2
+   ]
+  ],
+  "Mirage|Live Fire": [
+   [
+    "chaos",
+    1
+   ]
+  ],
+  "Mirage|Phantom Slash": [
+   [
+    "invincible",
+    1
+   ]
+  ],
+  "Mirage|Surprise Attack": [
+   [
+    "chaos",
+    1
+   ],
+   [
+    "energy-steal",
+    2
+   ]
+  ],
+  "Mixmaster|Chemical Aid": [
+   [
+    "control-block",
+    1
+   ],
+   [
+    "debuff-immunity",
+    1
+   ]
+  ],
+  "Mixmaster|Fit and Strong": [
+   [
+    "energy-gain",
+    1
+   ],
+   [
+    "heal",
+    1
+   ]
+  ],
+  "Mixmaster|Mix": [
+   [
+    "dispel",
+    1
+   ],
+   [
+    "stun",
+    1
+   ]
+  ],
+  "Mixmaster|Muddy Compound": [
+   [
+    "debuff-copy",
+    1
+   ]
+  ],
+  "Motormaster|Doom Arrives": [
+   [
+    "fear",
+    1
+   ],
+   [
+    "energy-gain",
+    2
+   ]
+  ],
+  "Motormaster|King of the Road": [
+   [
+    "damage-down",
+    1
+   ],
+   [
+    "fear",
+    1
+   ]
+  ],
+  "Motormaster|Nightmare": [
+   [
+    "heal",
+    1
+   ],
+   [
+    "fear",
+    2
+   ]
+  ],
+  "Motormaster|Unstoppable Force": [
+   [
+    "atk-down",
+    1
+   ],
+   [
+    "cooldown-reduction",
+    1
+   ]
+  ],
+  "Optimus Prime|Heroic Swipe": [
+   [
+    "knockdown",
+    1
+   ],
+   [
+    "unstoppable",
+    1
+   ]
+  ],
+  "Optimus Prime|Power of Unity": [
+   [
+    "energy-gain",
+    1
+   ]
+  ],
+  "Optimus Prime|Stand as One": [
+   [
+    "cleanse",
+    1
+   ],
+   [
+    "lethal-protection",
+    1
+   ],
+   [
+    "unyielding",
+    1
+   ],
+   [
+    "heal",
+    2
+   ],
+   [
+    "energy-gain",
+    3
+   ]
+  ],
+  "Optimus Prime|Stun Blast": [
+   [
+    "heal",
+    1
+   ],
+   [
+    "damage-taken-down",
+    3
+   ]
+  ],
+  "Prowl|Acid Pellets": [
+   [
+    "corrosion",
+    1
+   ],
+   [
+    "def-down",
+    1
+   ]
+  ],
+  "Prowl|Fighting Withdrawal": [
+   [
+    "counter",
+    1
+   ],
+   [
+    "interrupt",
+    1
+   ],
+   [
+    "shield",
+    1
+   ],
+   [
+    "shield-up",
+    2
+   ]
+  ],
+  "Prowl|Homing Fire": [
+   [
+    "counter",
+    1
+   ],
+   [
+    "interrupt",
+    1
+   ],
+   [
+    "skill-damage-up",
+    2
+   ]
+  ],
+  "Prowl|Tactical Master": [
+   [
+    "attack-speed-up",
+    1
+   ],
+   [
+    "battle-analysis",
+    1
+   ],
+   [
+    "dodge-up",
+    1
+   ],
+   [
+    "accuracy-down",
+    2
+   ],
+   [
+    "attack-speed-down",
+    2
+   ]
+  ],
+  "Ratchet|Field Medic": [
+   [
+    "heal",
+    1
+   ],
+   [
+    "lethal-protection",
+    1
+   ]
+  ],
+  "Ratchet|Low Kick": [
+   [
+    "knockdown",
+    1
+   ],
+   [
+    "atk-up",
+    2
+   ],
+   [
+    "cooldown-reduction",
+    4
+   ],
+   [
+    "damage-up",
+    4
+   ]
+  ],
+  "Ratchet|Pull Together": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "attack-speed-up",
+    1
+   ],
+   [
+    "damage-taken-down",
+    1
+   ],
+   [
+    "def-up",
+    1
+   ]
+  ],
+  "Ratchet|Triage": [
+   [
+    "heal",
+    1
+   ],
+   [
+    "healing-up",
+    1
+   ],
+   [
+    "energy-gain",
+    3
+   ]
+  ],
+  "Scavenger|Dismantle": [
+   [
+    "dispel",
+    1
+   ]
+  ],
+  "Scavenger|Environmental Protection": [
+   [
+    "energy-cost-down",
+    1
+   ]
+  ],
+  "Scavenger|Gutsy Strike": [
+   [
+    "damage-down",
+    1
+   ],
+   [
+    "damage-taken-up",
+    1
+   ],
+   [
+    "weakened",
+    1
+   ]
+  ],
+  "Scavenger|Recycle": [
+   [
+    "heal",
+    1
+   ],
+   [
+    "attack-speed-up",
+    3
+   ]
+  ],
+  "Scrapper|Destructive Charge": [
+   [
+    "airborne",
+    1
+   ],
+   [
+    "atk-up",
+    1
+   ]
+  ],
+  "Scrapper|Get It Over With": [
+   [
+    "crit-damage-up",
+    1
+   ],
+   [
+    "crit-rate-up",
+    1
+   ]
+  ],
+  "Scrapper|Insult to Injury": [
+   [
+    "crit-rate-up",
+    1
+   ]
+  ],
+  "Scrapper|Precise Shot": [
+   [
+    "knockdown",
+    1
+   ],
+   [
+    "cooldown-reduction",
+    3
+   ]
+  ],
+  "Shockwave|Deflective Coating": [
+   [
+    "damage-taken-down",
+    1
+   ]
+  ],
+  "Shockwave|Energy Inversion": [
+   [
+    "shield",
+    1
+   ]
+  ],
+  "Shockwave|Focus Beam": [
+   [
+    "damage-taken-up",
+    1
+   ]
+  ],
+  "Shockwave|Shock Strike": [
+   [
+    "knockdown",
+    1
+   ],
+   [
+    "cooldown-reduction",
+    2
+   ],
+   [
+    "interrupt",
+    2
+   ]
+  ],
+  "Shrapnel|Dread Bite": [
+   [
+    "damage-taken-up",
+    1
+   ],
+   [
+    "damage-up",
+    1
+   ],
+   [
+    "overload",
+    1
+   ]
+  ],
+  "Shrapnel|Shock Blast": [
+   [
+    "damage-taken-up",
+    1
+   ],
+   [
+    "overload",
+    1
+   ]
+  ],
+  "Shrapnel|Storm Mastery": [
+   [
+    "damage-taken-up",
+    1
+   ],
+   [
+    "overload",
+    1
+   ]
+  ],
+  "Shrapnel|Swarm Blast": [
+   [
+    "paralyze",
+    2
+   ]
+  ],
+  "Sideswipe|Flare Up": [
+   [
+    "def-down",
+    1
+   ],
+   [
+    "dodge-down",
+    1
+   ],
+   [
+    "nowhere-to-hide",
+    1
+   ],
+   [
+    "dodge-block",
+    2
+   ]
+  ],
+  "Sideswipe|Nowhere to Hide": [
+   [
+    "damage-down",
+    1
+   ],
+   [
+    "damage-up",
+    2
+   ]
+  ],
+  "Sideswipe|Piercing": [
+   [
+    "nowhere-to-hide",
+    1
+   ],
+   [
+    "lifesteal",
+    3
+   ]
+  ],
+  "Sideswipe|Sucker Punch": [
+   [
+    "knockback",
+    1
+   ],
+   [
+    "nowhere-to-hide",
+    2
+   ]
+  ],
+  "Skywarp|Enhanced Shot": [
+   [
+    "damage-taken-up",
+    1
+   ],
+   [
+    "damage-up",
+    1
+   ],
+   [
+    "overload",
+    1
+   ]
+  ],
+  "Skywarp|Heat Seekers": [
+   [
+    "damage-up",
+    1
+   ],
+   [
+    "def-down",
+    1
+   ]
+  ],
+  "Skywarp|Spread Terror": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "energy-gain",
+    2
+   ]
+  ],
+  "Skywarp|Teleport": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "dodge-up",
+    1
+   ],
+   [
+    "heal",
+    1
+   ]
+  ],
+  "Slag|Dino Rush": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "def-up",
+    1
+   ],
+   [
+    "heal",
+    1
+   ],
+   [
+    "knockdown",
+    1
+   ],
+   [
+    "transform",
+    1
+   ]
+  ],
+  "Slag|Enduring Return": [
+   [
+    "revive",
+    1
+   ]
+  ],
+  "Slag|Life Lure": [
+   [
+    "damage-taken-up",
+    1
+   ],
+   [
+    "max-hp-up",
+    1
+   ],
+   [
+    "taunt",
+    1
+   ]
+  ],
+  "Slag|Scorching Flame": [
+   [
+    "atk-down",
+    1
+   ],
+   [
+    "burn",
+    1
+   ]
+  ],
+  "Sludge|Defense Aura": [
+   [
+    "def-up",
+    1
+   ]
+  ],
+  "Sludge|Heavy Guard": [
+   [
+    "def-up",
+    1
+   ],
+   [
+    "shield",
+    1
+   ],
+   [
+    "transform",
+    1
+   ]
+  ],
+  "Sludge|Strong Stomp": [
+   [
+    "damage-taken-down",
+    1
+   ],
+   [
+    "transform",
+    1
+   ],
+   [
+    "knockdown",
+    2
+   ],
+   [
+    "stagger",
+    4
+   ]
+  ],
+  "Sludge|Unyielding Will": [
+   [
+    "crit-damage-taken-down",
+    1
+   ],
+   [
+    "shield",
+    1
+   ]
+  ],
+  "Snarl|Desert Warrior": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "true-damage",
+    1
+   ]
+  ],
+  "Snarl|Energy Absorption": [
+   [
+    "damage-up",
+    1
+   ],
+   [
+    "def-down",
+    1
+   ],
+   [
+    "energy-drain",
+    3
+   ]
+  ],
+  "Snarl|Solar Power": [
+   [
+    "def-penetration",
+    1
+   ],
+   [
+    "energy-consume",
+    1
+   ],
+   [
+    "stun",
+    1
+   ],
+   [
+    "transform",
+    1
+   ]
+  ],
+  "Snarl|Stegosaur Slash": [
+   [
+    "damage-up",
+    1
+   ],
+   [
+    "knockdown",
+    1
+   ],
+   [
+    "attack-speed-down",
+    3
+   ]
+  ],
+  "Soundwave|Aerial Suppression": [
+   [
+    "stun",
+    1
+   ]
+  ],
+  "Soundwave|Coordinated Combat": [
+   [
+    "damage-down",
+    1
+   ],
+   [
+    "random-control",
+    1
+   ],
+   [
+    "tear",
+    1
+   ]
+  ],
+  "Soundwave|Furious Bite": [
+   [
+    "damage-down",
+    1
+   ],
+   [
+    "tear",
+    1
+   ]
+  ],
+  "Soundwave|Spy Cassettes": [
+   [
+    "silence",
+    1
+   ],
+   [
+    "stagger",
+    3
+   ]
+  ],
+  "Starscream|Ambitions": [
+   [
+    "damage-up",
+    1
+   ],
+   [
+    "damage-taken-down",
+    2
+   ]
+  ],
+  "Starscream|Dismiss": [
+   [
+    "heal",
+    1
+   ],
+   [
+    "atk-up",
+    2
+   ],
+   [
+    "def-up",
+    2
+   ]
+  ],
+  "Starscream|Null-Ray": [
+   [
+    "stun",
+    1
+   ],
+   [
+    "energy-steal",
+    2
+   ]
+  ],
+  "Starscream|Triple Threat": [
+   [
+    "energy-gain-down",
+    1
+   ]
+  ],
+  "Sunstreaker|Buff Scrambler": [
+   [
+    "dispel",
+    1
+   ]
+  ],
+  "Sunstreaker|Inertial Dampener": [
+   [
+    "attack-speed-down",
+    1
+   ]
+  ],
+  "Sunstreaker|Ion Stream": [
+   [
+    "energy-gain",
+    2
+   ],
+   [
+    "paralyze",
+    3
+   ]
+  ],
+  "Sunstreaker|Stasis Stance": [
+   [
+    "dodge-up",
+    1
+   ],
+   [
+    "heal",
+    1
+   ],
+   [
+    "taunt",
+    2
+   ]
+  ],
+  "Swoop|Dive Bomb": [
+   [
+    "atk-down",
+    1
+   ],
+   [
+    "burn",
+    1
+   ],
+   [
+    "transform",
+    1
+   ],
+   [
+    "wing-energy",
+    1
+   ]
+  ],
+  "Swoop|Mechanical Wings": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "attack-speed-up",
+    1
+   ]
+  ],
+  "Swoop|Morph Boost": [
+   [
+    "def-up",
+    1
+   ],
+   [
+    "transform",
+    1
+   ],
+   [
+    "wing-energy",
+    1
+   ]
+  ],
+  "Swoop|Wing Energy Slash": [
+   [
+    "burn",
+    1
+   ],
+   [
+    "knockdown",
+    1
+   ],
+   [
+    "wing-energy",
+    2
+   ]
+  ],
+  "Thundercracker|Heat Wave": [
+   [
+    "time-bomb",
+    1
+   ]
+  ],
+  "Thundercracker|Intimidation": [
+   [
+    "time-bomb",
+    1
+   ]
+  ],
+  "Thundercracker|Sonic Boom": [
+   [
+    "atk-down",
+    1
+   ],
+   [
+    "burn",
+    1
+   ],
+   [
+    "detonate",
+    2
+   ],
+   [
+    "stun",
+    2
+   ]
+  ],
+  "Thundercracker|Time Bomb": [
+   [
+    "time-bomb",
+    1
+   ],
+   [
+    "true-damage",
+    1
+   ]
+  ],
+  "Trailbreaker|Defense Specialist": [
+   [
+    "shield",
+    1
+   ],
+   [
+    "heal",
+    2
+   ]
+  ],
+  "Trailbreaker|Forcefield Projector": [
+   [
+    "shield",
+    1
+   ]
+  ],
+  "Trailbreaker|Lead the Charge": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "haste-up",
+    1
+   ]
+  ],
+  "Trailbreaker|Shoulder Cannon": [
+   [
+    "shield",
+    1
+   ],
+   [
+    "knockdown",
+    3
+   ]
+  ],
+  "Wheeljack|Energy Field": [
+   [
+    "atk-up",
+    1
+   ],
+   [
+    "crit-rate-up",
+    1
+   ],
+   [
+    "heal",
+    2
+   ]
+  ],
+  "Wheeljack|Energy Tuning": [
+   [
+    "energy-gain-up",
+    1
+   ],
+   [
+    "debuff-immunity",
+    2
+   ]
+  ],
+  "Wheeljack|Engineering Experiment": [
+   [
+    "def-down",
+    1
+   ],
+   [
+    "energy-consume",
+    1
+   ],
+   [
+    "silence",
+    1
+   ],
+   [
+    "stagger",
+    1
+   ],
+   [
+    "dispel",
+    3
+   ]
+  ],
+  "Wheeljack|Practically Impenetrable": [
+   [
+    "def-up",
+    1
+   ],
+   [
+    "shield",
+    1
+   ]
+  ],
+  "Wildrider|Anti-Heal": [
+   [
+    "anti-heal",
+    1
+   ]
+  ],
+  "Wildrider|Burst Fire": [
+   [
+    "crit-rate-up",
+    1
+   ],
+   [
+    "knockback",
+    1
+   ]
+  ],
+  "Wildrider|Crit Aura": [
+   [
+    "crit-rate-up",
+    1
+   ]
+  ],
+  "Wildrider|Head-On": [
+   [
+    "hedge",
+    1
+   ]
+  ]
+ },
+ "supercharge": {
+  "Blaster": {
+   "atk-up": [
+    3
+   ],
+   "def-up": [
+    3
+   ],
+   "energy-drain": [
+    0,
+    1
+   ],
+   "energy-gain": [
+    2,
+    3
+   ]
+  },
+  "Blitzwing": {
+   "atk-up": [
+    3
+   ],
+   "damage-up": [
+    0,
+    1
+   ],
+   "def-up": [
+    3
+   ],
+   "heal": [
+    2
+   ]
+  },
+  "Bluestreak": {
+   "damage-taken-up": [
+    2,
+    3
+   ],
+   "missile-lock": [
+    0
+   ]
+  },
+  "Bombshell": {
+   "damage-taken-down": [
+    2,
+    3
+   ]
+  },
+  "Bonecrusher": {
+   "knockdown": [
+    2
+   ],
+   "shield": [
+    3
+   ],
+   "shield-up": [
+    3
+   ],
+   "skill-damage-up": [
+    0
+   ]
+  },
+  "Breakdown": {
+   "def-down": [
+    0,
+    1
+   ],
+   "energy-gain": [
+    3
+   ],
+   "paralyze": [
+    3
+   ]
+  },
+  "Bumblebee": {
+   "attack-speed-up": [
+    0,
+    1
+   ],
+   "knockdown": [
+    2
+   ],
+   "rift": [
+    3
+   ]
+  },
+  "Cliffjumper": {
+   "anti-heal": [
+    2,
+    3
+   ],
+   "environment": [
+    0,
+    1
+   ]
+  },
+  "Dead End": {
+   "atk-down": [
+    2
+   ],
+   "attack-speed-down": [
+    2
+   ],
+   "def-down": [
+    3
+   ],
+   "energy-gain-down": [
+    3
+   ],
+   "stagger": [
+    1
+   ]
+  },
+  "Drag Strip": {
+   "damage-taken-down": [
+    0
+   ],
+   "damage-up": [
+    1
+   ],
+   "shield": [
+    2,
+    3
+   ]
+  },
+  "First Aid": {
+   "cleanse": [
+    2
+   ],
+   "damage-taken-down": [
+    0,
+    1
+   ],
+   "debuff-immunity": [
+    3
+   ],
+   "heal": [
+    2,
+    3
+   ]
+  },
+  "Grimlock": {
+   "heal": [
+    3
+   ],
+   "max-hp-up": [
+    2
+   ]
+  },
+  "Hook": {
+   "atk-up": [
+    2
+   ],
+   "attack-speed-up": [
+    3
+   ],
+   "energy-gain": [
+    1
+   ],
+   "heal": [
+    0
+   ]
+  },
+  "Hound": {
+   "atk-up": [
+    0
+   ],
+   "def-down": [
+    1
+   ],
+   "energy-gain": [
+    2
+   ],
+   "haste-up": [
+    3
+   ]
+  },
+  "Ironhide": {
+   "damage-taken-down": [
+    0
+   ],
+   "energy-gain": [
+    1
+   ],
+   "extra-cast": [
+    3
+   ],
+   "stuck": [
+    2
+   ]
+  },
+  "Jetfire": {
+   "atk-up": [
+    2
+   ],
+   "control-immunity": [
+    3
+   ],
+   "haste-up": [
+    2
+   ],
+   "heal": [
+    0,
+    1
+   ],
+   "shield": [
+    1
+   ]
+  },
+  "Kickback": {
+   "dispel": [
+    0
+   ],
+   "energy-gain": [
+    2
+   ],
+   "true-damage": [
+    3
+   ]
+  },
+  "Megatron": {
+   "attack-speed-up": [
+    2
+   ],
+   "energy-gain-up": [
+    2
+   ],
+   "knockback": [
+    3
+   ],
+   "knockdown": [
+    0
+   ],
+   "lifesteal": [
+    3
+   ],
+   "true-damage": [
+    1
+   ]
+  },
+  "Mirage": {
+   "chaos": [
+    3
+   ],
+   "energy-gain": [
+    0
+   ],
+   "invisible": [
+    2
+   ]
+  },
+  "Motormaster": {
+   "atk-down": [
+    2
+   ],
+   "crit-block": [
+    3
+   ],
+   "damage-down": [
+    1
+   ]
+  },
+  "Optimus Prime": {
+   "damage-taken-down": [
+    0
+   ],
+   "heal": [
+    2
+   ],
+   "knockback": [
+    3
+   ],
+   "taunt": [
+    1
+   ]
+  },
+  "Prowl": {
+   "accuracy-down": [
+    3
+   ],
+   "attack-speed-down": [
+    3
+   ],
+   "attack-speed-up": [
+    3
+   ],
+   "battle-analysis": [
+    2
+   ],
+   "dodge-up": [
+    3
+   ],
+   "interrupt": [
+    1
+   ]
+  },
+  "Ratchet": {
+   "atk-up": [
+    1,
+    3
+   ],
+   "energy-gain": [
+    2
+   ],
+   "heal": [
+    0
+   ]
+  },
+  "Shockwave": {
+   "cooldown-reduction": [
+    0
+   ],
+   "energy-gain": [
+    2
+   ],
+   "interrupt": [
+    0,
+    3
+   ],
+   "shield-up": [
+    1
+   ]
+  },
+  "Shrapnel": {
+   "attack-speed-up": [
+    0,
+    1
+   ],
+   "paralyze": [
+    2,
+    3
+   ]
+  },
+  "Skywarp": {
+   "attack-speed-up": [
+    0,
+    1
+   ],
+   "lifesteal": [
+    2
+   ],
+   "overload": [
+    3
+   ]
+  },
+  "Sludge": {
+   "damage-taken-down": [
+    0
+   ],
+   "energy-gain": [
+    1
+   ],
+   "heal": [
+    2,
+    3
+   ]
+  },
+  "Snarl": {
+   "energy-drain": [
+    1
+   ],
+   "energy-gain": [
+    2,
+    3
+   ]
+  },
+  "Soundwave": {
+   "attack-speed-up": [
+    2,
+    3
+   ],
+   "stun": [
+    0
+   ],
+   "tear": [
+    1
+   ]
+  },
+  "Starscream": {
+   "energy-gain": [
+    2,
+    3
+   ],
+   "energy-gain-down": [
+    1
+   ],
+   "energy-steal": [
+    0
+   ]
+  },
+  "Swoop": {
+   "def-up": [
+    0,
+    1
+   ],
+   "energy-gain": [
+    2,
+    3
+   ]
+  },
+  "Thundercracker": {
+   "atk-down": [
+    2
+   ],
+   "damage-up": [
+    3
+   ],
+   "energy-gain": [
+    3
+   ],
+   "stun": [
+    0,
+    1
+   ]
+  },
+  "Trailbreaker": {
+   "damage-taken-down": [
+    2,
+    3
+   ]
+  },
+  "Wheeljack": {
+   "atk-up": [
+    2
+   ],
+   "cooldown-reduction": [
+    3
+   ],
+   "crit-rate-up": [
+    2
+   ],
+   "debuff-immunity": [
+    3
+   ],
+   "heal": [
+    0,
+    1
+   ]
+  },
+  "Wildrider": {
+   "crit-damage-up": [
+    2,
+    3
+   ],
+   "crit-rate-up": [
+    2,
+    3
+   ],
+   "lifesteal": [
+    0,
+    1
+   ]
+  }
+ }
+}

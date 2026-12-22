@@ -100,6 +100,33 @@ def write(p, s):
         f.write(s)
 
 
+# ---------- effect tags (glossary.json + effects.json) into the Bot Database data ----------
+KCOL = {'control': '#ff9a3c', 'dot': '#ff6b6b', 'debuff': '#ff7ad9', 'buff': '#b9ff3a', 'sustain': '#4fd18b',
+        'protect': '#4da3ff', 'energy': '#ffe34d', 'offense': '#ff4d5e', 'mech': '#c3cbe0'}
+GLOSS = json.load(open(os.path.join(HERE, 'glossary.json')))
+EFFECTS = json.load(open(os.path.join(HERE, 'effects.json')))
+
+
+def inject_effects():
+    """D.K = keyword id -> [name, category, definition]; D.KC = categories; D.E / D.EC = tags per skill / Supercharge."""
+    p = os.path.join(SITE, 'index.html')
+    h = read(p)
+    m = re.search(r'(<script id="data"[^>]*>)(.*?)(</script>)', h, re.S)
+    d = json.loads(m.group(2))
+    d['KC'] = [[c, n] for c, n, _ in GLOSS['categories']]
+    d['K'] = {slug(t['name']).strip('-'): [t['name'], t['cat'], t['def']] for t in GLOSS['terms']}
+    d['E'] = EFFECTS['skills']
+    d['EC'] = {b: [[k, ii] for k, ii in v.items()] for b, v in EFFECTS['supercharge'].items()}
+    for k, tags in d['E'].items():
+        for kw, _ in tags:
+            assert kw in d['K'], kw
+    js = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    write(p, h[:m.start(2)] + js + h[m.end(2):])
+
+
+inject_effects()
+
+
 # ---------- bots (from the Bot Database page already in the site) ----------
 db = read(os.path.join(SITE, 'index.html'))
 D = json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>', db, re.S).group(1))
@@ -456,7 +483,7 @@ def info_page(pg):
     write(os.path.join(SITE, pg['slug'], 'index.html'), page)
 
 
-FOOT_LINKS = ' <span class="fl"><a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
+FOOT_LINKS = ' <span class="fl"><a href="/glossary/">Glossary</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
 FOOT_CSS = '<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>'
 
 NAV3 = ('/*nav3*/.site .ls{display:none}'
@@ -515,6 +542,92 @@ def ad_js():
             'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){fill()});else fill()})();/*/tfad*/</script>')
 
 
+GL_CSS = """
+.gl{max-width:1100px;margin:0 auto;padding:26px 0 0}
+.gl .sub a{color:var(--cyan)}
+.gtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 0}
+.gsearch{flex:1 1 280px;display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--plate)}
+.gsearch svg{width:18px;height:18px;stroke:var(--soft);flex:none}
+.gsearch input{flex:1;background:transparent;border:0;color:var(--ink);font:600 15px Montserrat,sans-serif;outline:0}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.jump a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font:700 13px Montserrat,sans-serif}
+.jump a i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.jump a:hover{border-color:var(--k)}
+.gcat{margin:34px 0 0;scroll-margin-top:16px}
+.gcat>h2{font:italic 900 26px/1.1 Montserrat,sans-serif;margin:0;display:flex;align-items:center;gap:10px}
+.gcat>h2 i{width:12px;height:12px;border-radius:50%;background:var(--k)}
+.gcat>p{color:var(--soft);margin:6px 0 0;font-size:15px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:14px 0 0}
+.term{background:var(--plate);border:1.5px solid var(--line);border-left:4px solid var(--k);border-radius:14px;padding:14px 16px;scroll-margin-top:16px}
+.term:target{border-color:var(--k);box-shadow:0 0 0 2px var(--k)}
+.term h3{margin:0;font:800 18px Montserrat,sans-serif;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.term h3 a{color:inherit;text-decoration:none}
+.term h3 small{font:700 12px Montserrat,sans-serif;color:var(--soft)}
+.term p{margin:6px 0 0;font-size:15px;line-height:1.55}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;align-items:center}
+.who a{display:block;line-height:0;border-radius:9px}
+.who img{width:36px;height:36px;border-radius:8px;border:2px solid var(--rc);background:#0b1024;object-fit:cover}
+.who .more{font:700 13px Montserrat,sans-serif;color:var(--cyan);text-decoration:none;line-height:1.2;margin-left:4px}
+.who .none{font-size:13px;color:var(--soft)}
+.gnote{color:var(--soft);font-size:14px;margin:30px 0 0;max-width:80ch}
+.empty2{color:var(--soft);margin:26px 0 0}
+@media(max-width:600px){.terms{grid-template-columns:minmax(0,1fr)}.gcat>h2{font-size:22px}}
+"""
+
+GL_JS = """<script>(function(){var i=document.getElementById('gq');if(!i)return;var T=[].slice.call(document.querySelectorAll('.term')),C=[].slice.call(document.querySelectorAll('.gcat')),E=document.getElementById('gempty');
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),n=0;T.forEach(function(t){var h=!q||t.getAttribute('data-s').indexOf(q)>-1;t.hidden=!h;if(h)n++});C.forEach(function(c){c.hidden=!c.querySelector('.term:not([hidden])')});E.hidden=n>0})})();</script>"""
+
+
+def glossary_page():
+    """/glossary/: every effect keyword with its definition and the bots that have it."""
+    ids = {}
+    for key, tags in EFFECTS['skills'].items():
+        bot = key.split('|')[0]
+        for kw, _ in tags:
+            ids.setdefault(kw, set()).add(slug(bot))
+    for bot, d in EFFECTS['supercharge'].items():
+        for kw in d:
+            ids.setdefault(kw, set()).add(slug(bot))
+    order = {b: i for i, b in enumerate(BOTS)}  # Bot Database order = ChronoMirage's tier list
+    cats = []
+    for cid, cname, cdesc in GLOSS['categories']:
+        cards = []
+        for t in [t for t in GLOSS['terms'] if t['cat'] == cid]:
+            kid = slug(t['name'])
+            who = sorted(ids.get(kid, ()), key=lambda b: order.get(b, 999))
+            pics = ''.join(f'<a href="/#{b}" title="{esc(BOTS[b]["name"])}">{portrait(b, 36, "")}</a>' for b in who if b in BOTS)
+            more = (f'<a class="more" href="/?effect={kid}">Show in Bot Database</a>' if who else '<span class="none">No bot in the database yet.</span>')
+            cnt = f'<small>{len(who)} bot{"s" if len(who) != 1 else ""}</small>' if who else ''
+            cards.append(f'<article class="term" id="{kid}" data-s="{esc((t["name"] + " " + t["def"] + " " + " ".join(BOTS[b]["name"] for b in who if b in BOTS)).lower())}">'
+                         f'<h3><a href="#{kid}">{esc(t["name"])}</a>{cnt}</h3><p>{esc(t["def"])}</p><div class="who">{pics}{more}</div></article>')
+        cats.append(f'<section class="gcat" id="{cid}" style="--k:{KCOL[cid]}"><h2><i></i>{esc(cname)}</h2><p>{esc(cdesc)}</p>'
+                    f'<div class="terms">{"".join(cards)}</div></section>')
+    jump = ''.join(f'<a href="#{c}" style="--k:{KCOL[c]}"><i></i>{esc(n)}</a>' for c, n, _ in GLOSS['categories'])
+    n_terms = len(GLOSS['terms'])
+    desc = ('What every status effect and keyword in Transformers: Eternal War does: Stun, Seal, Silence, Chaos, '
+            'Overload, Erosion, Rift and more, with the bots that have each one.')
+    mid = len(cats) // 2
+    page = (head('Eternal War Effect Glossary: Status Effects Explained | ChronoMirage', desc,
+                 BASE_CSS + NAV_CSS + GL_CSS.replace('.who img', '.who img').replace('--rc)', '--rc)'))
+            + f'<body>\n{nav("")}\n<div class="wrap">\n<main class="gl">\n<header><h1>Effect <b>Glossary</b></h1>'
+            + f'<p class="sub">{n_terms} status effects and keywords from bot skills in Transformers: Eternal War, what they do, '
+            + 'and which bots have them. Tap a portrait to open that bot in the <a href="/">Bot Database</a>, or filter '
+            + 'the database by any effect.</p></header>\n'
+            + '<div class="gtools"><label class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">'
+            + '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg><input id="gq" type="search" placeholder="Search effects or bots: Stun, Shield, Megatron…" '
+            + 'autocomplete="off" aria-label="Search the glossary"></label></div>\n'
+            + f'<nav class="jump" aria-label="Categories">{jump}</nav>\n'
+            + '\n'.join(cats[:mid] + [ad_slot('glossary')] + cats[mid:])
+            + '\n<p class="empty2" id="gempty" hidden>No effect matches. Try another word.</p>\n'
+            + f'<p class="gnote">{GLOSS_CREDIT} Definitions are written from the in-game skill text; '
+            + 'where the game doesn\'t explain an effect, the entry says so.</p>\n'
+            + f'</main>\n{FOOT}\n</div>\n{GL_JS}\n</body>\n</html>\n')
+    write(os.path.join(SITE, 'glossary', 'index.html'), page)
+
+
+GLOSS_CREDIT = 'Effect tags are based on a skill spreadsheet that a community member built and kindly shared. Thank you!'
+
+
 def finish_all():
     """Footer links, and the AdSense code (when ADSENSE is set) on every page."""
     for root, _, files in os.walk(SITE):
@@ -523,9 +636,9 @@ def finish_all():
                 continue
             p = os.path.join(root, f)
             h = read(p)
-            if 'href="/privacy/"' not in h:
-                h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1) + FOOT_LINKS + m.group(2), h, count=1, flags=re.S)
-                assert n == 1, p
+            h = re.sub(r' ?<span class="fl">.*?</span>', '', h, count=1, flags=re.S)
+            h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1).rstrip() + FOOT_LINKS + m.group(2), h, count=1, flags=re.S)
+            assert n == 1, p
             h = re.sub(r'/\*nav3\*/.*?/\*/nav3\*/\n?', '', h, flags=re.S)
             if '<nav class="site"' in h:
                 h = h.replace('</head>', '<style>' + NAV3 + '</style>\n</head>', 1)
@@ -558,6 +671,7 @@ patch_existing('index.html', 'db')
 patch_existing('tier-maker/index.html', 'tl')
 for pg in INFO:
     info_page(pg)
+glossary_page()
 finish_all()
 write(os.path.join(SITE, '_headers'), '/img/*\n  Cache-Control: public, max-age=604800\n')
 print('built', len(ARTICLES), 'articles into', os.path.abspath(SITE))
