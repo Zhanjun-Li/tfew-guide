@@ -635,7 +635,7 @@ def glossary_page():
     write(os.path.join(SITE, 'glossary', 'index.html'), page)
 
 
-GLOSS_CREDIT = 'Effect tags are based on a skill spreadsheet that a community member built and kindly shared. Thank you!'
+GLOSS_CREDIT = 'Effect tags are based on a skill spreadsheet built and kindly shared by Thunder, R5 of Forged. Thank you!'
 
 
 def finish_all():

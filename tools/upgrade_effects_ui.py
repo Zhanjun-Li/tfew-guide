@@ -59,6 +59,6 @@ rep("""${s.e.map((e,i)=>`<div class="ef"><span>Lv.${[1,10,20,30][i]}</span><div>
 rep("""dos.addEventListener('click',e=>{const t=e.target.closest('.tab');""",
     """dos.addEventListener('click',e=>{const c=e.target.closest('.kw');if(c){const box=document.getElementById(c.dataset.box),k=c.dataset.kw,o=c.getAttribute('aria-expanded')!=='true';dos.querySelectorAll('.kw[data-box="'+c.dataset.box+'"]').forEach(x=>x.setAttribute('aria-expanded','false'));if(o){const d=K[k];box.style.setProperty('--k',KCOL[d[1]]);box.innerHTML=`<b>${esc(d[0])}</b>: ${esc(d[2])}<div class="ka"><button type="button" data-feff="${k}">${eff===k?'Clear this filter':'Show every bot with '+esc(d[0])}</button><a href="/glossary/#${k}">Open the glossary</a></div>`;box.hidden=false;c.setAttribute('aria-expanded','true')}else box.hidden=true;return}const fb=e.target.closest('[data-feff]');if(fb){const k=fb.dataset.feff;setEff(eff===k?'':k);if(eff&&dos.classList.contains('open')){if(history.state&&history.state.dos){history.back()}else{dos.classList.remove('open');document.body.classList.remove('lock')}}return}const t=e.target.closest('.tab');""")
 rep("Skill text recorded from the game in December 2026.",
-    "Skill text recorded from the game in December 2026. Effect tags are based on a skill sheet shared by a community member.")
+    "Skill text recorded from the game in December 2026. Effect tags are based on a skill sheet shared by Thunder, R5 of Forged.")
 open(p, 'w', encoding='utf-8').write(s)
 print('patched')
