@@ -16,7 +16,7 @@ TAGS = {1:'crit-rate-up atk-up',2:'heal',3:'energy-gain',4:'atk-up',5:'crit-resi
 81:'cooldown-reduction',82:'atk-up def-up',85:'atk-up accuracy-up',86:'skill-damage-up',87:'def-up',88:'atk-up',89:'def-up',90:'atk-up',91:'def-up',
 92:'dodge-up accuracy-up',93:'def-up atk-up',94:'atk-up',95:'dodge-up accuracy-up',96:'def-up',97:'healing-up',98:'def-up',99:'damage-taken-up',100:'def-up',
 104:'def-up',105:'crit-rate-up',106:'atk-up',107:'heal',108:'energy-cost-down',109:'haste-up skill-damage-up'}
-SKIP = {83, 84}  # started by Astrotrain, who isn't in the Bot Database
+KNOWN = {b[0] for b in json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>', open(os.path.join(HERE, "..", "site", "index.html")).read(), re.S).group(1))["B"]}  # only Links whose bots are all in the Bot Database
 FIX = [(r'\bATK\b', 'Attack'), (r'\bDEF\b', 'Defense'), (r'Crit DMG Resist', 'Crit Damage Resist'), (r'Crit Resist and Crit Damage Resist', 'Crit Resist and Crit Damage Resist'),
        (r'\bBreach\b', 'Armor Breach'), (r'\bhit rate\b', 'Hit rate'), (r'(?<=\w )Hit rate', 'hit rate'), (r'Hit Rate', 'hit rate'), (r'% Hit rate', '% hit rate'), (r'%} Hit rate', '%} hit rate'), (r'Critical Rate', 'critical chance'), (r'(\d)s\b', r'\1 s')]
 NUM = r'\d[\d,]*(?:\.\d+)?'
@@ -41,7 +41,7 @@ def merge(ds):
 
 out = []
 for i, (o, _), ms, ds, _ in sorted(L, key=lambda r: (r[1][0], r[0])):
-    if i in SKIP:
+    if not {o, *(m for m, _ in ms)} <= KNOWN:
         continue
     out.append([o, [m for m, _ in ms], merge(ds), TAGS[i].split()])
 with open(os.path.join(HERE, 'links.json'), 'w') as f:

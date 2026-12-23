@@ -69,7 +69,6 @@
 ["Ratchet", ["Bumblebee"], "Attack Speed +{6/12/18%}", ["attack-speed-up"]],
 ["Shockwave", ["Grimlock", "Jetfire"], "Each time cumulative damage taken exceeds 40% of max Health, restores {5/10/15%} Health over 5 s", ["heal"]],
 ["Shockwave", ["Megatron", "Starscream", "Soundwave"], "The first Ultimate used in battle costs {700/1,400/2,100} less Energy", ["energy-cost-down"]],
-["Shockwave", ["Astrotrain", "Blitzwing", "Arcee"], "Gain {5/10/15} Haste. Active skill damage +{5/10/15%}", ["haste-up", "skill-damage-up"]],
 ["Shrapnel", ["Kickback", "Bombshell"], "Gain {9/18/27} extra Haste for 3 s at the start", ["haste-up"]],
 ["Shrapnel", ["Ratchet"], "Gain {4/8/12%} Attack while under a buff", ["atk-up"]],
 ["Shrapnel", ["Bluestreak"], "Each active skill grants {240/480/720} extra Energy", ["energy-gain"]],
