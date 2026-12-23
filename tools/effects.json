@@ -8,6 +8,14 @@
    [
     "attack-speed-up",
     1
+   ],
+   [
+    "control-immunity",
+    2
+   ],
+   [
+    "lifesteal",
+    3
    ]
   ],
   "Arcee|Energy Sharing": [
@@ -2385,6 +2393,34 @@
    "lifesteal": [
     0,
     1
+   ]
+  },
+  "Arcee": {
+   "energy-gain": [
+    0,
+    1
+   ],
+   "atk-up": [
+    2
+   ],
+   "attack-speed-up": [
+    2
+   ],
+   "dodge-up": [
+    3
+   ]
+  },
+  "Slag": {
+   "damage-taken-down": [
+    0,
+    1
+   ],
+   "true-damage": [
+    2,
+    3
+   ],
+   "heal": [
+    3
    ]
   }
  }

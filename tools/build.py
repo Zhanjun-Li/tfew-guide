@@ -111,6 +111,9 @@ GLOSS = json.load(open(os.path.join(HERE, 'glossary.json')))
 EFFECTS = json.load(open(os.path.join(HERE, 'effects.json')))
 
 
+BOT_LINKS = json.load(open(os.path.join(HERE, 'links.json')))
+
+
 def inject_effects():
     """D.K = keyword id -> [name, category, definition]; D.KC = categories; D.E / D.EC = tags per skill / Supercharge."""
     p = os.path.join(SITE, 'index.html')
@@ -124,6 +127,9 @@ def inject_effects():
     for k, tags in d['E'].items():
         for kw, _ in tags:
             assert kw in d['K'], kw
+    d['LK'] = BOT_LINKS  # [initiator, [members], text with {Lv.10/20/30} values, [keyword ids]]
+    for l in BOT_LINKS:
+        assert all(k in d['K'] for k in l[3]), l
     js = json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     write(p, h[:m.start(2)] + js + h[m.end(2):])
 
@@ -606,7 +612,10 @@ def glossary_page():
             kid = slug(t['name'])
             who = sorted(ids.get(kid, ()), key=lambda b: order.get(b, 999))
             pics = ''.join(f'<a href="/#{b}" title="{esc(BOTS[b]["name"])}">{portrait(b, 36, "")}</a>' for b in who if b in BOTS)
-            more = (f'<a class="more" href="/?effect={kid}">Show in Bot Database</a>' if who else '<span class="none">No bot in the database yet.</span>')
+            nl = sum(kid in l[3] for l in BOT_LINKS)
+            more = (f'<a class="more" href="/?effect={kid}">Show in Bot Database</a>' if who else '' if nl else '<span class="none">No bot in the database yet.</span>')
+            if nl:
+                more += f' <a class="more" href="/?view=links&amp;effect={kid}">{nl} Link{"s" if nl != 1 else ""}</a>'
             cnt = f'<small>{len(who)} bot{"s" if len(who) != 1 else ""}</small>' if who else ''
             cards.append(f'<article class="term" id="{kid}" data-s="{esc((t["name"] + " " + t["def"] + " " + " ".join(BOTS[b]["name"] for b in who if b in BOTS)).lower())}">'
                          f'<h3><a href="#{kid}">{esc(t["name"])}</a>{cnt}</h3><p>{esc(t["def"])}</p><div class="who">{pics}{more}</div></article>')
