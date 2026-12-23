@@ -222,6 +222,7 @@ footer{color:var(--soft);font-size:13px;padding:0 0 30px}
 .lkbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--cyan);background:rgba(95,230,255,.08);color:var(--ink);font:700 13.5px Montserrat,sans-serif;text-align:left;cursor:pointer}.lkbar b{color:var(--cyan);white-space:nowrap}
 .pane .lks{grid-template-columns:minmax(0,1fr)}
 @media(max-width:600px){.lks{grid-template-columns:minmax(0,1fr)}.tools{gap:10px 8px}.tools .vw button{padding-left:8px;padding-right:8px;font-size:13px}.tools .ftog{padding:0 9px;gap:5px;font-size:13px}.tools .count .cs{font-size:13px}.tabs{gap:5px}.tabs .tab{flex:1 1 auto;padding-left:5px;padding-right:5px;font-size:12px}}
+.fg[hidden]{display:none!important}.effon{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--k);background:#0b1230;color:var(--ink);font:700 13px Montserrat,sans-serif;cursor:pointer}.effon b{color:var(--k)}
 /*/lk*/
 </style>
 <style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>
@@ -285,7 +286,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 tab=store.get('tew-tab')||'skills';
 const dotFor=(k,v)=>k==='tr'?`<i class="dot" style="background:${TRC[v]}"></i>`:k==='r'?`<i class="dot" style="background:${RC[v]}"></i>`:k==='f'?`<i class="dot" style="background:var(--${v==='Autobot'?'auto':'decep'})"></i>`:k==='st'&&v==='Unreleased'?'<span class="unrel" style="width:16px;height:16px;font-size:11px;margin:0 2px 0 0;vertical-align:0">?</span>':'';
 const fEl=document.getElementById('filters');
-fEl.innerHTML=Object.keys(F).map(k=>`<div class="fg" role="group" aria-label="${FL[k]}"><span>${FL[k]}</span>${F[k].map(v=>`<button class="chip" id="f-${k}-${slug(v)}" data-k="${k}" data-v="${v}" aria-pressed="false">${dotFor(k,v)}${v}</button>`).join('')}</div>`).join('')+`<div class="fg" role="group" aria-label="Effect"><span>Effect</span><select id="feff" aria-label="Filter by effect"><option value="">Any effect</option>${(D.KC||[]).map(([c,n])=>`<optgroup label="${esc(n)}">${Object.keys(K).filter(k=>K[k][1]===c&&(bots.some(b=>b.kw.has(k))||LK.some(l=>l.k.includes(k)))).map(k=>`<option value="${k}">${esc(K[k][0])}</option>`).join('')}</optgroup>`).join('')}</select><a class="glink" href="/glossary/">What do these mean?</a></div><button class="reset" id="reset">Clear filters</button>`;
+fEl.innerHTML=Object.keys(F).map(k=>`<div class="fg" role="group" aria-label="${FL[k]}"><span>${FL[k]}</span>${F[k].map(v=>`<button class="chip" id="f-${k}-${slug(v)}" data-k="${k}" data-v="${v}" aria-pressed="false">${dotFor(k,v)}${v}</button>`).join('')}</div>`).join('')+`<div class="fg" role="group" aria-label="Effect" hidden><span>Effect</span><select id="feff" aria-label="Filter by effect"><option value="">Any effect</option>${(D.KC||[]).map(([c,n])=>`<optgroup label="${esc(n)}">${Object.keys(K).filter(k=>K[k][1]===c&&(bots.some(b=>b.kw.has(k))||LK.some(l=>l.k.includes(k)))).map(k=>`<option value="${k}">${esc(K[k][0])}</option>`).join('')}</optgroup>`).join('')}</select><a class="glink" href="/glossary/">What do these mean?</a></div><button class="reset" id="reset">Clear filters</button>`;
 const feff=document.getElementById('feff');feff.value=eff;feff.classList.toggle('on',!!eff);
 feff.addEventListener('change',()=>setEff(feff.value));
 function setEff(k){eff=k&&K[k]?k:'';feff.value=eff;feff.classList.toggle('on',!!eff);fcount();try{const u=new URL(location.href);eff?u.searchParams.set('effect',eff):u.searchParams.delete('effect');history.replaceState(history.state,'',u)}catch(e){}renderRoster();if(cur)renderDos()}
@@ -315,12 +316,12 @@ function renderRoster(){
   document.querySelectorAll('#vw button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.view===view));
   document.querySelectorAll('#sortg .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sort===sortBy));
   document.getElementById('sortg').hidden=view!=='list';
-  const R=document.getElementById('roster'),lks=LK.filter(lkVisible);
+  const R=document.getElementById('roster'),lks=LK.filter(lkVisible),pill=eff?`<div><button type="button" class="effon" data-feff="${eff}" style="--k:${KCOL[K[eff][1]]}" aria-label="Clear the ${esc(K[eff][0])} filter">Effect: <b>${esc(K[eff][0])}</b> ×</button></div>`:'';
   if(view==='links'){
     document.getElementById('count').innerHTML=`<span class="cf">${lks.length} of ${LK.length} Links</span><span class="cs">${lks.length}/${LK.length}</span>`;
-    R.innerHTML=`<p class="lkn">${LKN}</p>`+(lks.length?`<div class="lks">${lks.map(l=>lkHTML(l)).join('')}</div>`:'<div class="empty">No Link matches. Try another word or clear the filters.</div>');return
+    R.innerHTML=pill+`<p class="lkn">${LKN}</p>`+(lks.length?`<div class="lks">${lks.map(l=>lkHTML(l)).join('')}</div>`:'<div class="empty">No Link matches. Try another word or clear the filters.</div>');return
   }
-  const bar=(eff||q.length>1)&&lks.length?`<button type="button" class="lkbar" data-golinks><span>${lks.length} Link${lks.length>1?'s':''} also match${lks.length>1?'':'es'}</span><b>Show Links</b></button>`:'';
+  const bar=pill+((eff||q.length>1)&&lks.length?`<button type="button" class="lkbar" data-golinks><span>${lks.length} Link${lks.length>1?'s':''} also match${lks.length>1?'':'es'}</span><b>Show Links</b></button>`:'');
   if(!vis.length){R.innerHTML=bar+'<div class="empty">No bot matches. Try another word or clear the filters.</div>';return}
   if(view==='tiers'){
     R.innerHTML=bar+TORD.map(t=>{const list=vis.filter(b=>b.t===t);if(!list.length)return'';return`<div class="tier"><div class="tl" style="background:${TIERC[t]}" aria-label="Tier ${t}">${t}</div><div class="cards">${list.map(tileHTML).join('')}</div></div>`}).join('');
