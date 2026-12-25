@@ -224,6 +224,7 @@ footer{color:var(--soft);font-size:13px;padding:0 0 30px}
 @media(max-width:600px){.lks{grid-template-columns:minmax(0,1fr)}.tools{gap:10px 8px}.tools .vw button{padding-left:8px;padding-right:8px;font-size:13px}.tools .ftog{padding:0 9px;gap:5px;font-size:13px}.tools .count .cs{font-size:13px}.tabs{gap:5px}.tabs .tab{flex:1 1 auto;padding-left:5px;padding-right:5px;font-size:12px}}
 .fg[hidden]{display:none!important}.effon{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--k);background:#0b1230;color:var(--ink);font:700 13px Montserrat,sans-serif;cursor:pointer}.effon b{color:var(--k)}
 /*/lk*/
+/*lsttile*/.tier.lstt{display:block!important;margin-bottom:10px}.lg{margin:14px 0 8px}
 /*botnav*/main{grid-template-columns:minmax(0,1fr)!important}.dos{display:none!important}a.card{text-decoration:none;color:var(--ink);font-weight:inherit}a.card:hover{transform:translateY(-2px)}
 </style>
 <style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>
@@ -329,9 +330,9 @@ function renderRoster(){
     return;
   }
   const byName=(a,b)=>a.n.localeCompare(b.n);
-  if(sortBy==='az'){R.innerHTML=bar+`<div class="lst">${vis.slice().sort(byName).map(rowHTML).join('')}</div>`;return}
+  if(sortBy==='az'){R.innerHTML=bar+`<div class="tier lstt"><div class="cards">${vis.slice().sort(byName).map(tileHTML).join('')}</div></div>`;return}
   const groups=sortBy==='tier'?TORD.map(t=>[`Tier ${t}`,vis.filter(b=>b.t===t)]):RORD.map(r=>[r,vis.filter(b=>b.r===r)]);
-  R.innerHTML=bar+`<div class="lst">${groups.filter(g=>g[1].length).map(([lab,list])=>`<h3 class="lg">${esc(lab)} <small>${list.length}</small></h3>${list.sort(byName).map(rowHTML).join('')}`).join('')}</div>`;
+  R.innerHTML=bar+groups.filter(g=>g[1].length).map(([lab,list])=>`<h3 class="lg">${esc(lab)} <small>${list.length}</small></h3><div class="tier lstt"><div class="cards">${list.sort(byName).map(tileHTML).join('')}</div></div>`).join('');
 }
 document.getElementById('vw').addEventListener('click',e=>{const x=e.target.closest('[data-view]');if(!x)return;setView(x.dataset.view)});
 function setView(v){view=v;try{const u=new URL(location.href);v==='links'?u.searchParams.set('view','links'):u.searchParams.delete('view');history.replaceState(history.state,'',u)}catch(e){}renderRoster()}
