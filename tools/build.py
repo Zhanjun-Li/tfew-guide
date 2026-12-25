@@ -16,6 +16,8 @@ import html, json, os, re, sys
 import markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import support_page
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'site')
 YT = 'https://www.youtube.com/@chronomirageYT'
 # AdSense publisher id, e.g. 'ca-pub-1234567890123456'. None = no ad code and no ads.txt.
@@ -158,7 +160,7 @@ for a in ARTICLES:
         assert b in BOTS and os.path.exists(os.path.join(SITE, 'img', b + '.webp')), b
 
 # ---------- shared pieces ----------
-LINKS = [('/', 'db', 'Bot Database', 'Bot DB'), ('/tier-maker/#tiers', 'tl', 'Tier Maker', 'Tier Maker'),
+LINKS = [('/', 'db', 'Bot Database', 'Bot DB'), ('/support-units/', 'su', 'Support Units', 'Support'), ('/tier-maker/#tiers', 'tl', 'Tier Maker', 'Tier Maker'),
          ('/tier-maker/#team', 'tm', 'Team Builder', 'Team Builder'),
          ('/articles/', 'ar', 'Articles', 'Articles'), ('/daily/', 'dc', 'Daily Checklist', 'Dailies')]
 
@@ -507,6 +509,8 @@ FOOT_LINKS = ' <span class="fl"><a href="/glossary/">Glossary</a> · <a href="/a
 FOOT_CSS = '<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>'
 
 NAV3 = ('/*nav3*/.site .ls{display:none}'
+        '@media(max-width:1180px){.site .lf{display:none}.site .ls{display:inline}.site .nl{gap:2px}.site .nl a{padding:9px 9px}}'
+        '@media(min-width:601px) and (max-width:900px){.site .in{column-gap:12px}.site .nl a{font-size:12.5px;padding:9px 6px}.site .yt .lbl{display:none}}'
         '@media(max-width:600px){'
         '.site .in{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px 6px}'
         '.site .brand{flex-direction:row;align-items:center;gap:8px;flex:1 1 0;min-width:0}'
@@ -514,7 +518,7 @@ NAV3 = ('/*nav3*/.site .ls{display:none}'
         '.site .bt1{font-size:17px}'
         '.site .yt{order:2;flex:none;height:34px;padding:0 10px}'
         '.site .nl{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow:visible;margin:0 -4px}'
-        '.site .nl a{font-size:12.5px;padding:7px 7px;border-radius:8px}'
+        '.site .nl a{font-size:clamp(9.5px,2.85vw,12.5px);padding:7px 3px;border-radius:8px;flex:none}'
         '.site .lf{display:none}.site .ls{display:inline}'
         '}/*/nav3*/')
 
@@ -695,6 +699,9 @@ patch_existing('tier-maker/index.html', 'tl')
 for pg in INFO:
     info_page(pg)
 glossary_page()
+write(os.path.join(SITE, 'support-units', 'index.html'),
+      support_page.build(SITE, dict(head=head, nav=nav, FOOT=FOOT, css=BASE_CSS + NAV_CSS, tierc=TIERC, tier_chip=tier_chip,
+                                    portrait=portrait, ad_slot=ad_slot)))
 finish_all()
 write(os.path.join(SITE, '_headers'), '/img/*\n  Cache-Control: public, max-age=604800\n')
 print('built', len(ARTICLES), 'articles into', os.path.abspath(SITE))
