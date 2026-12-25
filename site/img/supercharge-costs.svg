@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#0b1230"/>
+  <g stroke="#1b2a5e" stroke-width="1"><path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M60 0V360M120 0V360M180 0V360M240 0V360M300 0V360M360 0V360M420 0V360M480 0V360M540 0V360M600 0V360"/></g>
+  <text x="320" y="92" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="54" fill="#ffffff">SUPER<tspan fill="#ffe34d">CHARGE</tspan></text>
+  <text x="320" y="128" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="20" fill="#5fe6ff" letter-spacing="2">LV.1 TO 40 · COSTS · CALCULATOR</text>
+  <g font-family="Montserrat, Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <rect x="92" y="180" width="56" height="84" rx="14" fill="#5fe6ff"/>
+    <text x="120" y="300" font-size="30" fill="#ffffff">200</text><text x="120" y="324" font-size="13" fill="#8f9bb8">PULSE CELL</text>
+    <rect x="290" y="194" width="60" height="60" rx="8" fill="#b9ff3a"/>
+    <text x="320" y="300" font-size="30" fill="#ffffff">250</text><text x="320" y="324" font-size="13" fill="#8f9bb8">STASIS UNIT</text>
+    <circle cx="520" cy="222" r="34" fill="#ff9a3c"/>
+    <text x="520" y="300" font-size="30" fill="#ffffff">1,270</text><text x="520" y="324" font-size="13" fill="#8f9bb8">NEXUS CORE</text>
+  </g>
+</svg>
