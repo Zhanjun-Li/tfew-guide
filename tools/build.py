@@ -18,6 +18,7 @@ import markdown
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import support_page
+import bot_pages
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'site')
 YT = 'https://www.youtube.com/@chronomirageYT'
 # AdSense publisher id, e.g. 'ca-pub-1234567890123456'. None = no ad code and no ads.txt.
@@ -505,7 +506,7 @@ def info_page(pg):
     write(os.path.join(SITE, pg['slug'], 'index.html'), page)
 
 
-FOOT_LINKS = ' <span class="fl"><a href="/glossary/">Glossary</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
+FOOT_LINKS = ' <span class="fl"><a href="/bots/">All bots</a> · <a href="/glossary/">Glossary</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
 FOOT_CSS = '<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>'
 
 NAV3 = ('/*nav3*/.site .ls{display:none}'
@@ -702,6 +703,10 @@ glossary_page()
 write(os.path.join(SITE, 'support-units', 'index.html'),
       support_page.build(SITE, dict(head=head, nav=nav, FOOT=FOOT, css=BASE_CSS + NAV_CSS, tierc=TIERC, tier_chip=tier_chip,
                                     portrait=portrait, ad_slot=ad_slot)))
+bot_pages.build(SITE, dict(head=head, nav=nav, FOOT=FOOT, css=BASE_CSS + NAV_CSS + ART_CSS, tier_chip=tier_chip, portrait=portrait,
+                           ad_slot=ad_slot, with_article_ads=with_article_ads, D=D, BOTS=BOTS, ARTICLES=ARTICLES, TIERS=TIERS,
+                           slug=slug, write=write, read=read))
 finish_all()
+print('sitemap:', bot_pages.sitemap(SITE, write), 'pages')
 write(os.path.join(SITE, '_headers'), '/img/*\n  Cache-Control: public, max-age=604800\n')
 print('built', len(ARTICLES), 'articles into', os.path.abspath(SITE))
