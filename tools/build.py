@@ -511,7 +511,7 @@ PAGE_W = 1120
 PAGEW = (f'/*pagew*/.wrap,.site .in{{max-width:{PAGE_W}px!important}}'
          '.site .lf{display:none!important}.site .ls{display:inline!important}.site .nl{gap:2px}.site .nl a{padding:9px 10px}'
          '@media(min-width:1280px){#v-tm:not([hidden]){grid-template-columns:220px minmax(0,1fr) 380px!important}'
-         '#v-tm{--s:118px}#v-tm.multi{--s:108px}#v-tm .poolbox{--t:64px!important}#v-tm .sum .big b{font-size:26px!important}}/*/pagew*/')
+         '#v-tm{--s:118px}#v-tm.multi{--s:108px}#v-tm .poolbox{display:flex!important;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:flex-start}#v-tm .poolbox .tile{width:calc((100% - 24px) / 4);height:auto;aspect-ratio:1;flex:none}#v-tm .sum .big b{font-size:26px!important}}/*/pagew*/')
 FOOT_LINKS = ' <span class="fl"><a href="/glossary/">Glossary</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
 FOOT_CSS = '<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>'
 
