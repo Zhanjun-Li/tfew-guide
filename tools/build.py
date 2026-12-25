@@ -16,6 +16,9 @@ import html, json, os, re, sys
 import markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import support_page
+import bot_pages
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'site')
 YT = 'https://www.youtube.com/@chronomirageYT'
 # AdSense publisher id, e.g. 'ca-pub-1234567890123456'. None = no ad code and no ads.txt.
@@ -27,6 +30,14 @@ AD_UNITS = {'display': None, 'inarticle': None, 'infeed': None}
 
 # newest first; `yt` = YouTube video id when known (then the video is embedded)
 ARTICLES = [
+    dict(slug='haste-increases-attack-speed', kind='Test report', date='December 2026',
+         title='Test Report: Haste Really Does Increase Attack Speed', h1='Test Report: Haste Really Does Increase <b>Attack Speed</b>',
+         desc='Same team, same boss, +30 Haste from a Leg Core: both bots attacked about 15% faster. Ultimates, animations and cooldowns checked too.',
+         bots=['thundercracker', 'skywarp'], img='/img/haste-card.webp'),
+    dict(slug='supercharge-costs', kind='Reference', date='December 2026',
+         title='Supercharge Costs: Pulse Cell, Stasis Unit and Nexus Core', h1='Supercharge <b>Costs</b>',
+         desc='What every Supercharge level costs from Lv.1 to Lv.40, how much you need for each effect, with a calculator.',
+         bots=[], img='/img/supercharge-costs.svg'),
     dict(slug='star-upgrade-costs', kind='Reference', date='December 2026',
          title='Star Upgrade Costs: Shards, Copies and UP Recruit Pity', h1='Star Upgrade <b>Costs</b>',
          desc='Shard costs for every star on Myth, Legendary and Epic bots, plus copies and UP Recruit pity, with a calculator.',
@@ -150,7 +161,7 @@ for a in ARTICLES:
         assert b in BOTS and os.path.exists(os.path.join(SITE, 'img', b + '.webp')), b
 
 # ---------- shared pieces ----------
-LINKS = [('/', 'db', 'Bot Database', 'Bot DB'), ('/tier-maker/#tiers', 'tl', 'Tier Maker', 'Tier Maker'),
+LINKS = [('/', 'db', 'Bot Database', 'Bot DB'), ('/support-units/', 'su', 'Support Units', 'Support'), ('/tier-maker/#tiers', 'tl', 'Tier Maker', 'Tier Maker'),
          ('/tier-maker/#team', 'tm', 'Team Builder', 'Team Builder'),
          ('/articles/', 'ar', 'Articles', 'Articles'), ('/daily/', 'dc', 'Daily Checklist', 'Dailies')]
 
@@ -233,6 +244,9 @@ ART_CSS = """
 .body{margin:22px 0 0;padding:clamp(18px,3.4vw,38px);background:var(--plate);border:1.5px solid var(--line);border-radius:16px;font-size:17px;line-height:1.72}
 .body>:first-child{margin-top:0}.body>:last-child{margin-bottom:0}
 .body p{margin:0 0 1.05em}
+.body figure{margin:1.5em 0}
+.body figure img{display:block;max-width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line)}
+.body figcaption{color:var(--soft);font-size:14.5px;line-height:1.5;margin:8px 0 0}
 .body>p:first-child{font-size:18.5px;color:#f4f8ff}
 .body h2{font:italic 900 clamp(23px,3vw,30px)/1.15 Montserrat,sans-serif;color:var(--yel);margin:1.9em 0 .6em;padding-top:.9em;border-top:1.5px solid var(--line);text-wrap:balance;scroll-margin-top:14px}
 .body h3{font:800 20px/1.25 Montserrat,sans-serif;color:var(--cyan);margin:1.7em 0 .5em;scroll-margin-top:14px}
@@ -391,6 +405,9 @@ def article_page(i, a):
     elif a['kind'] in ('Tips', 'Reference'):
         hero = ''
         by = 'By ChronoMirage · Bot details in the <a href="/">Bot Database</a>'
+    elif a['kind'] == 'Test report':
+        hero = '<div class="hero">' + ''.join(portrait(b, 96) for b in a['bots']) + '</div>'
+        by = 'By ChronoMirage · Bot details in the <a href="/">Bot Database</a>'
     else:
         b = BOTS[a['bots'][0]]
         hero = f'<div class="hero">{portrait(b["id"], 112)}</div>'
@@ -400,7 +417,7 @@ def article_page(i, a):
         video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{a["yt"]}" title="{esc(a["title"])}" '
                  'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
         watch = ''
-    elif a['kind'] == 'Reference':
+    elif a['kind'] in ('Reference', 'Test report'):
         video = watch = ''
     else:
         video = ''
@@ -489,10 +506,18 @@ def info_page(pg):
     write(os.path.join(SITE, pg['slug'], 'index.html'), page)
 
 
+# Page width (author, 2026-12-25): narrower pages, more room at the sides (fits phones' habits, and side ads later)
+PAGE_W = 1120
+PAGEW = (f'/*pagew*/.wrap,.site .in{{max-width:{PAGE_W}px!important}}'
+         '.site .lf{display:none!important}.site .ls{display:inline!important}.site .nl{gap:2px}.site .nl a{padding:9px 10px}'
+         '@media(min-width:1280px){#v-tm:not([hidden]){grid-template-columns:220px minmax(0,1fr) 380px!important}'
+         '#v-tm{--s:118px}#v-tm.multi{--s:108px}#v-tm .poolbox{--t:64px!important}#v-tm .sum .big b{font-size:26px!important}}/*/pagew*/')
 FOOT_LINKS = ' <span class="fl"><a href="/glossary/">Glossary</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
 FOOT_CSS = '<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>'
 
 NAV3 = ('/*nav3*/.site .ls{display:none}'
+        '@media(max-width:1180px){.site .lf{display:none}.site .ls{display:inline}.site .nl{gap:2px}.site .nl a{padding:9px 9px}}'
+        '@media(min-width:601px) and (max-width:900px){.site .in{column-gap:12px}.site .nl a{font-size:12.5px;padding:9px 6px}.site .yt .lbl{display:none}}'
         '@media(max-width:600px){'
         '.site .in{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px 6px}'
         '.site .brand{flex-direction:row;align-items:center;gap:8px;flex:1 1 0;min-width:0}'
@@ -500,7 +525,7 @@ NAV3 = ('/*nav3*/.site .ls{display:none}'
         '.site .bt1{font-size:17px}'
         '.site .yt{order:2;flex:none;height:34px;padding:0 10px}'
         '.site .nl{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow:visible;margin:0 -4px}'
-        '.site .nl a{font-size:12.5px;padding:7px 7px;border-radius:8px}'
+        '.site .nl a{font-size:clamp(9.5px,2.85vw,12.5px);padding:7px 3px;border-radius:8px;flex:none}'
         '.site .lf{display:none}.site .ls{display:inline}'
         '}/*/nav3*/')
 
@@ -645,10 +670,15 @@ def finish_all():
                 continue
             p = os.path.join(root, f)
             h = read(p)
+            if '<footer>' not in h:  # redirect stubs
+                continue
             h = re.sub(r' ?<span class="fl">.*?</span>', '', h, count=1, flags=re.S)
             h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1).rstrip() + FOOT_LINKS + m.group(2), h, count=1, flags=re.S)
             assert n == 1, p
             h = re.sub(r'/\*nav3\*/.*?/\*/nav3\*/\n?', '', h, flags=re.S)
+            h = re.sub(r'<style>/\*pagew\*/.*?/\*/pagew\*/</style>\n?', '', h, flags=re.S)
+            if '<nav class="site"' in h:
+                h = h.replace('</head>', '<style>' + PAGEW + '</style>\n</head>', 1)
             if '<nav class="site"' in h:
                 h = h.replace('</head>', '<style>' + NAV3 + '</style>\n</head>', 1)
                 h = h.replace('<style></style>\n', '')
@@ -681,6 +711,13 @@ patch_existing('tier-maker/index.html', 'tl')
 for pg in INFO:
     info_page(pg)
 glossary_page()
+write(os.path.join(SITE, 'support-units', 'index.html'),
+      support_page.build(SITE, dict(head=head, nav=nav, FOOT=FOOT, css=BASE_CSS + NAV_CSS, tierc=TIERC, tier_chip=tier_chip,
+                                    portrait=portrait, ad_slot=ad_slot)))
+bot_pages.build(SITE, dict(head=head, nav=nav, FOOT=FOOT, css=BASE_CSS + NAV_CSS + ART_CSS, tier_chip=tier_chip, portrait=portrait,
+                           ad_slot=ad_slot, with_article_ads=with_article_ads, D=D, BOTS=BOTS, ARTICLES=ARTICLES, TIERS=TIERS,
+                           slug=slug, write=write, read=read, KCOL=KCOL, imgv=imgv, RARC=RARC))
 finish_all()
+print('sitemap:', bot_pages.sitemap(SITE, write), 'pages')
 write(os.path.join(SITE, '_headers'), '/img/*\n  Cache-Control: public, max-age=604800\n')
 print('built', len(ARTICLES), 'articles into', os.path.abspath(SITE))

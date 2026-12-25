@@ -1,0 +1,1020 @@
+[
+ {
+  "name": "Frenzy",
+  "tier": "S",
+  "rarity": "Legendary",
+  "take": [
+   "Frenzy is probably the strongest Support Unit. But be careful: in this game, Frenzy is red and Rumble is blue.",
+   "The passive alone is already really good, because every enemy Ultimate comes out later, for the whole battle.",
+   "Frenzy needs investment: Chaos lasts only 1 second at the start, 2 seconds at level 20 and 3 seconds at level 25."
+  ],
+  "skills": [
+   {
+    "kind": "Active",
+    "name": "Mass Confusion",
+    "levels": [
+     [
+      1,
+      "Inflicts Chaos on all enemies for 1s."
+     ],
+     [
+      20,
+      "Inflicts Chaos on all enemies for 2s. Also dispels 2 random buffs from enemies."
+     ],
+     [
+      25,
+      "Inflicts Chaos on all enemies for 3s. Also dispels 4 random buffs from enemies."
+     ]
+    ]
+   },
+   {
+    "kind": "Passive",
+    "name": "Unsettled Minds",
+    "levels": [
+     [
+      10,
+      "Reduces the Energy gain rate of all enemies by 10%."
+     ],
+     [
+      15,
+      "Reduces the Energy gain rate of all enemies by 15%."
+     ],
+     [
+      30,
+      "Reduces the Energy gain rate of all enemies by 20%."
+     ]
+    ]
+   }
+  ],
+  "cls": {
+   "Vanguard": [
+    [
+     "Defense Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Critical Resilience",
+     "6%",
+     "12%"
+    ],
+    [
+     "Control Hit",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Assault": [
+    [
+     "Health Bonus",
+     "2.4%",
+     "4.8%"
+    ],
+    [
+     "Lifesteal",
+     "1.5%",
+     "3%"
+    ],
+    [
+     "Control Resilience",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Firepower": [
+    [
+     "Attack Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Critical Hit",
+     "6%",
+     "12%"
+    ],
+    [
+     "Control Resilience",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Recon": [
+    [
+     "Attack Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Haste",
+     "6",
+     "12"
+    ],
+    [
+     "Control Hit",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Support": [
+    [
+     "Defense Bonus",
+     "2.4%",
+     "4.8%"
+    ],
+    [
+     "Damage Reduction",
+     "3.6%",
+     "7.2%"
+    ],
+    [
+     "Control Resilience",
+     "300%",
+     "600%"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "Ravage",
+  "tier": "S",
+  "rarity": "Legendary",
+  "take": [
+   "Ravage is the anti-heal unit. At max level, enemies can't heal at all for 5 seconds. When that wears off, the passive takes over.",
+   "So either they can't heal, or they get punished for healing. Ravage covers both."
+  ],
+  "skills": [
+   {
+    "kind": "Active",
+    "name": "Frenzied Slash",
+    "levels": [
+     [
+      1,
+      "Deals damage equal to 160% of the team's average Attack to all enemies and reduces their healing received by 50% for 5s."
+     ],
+     [
+      20,
+      "Deals damage equal to 240% of the team's average Attack to all enemies and reduces their healing received by 75% for 5s."
+     ],
+     [
+      25,
+      "Deals damage equal to 320% of the team's average Attack to all enemies and reduces their healing received by 100% for 5s."
+     ]
+    ]
+   },
+   {
+    "kind": "Passive",
+    "name": "Predatory Hunt",
+    "levels": [
+     [
+      10,
+      "Each time enemies recover a total of 60% of their max Health, they take 20% extra damage for the next 5s."
+     ],
+     [
+      15,
+      "Each time enemies recover a total of 50% of their max Health, they take 30% extra damage for the next 5s."
+     ],
+     [
+      30,
+      "Each time enemies recover a total of 40% of their max Health, they take 40% extra damage for the next 5s."
+     ]
+    ]
+   }
+  ],
+  "cls": {
+   "Vanguard": [
+    [
+     "Defense Bonus",
+     "2.4%",
+     "4.8%"
+    ],
+    [
+     "Critical Resilience",
+     "6%",
+     "12%"
+    ],
+    [
+     "Control Hit",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Assault": [
+    [
+     "Attack Bonus",
+     "2.4%",
+     "4.8%"
+    ],
+    [
+     "Critical Hit",
+     "6%",
+     "12%"
+    ],
+    [
+     "Control Resilience",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Firepower": [
+    [
+     "Health Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Lifesteal",
+     "1.5%",
+     "3%"
+    ],
+    [
+     "Control Hit",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Recon": [
+    [
+     "Health Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Damage Boost",
+     "3.6%",
+     "7.2%"
+    ],
+    [
+     "Control Resilience",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Support": [
+    [
+     "Attack Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Haste",
+     "6",
+     "12"
+    ],
+    [
+     "Control Hit",
+     "400%",
+     "800%"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "Steeljaw",
+  "tier": "S",
+  "rarity": "Legendary",
+  "take": [
+   "Especially good in Expedition, where enemies usually have a huge amount of Health: 16% of that is a lot of damage, and a lot of healing for you.",
+   "Attack Speed is great in this game: your bots deal more damage and charge their Ultimates faster. The Accuracy helps against dodge teams, like the Infinite Dodge Comp.",
+   "At max level, Steeljaw might still be better than Eject against bosses. The drain is greatly weakened there, but the Attack Speed is not."
+  ],
+  "skills": [
+   {
+    "kind": "Active",
+    "name": "Resource Seize",
+    "levels": [
+     [
+      1,
+      "Drains 10% of each enemy's current Health and splits it evenly to heal surviving allies. Greatly Weakened against bosses."
+     ],
+     [
+      20,
+      "Drains 13% of each enemy's current Health and splits it evenly to heal surviving allies. Greatly Weakened against bosses. Healed allies gain Inspire, increasing Attack Speed and Accuracy by 50% for 3s."
+     ],
+     [
+      25,
+      "Drains 16% of each enemy's current Health and splits it evenly to heal surviving allies. Greatly Weakened against bosses. Healed allies gain Inspire, increasing Attack Speed and Accuracy by 65% for 5s."
+     ]
+    ]
+   },
+   {
+    "kind": "Passive",
+    "name": "Keen Scent",
+    "levels": [
+     [
+      10,
+      "Extends the duration of all debuffs on enemies by 10%."
+     ],
+     [
+      15,
+      "Extends the duration of all debuffs on enemies by 20%."
+     ],
+     [
+      30,
+      "Extends the duration of all debuffs on enemies by 30%."
+     ]
+    ]
+   }
+  ],
+  "cls": {
+   "Vanguard": [
+    [
+     "Health Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Vitality",
+     "3.6%",
+     "7.2%"
+    ],
+    [
+     "Control Resilience",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Assault": [
+    [
+     "Defense Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Attack Speed",
+     "6%",
+     "12%"
+    ],
+    [
+     "Control Resilience",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Firepower": [
+    [
+     "Attack Bonus",
+     "2.4%",
+     "4.8%"
+    ],
+    [
+     "Damage Boost",
+     "3.6%",
+     "7.2%"
+    ],
+    [
+     "Control Hit",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Recon": [
+    [
+     "Attack Bonus",
+     "2.4%",
+     "4.8%"
+    ],
+    [
+     "Critical Hit",
+     "6%",
+     "12%"
+    ],
+    [
+     "Control Hit",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Support": [
+    [
+     "Health Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Healing",
+     "3.6%",
+     "7.2%"
+    ],
+    [
+     "Control Hit",
+     "400%",
+     "800%"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "Ramhorn",
+  "tier": "A",
+  "rarity": "Epic",
+  "take": [
+   "My favorite of the Epic units. It's a bit like a smaller version of Frenzy.",
+   "At level 1, Ramhorn stuns all enemies for 1.5 seconds, while Frenzy's Chaos lasts just 1 second. So at low level, Ramhorn is actually stronger."
+  ],
+  "skills": [
+   {
+    "kind": "Active",
+    "name": "Charge",
+    "levels": [
+     [
+      1,
+      "Deals damage equal to 140% of the team's average Attack to all enemies and stuns them for 1.5s."
+     ],
+     [
+      15,
+      "Deals damage equal to 210% of the team's average Attack to all enemies and stuns them for 2s."
+     ],
+     [
+      30,
+      "Deals damage equal to 280% of the team's average Attack to all enemies and stuns them for 2.5s."
+     ]
+    ]
+   }
+  ],
+  "cls": {
+   "Vanguard": [
+    [
+     "Defense Bonus",
+     "4%",
+     "8%"
+    ],
+    [
+     "Vitality",
+     "3%",
+     "6%"
+    ],
+    [
+     "Control Resilience",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Assault": [
+    [
+     "Health Bonus",
+     "2%",
+     "4%"
+    ],
+    [
+     "Damage Boost",
+     "3%",
+     "6%"
+    ],
+    [
+     "Control Hit",
+     "200%",
+     "400%"
+    ]
+   ],
+   "Firepower": [
+    [
+     "Attack Bonus",
+     "2%",
+     "4%"
+    ],
+    [
+     "Lifesteal",
+     "1.2%",
+     "2.4%"
+    ],
+    [
+     "Control Hit",
+     "200%",
+     "400%"
+    ]
+   ],
+   "Recon": [
+    [
+     "Attack Bonus",
+     "4%",
+     "8%"
+    ],
+    [
+     "Critical Damage",
+     "5%",
+     "10%"
+    ],
+    [
+     "Control Resilience",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Support": [
+    [
+     "Health Bonus",
+     "4%",
+     "8%"
+    ],
+    [
+     "Attack Speed",
+     "5%",
+     "10%"
+    ],
+    [
+     "Control Hit",
+     "300%",
+     "600%"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "Eject",
+  "tier": "A",
+  "rarity": "Epic",
+  "take": [
+   "This one is all about Boss Challenges, where the only thing that matters is how much damage your team can deal.",
+   "Until your Steeljaw reaches level 20 to 25, I think Eject is the best choice for bosses."
+  ],
+  "skills": [
+   {
+    "kind": "Active",
+    "name": "Eavesdrop",
+    "levels": [
+     [
+      1,
+      "Increases the chance of all enemies being critically hit by 10% for 5s."
+     ],
+     [
+      15,
+      "Increases the chance of all enemies being critically hit by 15% for 5s. They also take 20% increased Crit Damage."
+     ],
+     [
+      30,
+      "Increases the chance of all enemies being critically hit by 20% for 5s. They also take 40% increased Crit Damage."
+     ]
+    ]
+   }
+  ],
+  "cls": {
+   "Vanguard": [
+    [
+     "Defense Bonus",
+     "2%",
+     "4%"
+    ],
+    [
+     "Damage Reduction",
+     "3%",
+     "6%"
+    ],
+    [
+     "Control Hit",
+     "200%",
+     "400%"
+    ]
+   ],
+   "Assault": [
+    [
+     "Health Bonus",
+     "4%",
+     "8%"
+    ],
+    [
+     "Lifesteal",
+     "1.2%",
+     "2.4%"
+    ],
+    [
+     "Control Resilience",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Firepower": [
+    [
+     "Attack Bonus",
+     "4%",
+     "8%"
+    ],
+    [
+     "Critical Hit",
+     "5%",
+     "10%"
+    ],
+    [
+     "Control Resilience",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Recon": [
+    [
+     "Attack Bonus",
+     "4%",
+     "8%"
+    ],
+    [
+     "Haste",
+     "5",
+     "10"
+    ],
+    [
+     "Control Hit",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Support": [
+    [
+     "Defense Bonus",
+     "2%",
+     "4%"
+    ],
+    [
+     "Healing",
+     "3%",
+     "6%"
+    ],
+    [
+     "Control Resilience",
+     "200%",
+     "400%"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "Rumble",
+  "tier": "A",
+  "rarity": "Legendary",
+  "take": [
+   "A long stun, but just one target. And you can't choose which ally gets the crowd control immunity, so you can't really plan around it.",
+   "Rumble is still good, because the passive makes this the earliest skill of all eight units. That can definitely matter in some battles."
+  ],
+  "skills": [
+   {
+    "kind": "Active",
+    "name": "Precision Bind",
+    "levels": [
+     [
+      1,
+      "Stuns the enemy with the highest Health percentage for 3s."
+     ],
+     [
+      20,
+      "Stuns the enemy with the highest Health percentage for 3s. Grants crowd control immunity to the ally with the lowest Health percentage for 3s."
+     ],
+     [
+      25,
+      "Stuns the enemy with the highest Health percentage for 4.5s. Grants crowd control immunity to the ally with the lowest Health percentage for 4.5s."
+     ]
+    ]
+   },
+   {
+    "kind": "Passive",
+    "name": "Amped Energy",
+    "levels": [
+     [
+      10,
+      "For every enemy on the field, Rumble's Energy gain rate increases by 4%, up to 20%."
+     ],
+     [
+      15,
+      "For every enemy on the field, Rumble's Energy gain rate increases by 6%, up to 30%. Whenever any unit is defeated, Rumble instantly restores 20% Energy."
+     ],
+     [
+      30,
+      "For every enemy on the field, Rumble's Energy gain rate increases by 8%, up to 40%. Whenever any unit is defeated, Rumble instantly restores 30% Energy."
+     ]
+    ]
+   }
+  ],
+  "cls": {
+   "Vanguard": [
+    [
+     "Health Bonus",
+     "2.4%",
+     "4.8%"
+    ],
+    [
+     "Resilience",
+     "6%",
+     "12%"
+    ],
+    [
+     "Control Resilience",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Assault": [
+    [
+     "Defense Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Critical Resilience",
+     "6%",
+     "12%"
+    ],
+    [
+     "Control Hit",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Firepower": [
+    [
+     "Health Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Attack Speed",
+     "6%",
+     "12%"
+    ],
+    [
+     "Control Resilience",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Recon": [
+    [
+     "Health Bonus",
+     "2.4%",
+     "4.8%"
+    ],
+    [
+     "Haste",
+     "6",
+     "12"
+    ],
+    [
+     "Control Hit",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Support": [
+    [
+     "Defense Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Damage Reduction",
+     "3.6%",
+     "7.2%"
+    ],
+    [
+     "Control Resilience",
+     "400%",
+     "800%"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "Laserbeak",
+  "tier": "A",
+  "rarity": "Legendary",
+  "take": [
+   "Annoying for one damage dealer, but it's only one enemy. Laserbeak takes 30% Accuracy away from one enemy, while Steeljaw gives 65% Accuracy to your team."
+  ],
+  "skills": [
+   {
+    "kind": "Active",
+    "name": "Aerial Marking",
+    "levels": [
+     [
+      1,
+      "Applies Mark to the enemy with the highest Attack for 8s, reducing their Accuracy by 20%."
+     ],
+     [
+      20,
+      "Attack Speed is also reduced by 30% while Marked."
+     ],
+     [
+      25,
+      "While Marked, the target's Accuracy is reduced by 30%, Attack Speed by 50% and Crit Rate by 100%."
+     ]
+    ]
+   },
+   {
+    "kind": "Passive",
+    "name": "Flaw Recon",
+    "levels": [
+     [
+      10,
+      "The enemy with the highest Attack takes 10% increased Ultimate damage."
+     ],
+     [
+      15,
+      "The enemy with the highest Attack takes 20% increased Ultimate damage."
+     ],
+     [
+      30,
+      "The enemy with the highest Attack takes 30% increased Ultimate damage."
+     ]
+    ]
+   }
+  ],
+  "cls": {
+   "Vanguard": [
+    [
+     "Defense Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Damage Reduction",
+     "3.6%",
+     "7.2%"
+    ],
+    [
+     "Control Resilience",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Assault": [
+    [
+     "Health Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Critical Hit",
+     "6%",
+     "12%"
+    ],
+    [
+     "Control Hit",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Firepower": [
+    [
+     "Attack Bonus",
+     "2.4%",
+     "4.8%"
+    ],
+    [
+     "Lifesteal",
+     "1.5%",
+     "3%"
+    ],
+    [
+     "Control Hit",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Recon": [
+    [
+     "Attack Bonus",
+     "4.8%",
+     "9.6%"
+    ],
+    [
+     "Haste",
+     "6",
+     "12"
+    ],
+    [
+     "Control Resilience",
+     "400%",
+     "800%"
+    ]
+   ],
+   "Support": [
+    [
+     "Health Bonus",
+     "2.4%",
+     "4.8%"
+    ],
+    [
+     "Healing",
+     "3.6%",
+     "7.2%"
+    ],
+    [
+     "Control Hit",
+     "300%",
+     "600%"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "Ratbat",
+  "tier": "B",
+  "rarity": "Epic",
+  "take": [
+   "The effects are not bad. The problem is timing: there's no passive that's always on, the first skill comes at around 13 seconds, and the effect only lasts 4 seconds."
+  ],
+  "skills": [
+   {
+    "kind": "Active",
+    "name": "Enfeebling Fangs",
+    "levels": [
+     [
+      1,
+      "Reduces all enemies' Attack by 20% for 4s."
+     ],
+     [
+      15,
+      "Reduces all enemies' Attack by 30% for 4s. Enemies also lose 300 Energy when casting their loop skill during this period."
+     ],
+     [
+      30,
+      "Reduces all enemies' Attack and Defense by 40% for 4s. Enemies also lose 600 Energy when casting their loop skill during this period."
+     ]
+    ]
+   }
+  ],
+  "cls": {
+   "Vanguard": [
+    [
+     "Health Bonus",
+     "2%",
+     "4%"
+    ],
+    [
+     "Resilience",
+     "5%",
+     "10%"
+    ],
+    [
+     "Control Resilience",
+     "200%",
+     "400%"
+    ]
+   ],
+   "Assault": [
+    [
+     "Defense Bonus",
+     "4%",
+     "8%"
+    ],
+    [
+     "Critical Resilience",
+     "5%",
+     "10%"
+    ],
+    [
+     "Control Resilience",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Firepower": [
+    [
+     "Attack Bonus",
+     "4%",
+     "8%"
+    ],
+    [
+     "Attack Speed",
+     "5%",
+     "10%"
+    ],
+    [
+     "Control Hit",
+     "300%",
+     "600%"
+    ]
+   ],
+   "Recon": [
+    [
+     "Attack Bonus",
+     "2%",
+     "4%"
+    ],
+    [
+     "Lifesteal",
+     "1.2%",
+     "2.4%"
+    ],
+    [
+     "Control Hit",
+     "200%",
+     "400%"
+    ]
+   ],
+   "Support": [
+    [
+     "Health Bonus",
+     "4%",
+     "8%"
+    ],
+    [
+     "Damage Reduction",
+     "3%",
+     "6%"
+    ],
+    [
+     "Control Hit",
+     "300%",
+     "600%"
+    ]
+   ]
+  }
+ }
+]

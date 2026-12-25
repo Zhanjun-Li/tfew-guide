@@ -5,7 +5,7 @@
   "assets": {
     "directory": "./site",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "404-page"
   },
   // Branch previews (wrangler preview): preview-tfew-guide.<subdomain>.workers.dev
   "previews": {}
