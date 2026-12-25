@@ -506,7 +506,7 @@ def info_page(pg):
     write(os.path.join(SITE, pg['slug'], 'index.html'), page)
 
 
-FOOT_LINKS = ' <span class="fl"><a href="/bots/">All bots</a> · <a href="/glossary/">Glossary</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
+FOOT_LINKS = ' <span class="fl"><a href="/glossary/">Glossary</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
 FOOT_CSS = '<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>'
 
 NAV3 = ('/*nav3*/.site .ls{display:none}'
@@ -664,6 +664,8 @@ def finish_all():
                 continue
             p = os.path.join(root, f)
             h = read(p)
+            if '<footer>' not in h:  # redirect stubs
+                continue
             h = re.sub(r' ?<span class="fl">.*?</span>', '', h, count=1, flags=re.S)
             h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1).rstrip() + FOOT_LINKS + m.group(2), h, count=1, flags=re.S)
             assert n == 1, p
@@ -705,7 +707,7 @@ write(os.path.join(SITE, 'support-units', 'index.html'),
                                     portrait=portrait, ad_slot=ad_slot)))
 bot_pages.build(SITE, dict(head=head, nav=nav, FOOT=FOOT, css=BASE_CSS + NAV_CSS + ART_CSS, tier_chip=tier_chip, portrait=portrait,
                            ad_slot=ad_slot, with_article_ads=with_article_ads, D=D, BOTS=BOTS, ARTICLES=ARTICLES, TIERS=TIERS,
-                           slug=slug, write=write, read=read))
+                           slug=slug, write=write, read=read, KCOL=KCOL, imgv=imgv, RARC=RARC))
 finish_all()
 print('sitemap:', bot_pages.sitemap(SITE, write), 'pages')
 write(os.path.join(SITE, '_headers'), '/img/*\n  Cache-Control: public, max-age=604800\n')
