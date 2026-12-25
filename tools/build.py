@@ -506,6 +506,12 @@ def info_page(pg):
     write(os.path.join(SITE, pg['slug'], 'index.html'), page)
 
 
+# Page width (author, 2026-12-25): narrower pages, more room at the sides (fits phones' habits, and side ads later)
+PAGE_W = 1120
+PAGEW = (f'/*pagew*/.wrap,.site .in{{max-width:{PAGE_W}px!important}}'
+         '.site .lf{display:none!important}.site .ls{display:inline!important}.site .nl{gap:2px}.site .nl a{padding:9px 10px}'
+         '@media(min-width:1280px){#v-tm:not([hidden]){grid-template-columns:220px minmax(0,1fr) 380px!important}'
+         '#v-tm{--s:118px}#v-tm.multi{--s:108px}#v-tm .poolbox{--t:64px!important}#v-tm .sum .big b{font-size:26px!important}}/*/pagew*/')
 FOOT_LINKS = ' <span class="fl"><a href="/glossary/">Glossary</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
 FOOT_CSS = '<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>'
 
@@ -670,6 +676,9 @@ def finish_all():
             h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1).rstrip() + FOOT_LINKS + m.group(2), h, count=1, flags=re.S)
             assert n == 1, p
             h = re.sub(r'/\*nav3\*/.*?/\*/nav3\*/\n?', '', h, flags=re.S)
+            h = re.sub(r'<style>/\*pagew\*/.*?/\*/pagew\*/</style>\n?', '', h, flags=re.S)
+            if '<nav class="site"' in h:
+                h = h.replace('</head>', '<style>' + PAGEW + '</style>\n</head>', 1)
             if '<nav class="site"' in h:
                 h = h.replace('</head>', '<style>' + NAV3 + '</style>\n</head>', 1)
                 h = h.replace('<style></style>\n', '')
