@@ -507,6 +507,7 @@ def info_page(pg):
 
 
 # Page width (author, 2026-12-25): narrower pages, more room at the sides (fits phones' habits, and side ads later)
+SITE_URL = 'https://tfew.guide'
 PAGE_W = 1120
 PAGEW = (f'/*pagew*/.wrap,.site .in{{max-width:{PAGE_W}px!important}}'
          '.site .lf{display:none!important}.site .ls{display:inline!important}.site .nl{gap:2px}.site .nl a{padding:9px 10px}'
@@ -672,6 +673,14 @@ def finish_all():
             h = read(p)
             if '<footer>' not in h:  # redirect stubs
                 continue
+            # one canonical address per page (tfew.guide, no www, no ?query), and www -> tfew.guide
+            h = re.sub(r'<link rel="canonical"[^>]*>\n?', '', h)
+            h = re.sub(r'<script>/\*apex\*/.*?</script>\n?', '', h, flags=re.S)
+            rel = os.path.relpath(root, SITE).replace(os.sep, '/')
+            if f == 'index.html':
+                url = SITE_URL + '/' + ('' if rel == '.' else rel + '/')
+                h = h.replace('</head>', f'<link rel="canonical" href="{url}">\n</head>', 1)
+            h = h.replace('</head>', '<script>/*apex*/if(location.hostname.indexOf("www.")===0)location.replace("https://tfew.guide"+location.pathname+location.search+location.hash)</script>\n</head>', 1)
             h = re.sub(r' ?<span class="fl">.*?</span>', '', h, count=1, flags=re.S)
             h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1).rstrip() + FOOT_LINKS + m.group(2), h, count=1, flags=re.S)
             assert n == 1, p
