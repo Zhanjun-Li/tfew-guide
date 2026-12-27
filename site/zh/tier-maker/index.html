@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>永恒之战 排行榜制作与阵容搭配 | ChronoMirage</title>
+<meta name="description" content="制作你自己的《变形金刚：永恒之战》强度排行，搭配五人阵容并计算性格加成，用分享码发给别人。">
+<meta property="og:title" content="永恒之战 排行榜制作与阵容搭配 | ChronoMirage">
+<meta property="og:description" content="制作你自己的《变形金刚：永恒之战》强度排行，搭配五人阵容并计算性格加成，用分享码发给别人。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful tool for players, same family as the ChronoMirage Bot Database
+   IDEA a TierMaker board and an in-game squad screen built from the bot cards
+   PICTURE the board / the 2+3 formation itself, large, with the pool under it
+   COLOUR near-black charcoal ground, navy rows, tier colours red/orange/yellow/lime/cyan, rarity frames
+   TYPE Montserrat 900 italic for titles and tier letters, Montserrat 600–800 for the rest
+   LAYOUT tabs, toolbar, board or squad full width, pool below; phone: smaller tiles, tap-to-move bar pinned at the bottom */
+:root{color-scheme:dark;--bg:#111214;--row:#151a2b;--row2:#10152a;--line:#2a3558;--ink:#eef3ff;--soft:#a3b0cf;--cyan:#5fe6ff;--yel:#ffe34d;--lime:#b9ff3a;--myth:#ff4d5e;--leg:#ffc93d;--epic:#b57bff;--t:84px;--s:132px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:600 15px/1.5 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(95,230,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(95,230,255,.035) 1px,transparent 1px);background-size:60px 60px}
+.wrap{position:relative;max-width:1400px;margin:0 auto;padding:0 max(3vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:22px 0 12px}
+header h1{margin:0;font:italic 900 clamp(28px,4vw,44px)/1.1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:-.02em}
+header h1 b{color:var(--yel)}
+.sub{margin:4px 0 0;color:var(--soft);font-size:14px}
+.sub a{color:var(--cyan)}
+.yt{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 12px;border-radius:12px;background:#e62117;color:#fff;font:800 14px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;text-decoration:none;white-space:nowrap}
+.yt svg{width:24px;height:24px}
+.tabs{display:flex;gap:6px;margin:6px 0 14px;border-bottom:2px solid var(--line)}
+.tab{height:48px;padding:0 20px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;color:var(--soft);font:italic 900 19px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--cyan)}
+.banner{display:none;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#1c2340;border:1.5px solid var(--yel);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.banner.on{display:flex}
+.banner span{flex:1 1 260px;font-weight:700}
+.tname{width:100%;background:transparent;border:0;border-bottom:2px dashed transparent;color:var(--ink);font:italic 900 clamp(24px,3vw,34px)/1.15 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:-.01em;padding:2px 0;outline:none;margin-bottom:10px}
+.tname:hover{border-bottom-color:var(--line)}
+.tname:focus{border-bottom-color:var(--cyan)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:#161b2e;color:var(--ink);font:800 14px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--cyan)}
+.btn.pri{background:var(--cyan);border-color:var(--cyan);color:#06122e}
+.btn.yel{background:var(--yel);border-color:var(--yel);color:#06122e}
+.btn[aria-pressed=true]{background:#24304f;border-color:var(--yel);color:var(--yel)}
+.btn:disabled{opacity:.4;cursor:default}
+.sp{flex:1}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.board{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--row2)}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;border-top:2px solid var(--bg);min-height:calc(var(--t) + 12px)}
+.row:first-child{border-top:0}
+.lab{display:flex;align-items:center;justify-content:center;padding:6px}
+.lab input{width:100%;background:transparent;border:0;text-align:center;color:#06122e;font:italic 900 40px/1.1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;outline:none;padding:2px 0;border-radius:6px}
+.lab input:focus{background:rgba(255,255,255,.35)}
+.items{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;padding:6px;background:var(--row);min-height:calc(var(--t) + 12px)}
+.items.over{background:#1d2747;box-shadow:inset 0 0 0 2px var(--cyan)}
+.sel-on .items{cursor:pointer}
+.ctl{display:none;align-items:center;gap:4px;padding:0 6px;background:var(--row2)}
+.editing .ctl{display:flex}
+.ib{width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);background:#161b2e;color:var(--ink);font:800 16px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;cursor:pointer;display:grid;place-items:center}
+.ib:hover{border-color:var(--cyan)}
+.ib .sw{width:20px;height:20px;border-radius:50%;border:2px solid #fff}
+.tile{position:relative;width:var(--t);height:var(--t);padding:0;border:3px solid var(--rc);background:#0b1020;cursor:grab;flex:none;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tile img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.tile .nm{position:absolute;left:0;right:0;bottom:0;background:rgba(5,8,18,.78);color:#fff;font:800 10.5px/1.25 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;padding:2px 2px 3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.nonames .tile .nm{display:none}
+.tile .tx{display:grid;place-items:center;height:100%;padding:4px;text-align:center;font:italic 900 15px/1.1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 45%,#0b1020),#0b1020)}
+.tile.dragging{opacity:.25}
+.tile.sel{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 16px rgba(255,227,77,.6)}
+.tile.used{opacity:.35}
+.tile.used::after{content:"In team";position:absolute;inset:auto 0 50% 0;transform:translateY(50%);text-align:center;font:900 11px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:#06122e;background:var(--yel);padding:2px 0}
+.ph{width:6px;height:var(--t);background:var(--cyan);border-radius:3px;box-shadow:0 0 10px var(--cyan);flex:none}
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.pool{margin-top:16px;border:2px solid var(--line);border-radius:14px;background:var(--row2)}
+.ph2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;border-bottom:1.5px solid var(--line)}
+.ph2 h2{margin:0;font:italic 900 22px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}
+.ph2 .ct{color:var(--soft);font-size:13px}
+.search{flex:1 1 200px;max-width:320px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#0f1426;color:var(--ink);font:600 16px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;padding:0 12px;outline:none}
+.search:focus{border-color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 13px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#06122e}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.poolbox{border-radius:0 0 12px 12px;min-height:calc(var(--t) + 12px)}
+.empty{color:var(--soft);font-size:14px;padding:22px 6px;width:100%;text-align:center}
+.hint{color:var(--soft);font-size:13px;margin:10px 2px 0}
+.hint kbd{font:800 12px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
+.squad{display:flex;flex-direction:column;gap:14px}
+.form{border:2px solid var(--line);border-radius:14px;background:radial-gradient(500px 260px at 50% 0,#1d2a55,#10152a 70%);padding:14px 14px 18px}
+.lane{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.lane+.lane{margin-top:14px}
+.lt{text-align:center;color:var(--soft);font:800 12px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;margin:0 0 16px}
+.slot{position:relative;width:var(--s);min-height:calc(var(--s) + 46px);border:3px dashed var(--line);background:rgba(11,16,32,.6);padding:0;cursor:pointer;color:var(--soft);font:800 13px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;display:flex;flex-direction:column;align-items:stretch}
+.slot.full{border-style:solid;border-color:var(--rc);background:#0b1020}
+.slot.sel{outline:3px solid var(--yel);outline-offset:3px;box-shadow:0 0 18px rgba(255,227,77,.55)}
+.slot .ph3{flex:1;display:grid;place-items:center;font-size:30px;color:var(--line)}
+.slot img{display:block;width:100%;aspect-ratio:1;pointer-events:none}
+.slot .sn{padding:3px 4px 0;color:#fff;font:800 13px/1.2 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .sm{color:var(--soft);font:700 11px/1.3 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;text-align:center;padding:0 3px 5px}
+.slot .sm .dot{margin-right:4px;vertical-align:0}
+.x{position:absolute;z-index:2;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);background:#e62117;color:#fff;font:900 15px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.sum{border:2px solid var(--line);border-radius:14px;background:var(--row2);padding:14px 18px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 40px}
+.tbo{min-width:240px}
+.tp{display:flex;flex-wrap:wrap;gap:8px}
+.tp span{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);font:700 13px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}
+.tp span b{font:900 15px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--ink);margin-left:2px}
+.tp span.z{opacity:.4}
+@media(max-width:700px){.sum{padding:12px 14px;gap:10px 24px}.tbo{min-width:0}.sum .big b{font-size:24px}.tp{gap:6px}.tp span{height:30px;padding:0 10px;font-size:12px;gap:5px}.tp span b{font-size:13px}}
+.big{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.big b{font:italic 900 clamp(30px,3.6vw,44px)/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--lime);white-space:nowrap}
+.big span{color:var(--soft);font-weight:800}
+.sumh{font:800 13px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--cyan);margin:0 0 6px}
+.note{font-size:13px;color:var(--soft)}
+.mv{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0c1022;border-top:2px solid var(--yel);padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom,0px));display:none}
+.mv.on{display:block}
+.mvi{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mv .who{display:flex;align-items:center;gap:8px;font-weight:800;margin-right:6px;white-space:nowrap}
+.mv .who img{width:40px;height:40px;border:2px solid var(--rc)}
+.tb{min-width:48px;height:44px;padding:0 10px;border-radius:10px;border:0;font:italic 900 18px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:#06122e;cursor:pointer}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#0c1022;border:1.5px solid var(--cyan);color:var(--ink);padding:10px 16px;border-radius:10px;z-index:80;font-weight:700;display:none;max-width:92vw}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#141a2e;border:2px solid var(--line);border-radius:14px;padding:18px;width:min(640px,100%);max-height:100%;overflow:auto}
+.mbox.wide{width:min(1100px,100%)}
+.mbox h3{margin:0 0 6px;font:italic 900 22px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}
+.mbox h4{margin:16px 0 6px;font:800 14px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--cyan)}
+.mbox img{max-width:100%;display:block;border:1px solid var(--line)}
+.mbox textarea{width:100%;background:#0f1426;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;font:600 14px/1.45 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;padding:10px;resize:vertical}
+.mbox .code{font:700 13px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;height:84px}
+.mbox p{color:var(--soft);font-size:14px;margin:6px 0}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.err{color:#ff7a85;font-weight:700;min-height:1.4em}
+footer{color:var(--soft);font-size:13px;padding:22px 0 10px}
+footer a{color:var(--cyan)}
+[hidden]{display:none!important}
+@media(max-width:900px){.squad{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){:root{--t:64px;--s:96px}.row{grid-template-columns:64px minmax(0,1fr) auto}.lab input{font-size:28px}.tile .nm{font-size:9px}.ctl{flex-direction:column;padding:4px}.editing .ctl{display:grid;grid-template-columns:44px 44px}.tab{padding:0 12px;font-size:17px}.lane{gap:8px}.slot .sn{font-size:11.5px}.slot .sm{font-size:10px}.br{grid-template-columns:96px minmax(0,1fr) 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.site{position:relative;z-index:6;border-bottom:1.5px solid #2a3558;background:rgba(9,10,12,.92)}
+.site .in{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:6px 22px;min-height:62px}
+.brand{font:italic 900 21px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font:800 10.5px/1.3 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5fe6ff;font-style:normal;margin-top:3px}
+.nl{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nl a{color:#a3b0cf;text-decoration:none;font:800 14px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;padding:9px 13px;border-radius:10px;white-space:nowrap}
+.nl a:hover{color:#eef3ff;background:rgba(95,230,255,.09)}
+.nl a[aria-current=page]{color:#06122e;background:#5fe6ff}
+.nl a:focus-visible,.brand:focus-visible,.site .yt:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}
+.site .yt{height:40px;padding:0 14px 0 10px;font-size:13.5px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;background:#e62117;color:#fff;font-weight:800;text-decoration:none;white-space:nowrap;flex:none}
+.site .yt svg{width:22px;height:22px}
+@media(max-width:760px){.site .in{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:8px 12px}.nl{order:3;flex-basis:100%;margin:0 -4px}.brand{flex:1}.site .yt .lbl{display:none}.site .yt{padding:0 9px}}
+@media(max-width:760px){.nl{flex-wrap:wrap;overflow:visible;row-gap:2px}}
+
+/* 2026-12-13: game positions + drag and drop */
+.slot .pn{position:absolute;z-index:1;right:6px;top:calc(var(--s) - 32px);min-width:24px;height:24px;padding:0 5px;border-radius:7px;background:rgba(5,8,18,.85);color:var(--cyan);font:900 14px/24px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;text-align:center}
+.slot .ph3{color:var(--cyan);opacity:.55;font:italic 900 44px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}
+.slot.over{border-style:solid;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(95,230,255,.35),0 0 22px rgba(95,230,255,.4);background:#14204a}
+.slot.full{cursor:grab}
+.slot.lift{opacity:.3}
+#v-tm .tile,#v-tm .slot{-webkit-touch-callout:none}
+body.tmdrag,body.tmdrag *{cursor:grabbing!important}
+body.tmrm .form{box-shadow:inset 0 0 0 2px #ff4d5e}
+body.tmrm .pool{box-shadow:0 0 0 2px #ff4d5e}
+.rmtip{position:fixed;z-index:51;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 14px;border-radius:10px;background:#ff4d5e;color:#fff;font:800 14px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;pointer-events:none;display:none}
+body.tmrm .rmtip{display:block}
+@media(max-width:700px){#v-tm:not([hidden]){display:flex;flex-direction:column}#v-tm .squad{display:contents}#v-tm .sum{margin-bottom:14px}#v-tm .hint{order:6}}
+/*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
+#palpop{position:absolute;z-index:90;background:#0c1022;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 12px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+#palpop .pt{font:800 12px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--soft);margin:0 0 8px}
+#palpop .pg{display:grid;grid-template-columns:repeat(4,36px);gap:8px}
+#palpop .pc{width:36px;height:36px;border-radius:9px;border:2px solid rgba(255,255,255,.18);cursor:pointer;padding:0}
+#palpop .pc:hover,#palpop .pc:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#palpop .pc.on{border:3px solid #06122e;box-shadow:0 0 0 2px #fff}
+/*unrel*/.tile .unrel{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#5fe6ff;color:#06122e;font:900 12px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;box-shadow:0 0 0 2px #06122e;pointer-events:none;z-index:2}
+</style>
+<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}
+/*tmside*/
+@media(min-width:1280px){
+#v-tm:not([hidden]){display:grid;grid-template-columns:260px minmax(0,1fr) 460px;grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"n n p" "b b p" "m m p" "s f p" "h h p";column-gap:0;align-items:start}
+#v-tm .tmodes{grid-area:m}
+#v-tm.multi .form{grid-area:auto;grid-row:4;grid-column:1 / 3;border-left:2px solid var(--line);border-radius:14px}
+#v-tm .squad{display:contents}
+#v-tm .tname{grid-area:n}#v-tm .bar{grid-area:b}#v-tm .sum{grid-area:s}#v-tm .form{grid-area:f}#v-tm .hint{grid-area:h;margin-right:20px}
+#v-tm .pool{grid-area:p;margin:0 0 0 20px;position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+#v-tm .pool .ph2 .search{flex:1 1 100%;max-width:none}
+#v-tm .poolbox{flex:1;overflow-y:auto;--t:76px;justify-content:flex-start}
+#v-tm .sum,#v-tm .form{margin-top:14px;align-self:stretch}
+#v-tm .sum{align-items:stretch;border-right:1.5px solid var(--line);border-radius:14px 0 0 14px;flex-direction:column;flex-wrap:nowrap;gap:22px;padding:18px 18px 20px;min-width:0}
+#v-tm .form{border-left:0;border-radius:0 14px 14px 0}
+#v-tm .tbo{min-width:0}
+#v-tm .sum .big{flex-direction:column;gap:2px}
+#v-tm .sum .big b{font-size:32px;line-height:1.1;overflow-wrap:anywhere}
+#v-tm .tp{flex-direction:column;gap:8px}
+#v-tm .tp span{width:100%;box-sizing:border-box;height:42px;font-size:14px;padding:0 14px}
+#v-tm .tp span b{margin-left:auto;font-size:17px}
+}
+</style>
+<style>/*icbtn*/@media(max-width:700px){:root{--s:min(96px,calc((100vw - 96px)/3))}#v-tm .lane{flex-wrap:nowrap;gap:6px}#v-tm .form{padding:12px 8px 14px}}
+#v-tl .tile{-webkit-touch-callout:none}
+.btn .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn .ic.av{width:22px;height:22px;border-radius:50%;stroke:none}
+.bar .btn{display:inline-flex;align-items:center;gap:7px;padding:0 12px;font-size:13.5px}.bar{gap:6px}
+@media(max-width:700px){header .sub{display:none}.bar{gap:4px}.bar .sp{display:none}.bar .btn{width:36px;height:38px;border-radius:9px;padding:0;justify-content:center}.bar .btn .bl{display:none}.bar .btn .ic{width:20px;height:20px}.bar .btn .ic.av{width:26px;height:26px}}
+.btn.mob{display:none}
+#delpop{position:absolute;z-index:90;display:flex;flex-direction:column;gap:6px;width:250px;padding:8px;background:#0c1022;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+#delpop button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:9px;border:1.5px solid var(--line);background:#161b2e;color:var(--ink);text-align:left;cursor:pointer}
+#delpop b{font:800 14px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}#delpop small{color:var(--soft);font-size:12px;line-height:1.35}
+@media(max-width:700px){.btn.mob{display:inline-flex}.btn.desk{display:none!important}.bar .btn:has(.keep){width:auto;padding:0 12px}.bar .btn .bl.keep{display:inline;font-size:13px}#v-tm .sum{display:none}}
+/*ftog*/.ftog{display:none}
+@media(max-width:700px){
+#v-tm .ph2 h2{display:none}#v-tm .ph2 .search{flex:1 1 0;min-width:0}
+.ftog{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 14px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;cursor:pointer;flex:none}
+.ftog svg{width:18px;height:18px}
+.ftog b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--cyan);color:#06122e;font:900 12px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}
+.ftog b:empty{display:none}
+.ftog .chev{width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px;transition:transform .15s}
+.ftog[aria-expanded=true] .chev{transform:rotate(225deg) translateY(-2px)}
+#tchips{display:none;flex-basis:100%}
+#tchips.open{display:flex}
+}
+</style>
+<style>/*tmulti*/
+.tmodes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;background:#0c1022}
+.seg button{border:0;background:none;color:var(--soft);font:800 13.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;padding:9px 14px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--cyan);color:#06122e}
+.tog{display:inline-flex;align-items:center;gap:9px;border:0;background:none;color:var(--ink);font:700 13.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;cursor:pointer;padding:6px 2px}
+.tog .sw{position:relative;width:40px;height:22px;border-radius:11px;background:#2a3558;transition:background .15s;flex:none}
+.tog .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.tog[aria-pressed=true] .sw{background:var(--lime)}.tog[aria-pressed=true] .sw::after{left:21px}
+#v-tm.multi .mteam+.mteam{margin-top:16px;padding-top:14px;border-top:1px solid rgba(42,53,88,.8)}
+#v-tm.multi .lt{text-align:left;margin:0 0 10px 4px;color:var(--cyan);font:italic 900 15px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}
+#v-tm.multi .lane{flex-wrap:nowrap;justify-content:center}
+#v-tm.multi .slot .ph3{font:900 34px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;opacity:.4}
+@media(max-width:700px){#v-tm.multi{--s:min(96px,calc((100vw - 64px)/5))}#v-tm.multi .lane{gap:5px}#v-tm.multi .slot{border-width:2px;min-height:calc(var(--s) + 26px)}#v-tm.multi .slot .sm{display:none}#v-tm.multi .slot .sn{font-size:10px;padding:3px 2px 4px}#v-tm.multi .x{width:22px;height:22px;top:-8px;right:-7px;font-size:11px}#v-tm.multi .form{padding:12px 8px 14px}.seg button{padding:8px 11px;font-size:12.5px}.tog{font-size:12.5px}}
+</style>
+<style>/*zh*/html{font-synthesis-style:none}.sub,.lead,p{text-wrap:pretty}.nl a{letter-spacing:.02em}.bh h1 small,.dh h2 small{font:700 .42em Montserrat,sans-serif;color:var(--soft);letter-spacing:0;margin-left:8px}</style>
+<link rel="alternate" hreflang="en" href="https://tfew.guide/tier-maker/">
+<link rel="alternate" hreflang="zh-CN" href="https://tfew.guide/zh/tier-maker/">
+<link rel="alternate" hreflang="x-default" href="https://tfew.guide/tier-maker/">
+<link rel="canonical" href="https://tfew.guide/zh/tier-maker/">
+<script>/*apex*/if(location.hostname.indexOf("www.")===0)location.replace("https://tfew.guide"+location.pathname+location.search+location.hash)</script>
+<style>/*pagew*/.wrap,.site .in{max-width:1120px!important}.site .lf{display:none!important}.site .ls{display:inline!important}.site .nl{gap:2px}.site .nl a{padding:9px 10px}@media(min-width:1280px){#v-tm:not([hidden]){grid-template-columns:220px minmax(0,1fr) 380px!important}#v-tm{--s:118px}#v-tm.multi{--s:108px}#v-tm .poolbox{display:flex!important;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:flex-start}#v-tm .poolbox .tile{width:calc((100% - 24px) / 4);height:auto;aspect-ratio:1;flex:none}#v-tm .sum .big b{font-size:26px!important}}/*/pagew*/</style>
+<style>/*nav3*/.site .lgsw{box-sizing:border-box;height:40px;min-width:44px;padding:0 11px;border:1.5px solid #2a3558;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#eef3ff;text-decoration:none;font:800 13px Montserrat,PingFang SC,Microsoft YaHei,sans-serif;white-space:nowrap;flex:none}.site .lgsw:hover{border-color:#5fe6ff;color:#5fe6ff}.site .lgsw:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(min-width:601px) and (max-width:900px){.site .lgsw{padding:0 8px;min-width:40px}.site .nl a{padding:9px 4px!important}}.site .ls{display:none}@media(max-width:1180px){.site .lf{display:none}.site .ls{display:inline}.site .nl{gap:2px}.site .nl a{padding:9px 9px}}@media(min-width:601px) and (max-width:900px){.site .in{column-gap:12px}.site .nl a{font-size:12.5px;padding:9px 6px}.site .yt .lbl{display:none}}@media(max-width:600px){.site .in{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px 6px}.site .brand{flex-direction:row;align-items:center;gap:8px;flex:1 1 0;min-width:0}.site .cm{order:-1;gap:0;font-size:0;flex:none}.site .cm span{display:none}.site .cm img{width:26px;height:26px;margin:0}.site .bt1{font-size:17px}.site .yt{order:2;flex:none;height:34px;padding:0 10px}.site .nl{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow:visible;margin:0 -4px}.site .nl a{font-size:clamp(9.5px,2.85vw,12.5px);padding:7px 3px;border-radius:8px;flex:none}.site .lf{display:none}.site .ls{display:inline}}/*/nav3*/</style>
+<!--ads--><meta name="google-adsense-account" content="ca-pub-6483284745609256"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6483284745609256" crossorigin="anonymous"></script><!--/ads-->
+</head>
+<body>
+<nav class="site" aria-label="网站"><div class="in"><div class="brand"><a class="bt1" href="/zh/">变形金刚：<b>永恒之战</b></a><a class="cm" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><img src="/img/chronomirage.jpg" width="22" height="22" alt="">作者<span>ChronoMirage</span></a></div><div class="nl"><a href="/zh/" data-m="db"><span class="lf">角色库</span><span class="ls">角色库</span></a><a href="/zh/support-units/"><span class="lf">协战单元</span><span class="ls">协战</span></a><a href="/zh/tier-maker/#tiers" data-m="tl" aria-current="page">排行榜制作</a><a href="/zh/tier-maker/#team" data-m="tm">阵容搭配</a><a href="/articles/">攻略文章</a><a href="/zh/daily/"><span class="lf">每日清单</span><span class="ls">每日</span></a></div><a class="lgsw" href="/tier-maker/" hreflang="en" lang="en" title="English" aria-label="English" onclick="if(this.hash!==location.hash)this.hash=location.hash">EN</a><a class="yt" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#e62117"/></svg><span class="lbl">YouTube</span></a></div></nav>
+<div class="wrap">
+<header>
+<div>
+<h1 id="h1">强度<b>制作</b></h1>
+<p class="sub">给所有角色排名、搭配阵容，用分享码发给别人。角色详情：<a href="/zh/">角色库</a></p>
+</div>
+</header>
+<div class="banner" id="banner"><span id="btext"></span><button class="btn yel" id="bkeep">存为我的</button><button class="btn" id="bback">返回我的</button></div>
+
+<section id="v-tl">
+<input class="tname" id="title" maxlength="60" aria-label="排行榜标题" spellcheck="false">
+<div class="bar">
+<button class="btn pri" id="exp" title="存为图片" aria-label="存为图片"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></svg><span class="bl">存为图片</span></button>
+<button class="btn" id="share" title="分享码" aria-label="分享码"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="bl">分享码</span></button>
+<button class="btn" id="copy" title="复制文字" aria-label="复制文字"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="bl">复制文字</span></button>
+<button class="btn" id="undo" disabled title="撤销" aria-label="撤销"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="bl">撤销</span></button>
+<span class="sp"></span>
+<button class="btn" id="edit" aria-pressed="false" title="编辑等级" aria-label="编辑等级"><span class="bl keep">编辑等级</span></button>
+<button class="btn" id="preset" title="载入 ChronoMirage 排行" aria-label="载入 ChronoMirage 排行"><img class="ic av" src="/img/chronomirage.jpg" alt="" width="22" height="22"><span class="bl keep">载入 ChronoMirage 排行</span></button>
+<button class="btn mob" id="tdel" title="重置等级或清空角色" aria-label="重置等级或清空角色" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><button class="btn desk" id="rtiers" title="恢复为 SS、S、A、B、C、D 和默认颜色，角色位置不变。" aria-label="重置等级"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="bl">重置等级</span></button><button class="btn desk" id="clear" title="把所有角色放回角色区，等级保持不变。" aria-label="清空角色"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="bl">清空角色</span></button>
+</div>
+<div class="board" id="board"></div>
+<section class="pool">
+<div class="ph2"><h2>角色</h2><span class="ct" id="pct"></span><input class="search" id="q" type="search" placeholder="查找角色" aria-label="查找角色" autocomplete="off"></div>
+<div class="items poolbox" id="pool" data-zone="pool"></div>
+</section>
+<p class="hint">鼠标：拖动头像到任意位置，拖回“角色”区即取消排名。触屏：长按头像后拖到某个等级，或先点角色再点等级。键盘：选中角色后按<kbd>1</kbd>–<kbd>9</kbd>选择等级，<kbd>0</kbd>取消排名，<kbd>Esc</kbd>取消选择。</p>
+</section>
+
+<section id="v-tm" hidden>
+<input class="tname" id="tmname" maxlength="40" aria-label="阵容名称" spellcheck="false">
+<div class="bar">
+<button class="btn pri" id="texp" title="存为图片" aria-label="存为图片"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></svg><span class="bl">存为图片</span></button>
+<button class="btn" id="tshare" title="分享码" aria-label="分享码"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="bl">分享码</span></button>
+<button class="btn" id="tclear" title="清空" aria-label="清空"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="bl">清空阵容</span></button>
+</div>
+<div class="tmodes" id="tmodes"></div>
+<div class="squad">
+<div class="sum" id="sum"></div>
+<div class="form" id="form"></div>
+</div>
+<section class="pool">
+<div class="ph2"><h2>角色</h2><input class="search" id="tq" type="search" placeholder="查找角色" aria-label="查找要上阵的角色" autocomplete="off"><button type="button" class="ftog" id="tftog" aria-expanded="false" aria-controls="tchips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>筛选<b id="tfcount"></b><i class="chev" aria-hidden="true"></i></button><div class="chips" id="tchips"></div></div>
+<div class="items poolbox" id="tpool"></div>
+</section>
+<p class="hint" id="thint">站位编号和游戏一致：前排 2 · 1，后排 5 · 4 · 3。把角色拖到位置上，在位置之间拖动可互换，拖出阵容即移除。也可以点击：点角色会填入下一个空位，先点位置可以指定放哪里，连点两个位置互换，✕ 移除。</p>
+<div class="rmtip" id="rmtip">拖到这里移除</div>
+</section>
+
+<footer>制作：<a href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener">ChronoMirage</a>（YouTube）。你的排行榜和阵容保存在这个浏览器里。玩家自制网站，与 Hasbro 及游戏发行商无关。 <span class="fl"><a href="/zh/glossary/">效果词典</a> · <a href="/zh/about/">关于本站</a> · <a href="/zh/privacy/">隐私政策</a></span></footer>
+</div>
+<div class="mv" id="mv" role="region" aria-label="移动选中的角色"><div class="mvi" id="mvi"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<script id="bots" type="application/json">[{"id":"jetfire","name":"天火","tier":"SS","trait":"鼓舞","cls":"火力","rarity":"神话","en":"Jetfire"},{"id":"hook","name":"吊钩","tier":"SS","trait":"坚忍","cls":"支援","rarity":"传说","en":"Hook"},{"id":"blaster","name":"录音机","tier":"SS","trait":"无畏","cls":"支援","rarity":"神话","u":1,"en":"Blaster"},{"id":"kickback","name":"反冲","tier":"SS","trait":"无畏","cls":"火力","rarity":"神话","u":1,"en":"Kickback"},{"id":"optimus-prime","name":"擎天柱","tier":"SS","trait":"无畏","cls":"先锋","rarity":"神话","en":"Optimus Prime"},{"id":"hound","name":"探长","tier":"SS","trait":"坚忍","cls":"侦察","rarity":"神话","en":"Hound"},{"id":"skywarp","name":"闹翻天","tier":"SS","trait":"无畏","cls":"火力","rarity":"神话","en":"Skywarp"},{"id":"dead-end","name":"封锁","tier":"SS","trait":"无畏","cls":"强袭","rarity":"神话","en":"Dead End"},{"id":"grimlock","name":"钢锁","tier":"SS","trait":"鼓舞","cls":"先锋","rarity":"神话","en":"Grimlock"},{"id":"shockwave","name":"震荡波","tier":"S","trait":"鼓舞","cls":"支援","rarity":"神话","u":1,"en":"Shockwave"},{"id":"slag","name":"铁渣","tier":"S","trait":"热情","cls":"先锋","rarity":"神话","u":1,"en":"Slag"},{"id":"blitzwing","name":"闪电","tier":"S","trait":"热情","cls":"强袭","rarity":"神话","u":1,"en":"Blitzwing"},{"id":"arcee","name":"阿尔茜","tier":"S","trait":"机智","cls":"侦察","rarity":"神话","u":1,"en":"Arcee"},{"id":"bombshell","name":"炸弹","tier":"S","trait":"机智","cls":"支援","rarity":"神话","en":"Bombshell"},{"id":"soundwave","name":"声波","tier":"S","trait":"机智","cls":"强袭","rarity":"神话","en":"Soundwave"},{"id":"prowl","name":"警车","tier":"S","trait":"机智","cls":"支援","rarity":"神话","en":"Prowl"},{"id":"megatron","name":"威震天","tier":"S","trait":"坚忍","cls":"强袭","rarity":"神话","en":"Megatron"},{"id":"ratchet","name":"救护车","tier":"S","trait":"热情","cls":"支援","rarity":"神话","en":"Ratchet"},{"id":"bluestreak","name":"蓝霹雳","tier":"S","trait":"热情","cls":"火力","rarity":"神话","en":"Bluestreak"},{"id":"mirage","name":"幻影","tier":"S","trait":"无畏","cls":"侦察","rarity":"神话","en":"Mirage"},{"id":"wheeljack","name":"千斤顶","tier":"A","trait":"无畏","cls":"支援","rarity":"传说","en":"Wheeljack"},{"id":"thundercracker","name":"惊天雷","tier":"A","trait":"机智","cls":"火力","rarity":"传说","en":"Thundercracker"},{"id":"first-aid","name":"急救员","tier":"A","trait":"机智","cls":"支援","rarity":"传说","en":"First Aid"},{"id":"starscream","name":"红蜘蛛","tier":"A","trait":"机智","cls":"火力","rarity":"神话","en":"Starscream"},{"id":"ironhide","name":"铁皮","tier":"A","trait":"坚忍","cls":"先锋","rarity":"传说","en":"Ironhide"},{"id":"motormaster","name":"汽车大师","tier":"A","trait":"机智","cls":"先锋","rarity":"神话","en":"Motormaster"},{"id":"wildrider","name":"莽撞","tier":"A","trait":"无畏","cls":"火力","rarity":"传说","en":"Wildrider"},{"id":"jazz","name":"爵士","tier":"A","trait":"热情","cls":"支援","rarity":"史诗","en":"Jazz"},{"id":"bumblebee","name":"大黄蜂","tier":"A","trait":"热情","cls":"侦察","rarity":"传说","en":"Bumblebee"},{"id":"drag-strip","name":"抢劫","tier":"B","trait":"无畏","cls":"强袭","rarity":"传说","en":"Drag Strip"},{"id":"sludge","name":"淤泥","tier":"B","trait":"坚忍","cls":"支援","rarity":"神话","en":"Sludge"},{"id":"trailbreaker","name":"开路先锋","tier":"B","trait":"热情","cls":"先锋","rarity":"传说","en":"Trailbreaker"},{"id":"cliffjumper","name":"飞过山","tier":"B","trait":"机智","cls":"强袭","rarity":"传说","en":"Cliffjumper"},{"id":"swoop","name":"飞标","tier":"B","trait":"热情","cls":"侦察","rarity":"神话","en":"Swoop"},{"id":"snarl","name":"嚎叫","tier":"B","trait":"坚忍","cls":"火力","rarity":"神话","en":"Snarl"},{"id":"huffer","name":"鲁莽","tier":"B","trait":"机智","cls":"先锋","rarity":"史诗","en":"Huffer"},{"id":"shrapnel","name":"弹片","tier":"C","trait":"热情","cls":"火力","rarity":"传说","en":"Shrapnel"},{"id":"bonecrusher","name":"推土机","tier":"C","trait":"坚忍","cls":"火力","rarity":"传说","en":"Bonecrusher"},{"id":"long-haul","name":"拖斗","tier":"C","trait":"无畏","cls":"先锋","rarity":"史诗","en":"Long Haul"},{"id":"breakdown","name":"打击","tier":"C","trait":"热情","cls":"侦察","rarity":"神话","en":"Breakdown"},{"id":"mixmaster","name":"搅拌机","tier":"D","trait":"坚忍","cls":"强袭","rarity":"史诗","en":"Mixmaster"},{"id":"scavenger","name":"清扫机","tier":"D","trait":"坚忍","cls":"侦察","rarity":"史诗","en":"Scavenger"},{"id":"sunstreaker","name":"飞毛腿","tier":"D","trait":"无畏","cls":"侦察","rarity":"史诗","en":"Sunstreaker"},{"id":"scrapper","name":"铲土机","tier":"D","trait":"热情","cls":"强袭","rarity":"史诗","en":"Scrapper"},{"id":"sideswipe","name":"横炮","tier":"D","trait":"机智","cls":"侦察","rarity":"史诗","en":"Sideswipe"}]</script>
+<script id="av" type="application/json">{"jetfire":"/img/jetfire.webp?v=0136a2f1","grimlock":"/img/grimlock.webp?v=d798f70b","hook":"/img/hook.webp?v=a85dd83f","optimus-prime":"/img/optimus-prime.webp?v=a39e10a7","hound":"/img/hound.webp?v=ea6db735","prowl":"/img/prowl.webp?v=ba9bb62e","dead-end":"/img/dead-end.webp?v=14b16751","skywarp":"/img/skywarp.webp?v=898982c8","bluestreak":"/img/bluestreak.webp?v=2869a2e7","mirage":"/img/mirage.webp?v=dd29eb12","megatron":"/img/megatron.webp?v=526ff7ce","soundwave":"/img/soundwave.webp?v=65d38ab1","ratchet":"/img/ratchet.webp?v=9458025c","wheeljack":"/img/wheeljack.webp?v=071155ed","thundercracker":"/img/thundercracker.webp?v=7c695fa2","first-aid":"/img/first-aid.webp?v=4d4752ad","starscream":"/img/starscream.webp?v=4e65579b","ironhide":"/img/ironhide.webp?v=55a3721a","motormaster":"/img/motormaster.webp?v=9af32634","wildrider":"/img/wildrider.webp?v=663283fe","jazz":"/img/jazz.webp?v=06abd058","bumblebee":"/img/bumblebee.webp?v=1d0caf0d","drag-strip":"/img/drag-strip.webp?v=733b2199","sludge":"/img/sludge.webp?v=63377382","trailbreaker":"/img/trailbreaker.webp?v=82bb8997","cliffjumper":"/img/cliffjumper.webp?v=989a581b","swoop":"/img/swoop.webp?v=2bfcc15e","snarl":"/img/snarl.webp?v=1a3330b4","huffer":"/img/huffer.webp?v=2f6197c7","shrapnel":"/img/shrapnel.webp?v=7767c640","bonecrusher":"/img/bonecrusher.webp?v=415285f4","long-haul":"/img/long-haul.webp?v=15360218","breakdown":"/img/breakdown.webp?v=927a2bf3","mixmaster":"/img/mixmaster.webp?v=ad4e5a05","scavenger":"/img/scavenger.webp?v=420ca6f6","sunstreaker":"/img/sunstreaker.webp?v=05ac2703","scrapper":"/img/scrapper.webp?v=a50731e6","sideswipe":"/img/sideswipe.webp?v=0a665bff","bombshell":"/img/bombshell.webp?v=70e85f46","kickback":"/img/kickback.webp?v=07d1d252","blaster":"/img/blaster.webp?v=76fa2825","arcee":"/img/arcee.webp?v=d8d877d3","slag":"/img/slag.webp?v=09ddb22b","shockwave":"/img/shockwave.webp?v=ddedc407","blitzwing":"/img/blitzwing.webp?v=d36b64a3"}</script>
+<script>
+{
+const BOTS=JSON.parse(document.getElementById('bots').textContent);
+const AV=JSON.parse(document.getElementById('av').textContent);
+const BY={};for(const b of BOTS)BY[b.id]=b;
+/* ORDER is the share-code index: append new bots at the end, never reorder */
+const ORDER=["hook","grimlock","jetfire","optimus-prime","ratchet","prowl","dead-end","bluestreak","megatron","first-aid","thundercracker","hound","starscream","soundwave","skywarp","breakdown","snarl","jazz","ironhide","bumblebee","sludge","wheeljack","trailbreaker","swoop","huffer","motormaster","long-haul","mixmaster","scrapper","drag-strip","wildrider","bonecrusher","cliffjumper","shrapnel","sunstreaker","sideswipe","scavenger","mirage","bombshell","kickback","blaster","arcee","slag","shockwave","blitzwing"];
+const PAGE=location.origin+location.pathname;
+const RC={神话:'var(--myth)',传说:'var(--leg)',史诗:'var(--epic)'};
+const RCHEX={神话:'#ff4d5e',传说:'#ffc93d',史诗:'#b57bff'};
+const TRAITS=['无畏','坚忍','热情','机智','鼓舞'];
+const TRC={无畏:'#4da3ff',坚忍:'#c3cbe0',热情:'#ff9a3c',机智:'#4fd18b',鼓舞:'#ffe34d'};
+const CLASSES=['先锋','强袭','火力','侦察','支援'];
+const PAL=['#ff4d5e','#ff9a3c','#ffe34d','#b9ff3a','#5fe6ff','#4da3ff','#b57bff','#ff7ad9','#c3cbe0','#4fd18b','#2ee6c4','#ffc93d','#d9a066','#ff9fb2','#8f9bb8','#ffffff'];/* share codes store the index: append only */
+const PAL_ORDER=[0,1,11,2,3,9,10,4,5,6,7,13,12,15,8,14];/* order shown in the colour picker */
+const TIER_COL={SS:6,S:0,A:1,B:2,C:3,D:4};
+const K_TL='tew-tiermaker-v1',K_TM='tew-team-v1',K_MODE='tew-mode';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let uid=1;const nid=()=>'t'+Date.now().toString(36)+(uid++);
+function preset(fill){const L=['SS','S','A','B','C','D'];return{title:'我的永恒之战排行榜',names:true,tiers:L.map(l=>({id:nid(),label:l,color:PAL[TIER_COL[l]],items:fill?BOTS.filter(b=>b.tier===l).map(b=>b.id):[]}))}}
+function blankTeam(){return{name:'我的永恒之战阵容',slots:[null,null,null,null,null]}}
+function loadJSON(k){try{const r=ls.get(k);return r?JSON.parse(r):null}catch(e){return null}}
+let st=loadJSON(K_TL);if(!st||!Array.isArray(st.tiers))st=preset(false);
+for(const t of st.tiers)t.items=t.items.filter(id=>BY[id]);
+let team=loadJSON(K_TM);if(!team||!Array.isArray(team.slots)||team.slots.length!==5)team=blankTeam();
+team.slots=team.slots.map(id=>BY[id]?id:null);
+/* multiple teams: 2 or 3 rows of 5, slots[team*5+spot] */
+const K_TMS='tew-teams-v1',K_TMM='tew-tm-mode';
+function blankMulti(){return{name:'我的永恒之战阵容',n:3,dup:false,slots:Array(15).fill(null)}}
+function fixMulti(m){if(!m||!Array.isArray(m.slots))return blankMulti();const sl=m.slots.slice(0,15);while(sl.length<15)sl.push(null);return{name:typeof m.name==='string'?m.name:'我的永恒之战阵容',n:m.n===2?2:3,dup:!!m.dup,slots:sl.map(id=>BY[id]?id:null)}}
+let multi=fixMulti(loadJSON(K_TMS));
+let tmm=ls.get(K_TMM)==='single'?'single':'multi';
+const MT=()=>tmm==='multi',SL=()=>MT()?multi.slots:team.slots,NL=()=>MT()?multi.n*5:5,TMO=()=>MT()?multi:team;
+const DUP=()=>MT()&&multi.dup;
+/* where id already sits, as far as placing it at slot i goes (-1 = nowhere) */
+function findIn(id,i){const a=SL();if(DUP()){const t=Math.floor(i/5)*5;for(let k=t;k<t+5;k++)if(a[k]===id)return k;return -1}for(let k=0;k<NL();k++)if(a[k]===id)return k;return -1}
+function place(id,i){const a=SL(),at=findIn(id,i);if(at===i)return;if(at>-1){a[at]=a[i];a[i]=id}else a[i]=id}
+function legal(){const a=SL();if(DUP()){for(let t=0;t<multi.n;t++){const r=a.slice(t*5,t*5+5).filter(Boolean);if(new Set(r).size!==r.length)return false}return true}const r=a.slice(0,NL()).filter(Boolean);return new Set(r).size===r.length}
+function swapSlots(i,j){const a=SL();[a[i],a[j]]=[a[j],a[i]];if(!legal()){[a[i],a[j]]=[a[j],a[i]];toast("这支队伍里已经有这个角色了。");return false}return true}
+/* drop repeats that the current rules don't allow; returns how many were removed */
+function tidy(){const a=SL();let n=0;if(DUP()){for(let t=0;t<multi.n;t++){const seen=new Set();for(let k=t*5;k<t*5+5;k++){if(a[k]&&seen.has(a[k])){a[k]=null;n++}else if(a[k])seen.add(a[k])}}return n}const seen=new Set();for(let k=0;k<NL();k++){if(a[k]&&seen.has(a[k])){a[k]=null;n++}else if(a[k])seen.add(a[k])}return n}
+let mode=ls.get(K_MODE)==='tm'?'tm':'tl';
+let viewing=null; /* 'tl' or 'tm' while looking at a shared code */
+const undo=[];let sel=null,editing=false,q='',tq='',tf=null,selSlot=null;
+const save=()=>{if(viewing!=='tl')ls.set(K_TL,JSON.stringify(st))};
+const saveT=()=>{if(viewing!=='tm'){ls.set(K_TM,JSON.stringify(team));ls.set(K_TMS,JSON.stringify(multi));ls.set(K_TMM,tmm)}};
+const snap=()=>{undo.push(JSON.stringify(st));if(undo.length>60)undo.shift();document.getElementById('undo').disabled=false};
+const placed=()=>new Set(st.tiers.flatMap(t=>t.items));
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)}
+
+/* ---------- share codes: bytes -> base32 (0-9 a-v), only letters and digits so they work in a link ---------- */
+const A32='0123456789abcdefghijklmnopqrstuv';
+function b32(u){let out='',buf=0,bits=0;for(const x of u){buf=(buf<<8)|x;bits+=8;while(bits>=5){out+=A32[(buf>>(bits-5))&31];bits-=5}buf&=255}if(bits>0)out+=A32[(buf<<(5-bits))&31];return out}
+function unb32(s){const out=[];let buf=0,bits=0;for(const ch of s){const v=A32.indexOf(ch);if(v<0)throw 0;buf=(buf<<5)|v;bits+=5;if(bits>=8){out.push((buf>>(bits-8))&255);bits-=8}buf&=255}return out}
+const enc=new TextEncoder(),dec=new TextDecoder();
+function putStr(a,s,max){let str=String(s||'');let u=enc.encode(str);while(u.length>max){str=[...str].slice(0,-1).join('');u=enc.encode(str)}a.push(u.length,...u)}
+function getStr(r){const n=r.u[r.i++];const s=dec.decode(new Uint8Array(r.u.slice(r.i,r.i+n)));r.i+=n;if(r.i>r.u.length)throw 0;return s}
+function encTL(s){const a=[1,s.names?1:0];putStr(a,s.title,90);a.push(s.tiers.length);for(const t of s.tiers){putStr(a,t.label,30);a.push(Math.max(0,PAL.indexOf(t.color)));const ids=t.items.map(id=>ORDER.indexOf(id)).filter(i=>i>=0);a.push(ids.length,...ids)}return'tl-'+b32(a)}
+function encTM(){if(MT()){const a=[2];putStr(a,multi.name,90);a.push(multi.n,multi.dup?1:0);for(const id of multi.slots.slice(0,multi.n*5))a.push(id?ORDER.indexOf(id)+1:0);return'tm-'+b32(a)}const a=[1];putStr(a,team.name,90);for(const id of team.slots)a.push(id?ORDER.indexOf(id)+1:0);return'tm-'+b32(a)}
+function parseCode(raw){
+  const m=String(raw||'').trim().toLowerCase().match(/(tl|tm)-([0-9a-v]+)/);if(!m)return null;
+  try{const r={u:unb32(m[2]),i:0};const ver=r.u[r.i++];if(ver!==1&&!(m[1]==='tm'&&ver===2))return null;
+    if(ver===2){const name=getStr(r);const n=r.u[r.i++]===2?2:3,dup=!!r.u[r.i++];const slots=Array(15).fill(null);for(let k=0;k<n*5;k++){const v=r.u[r.i++];const id=v?ORDER[v-1]:null;slots[k]=id&&BY[id]?id:null}if(r.i>r.u.length)return null;return{kind:'tm',data:{multi:{name,n,dup,slots}}}}
+    if(m[1]==='tl'){const names=!!r.u[r.i++];const title=getStr(r);const n=r.u[r.i++];if(!(n>=1&&n<=20))return null;const tiers=[];const seen=new Set();
+      for(let k=0;k<n;k++){const label=getStr(r);const color=PAL[r.u[r.i++]]||PAL[k%PAL.length];const c=r.u[r.i++];const items=[];for(let j=0;j<c;j++){const id=ORDER[r.u[r.i++]];if(id&&BY[id]&&!seen.has(id)){seen.add(id);items.push(id)}}if(r.i>r.u.length)return null;tiers.push({id:nid(),label,color,items})}
+      return{kind:'tl',data:{title,names,tiers}}}
+    const name=getStr(r);const slots=[];for(let k=0;k<5;k++){const v=r.u[r.i++];const id=v?ORDER[v-1]:null;slots.push(id&&BY[id]&&!slots.includes(id)?id:null)}if(r.i>r.u.length)return null;return{kind:'tm',data:{name,slots}}
+  }catch(e){return null}
+}
+function openShared(p,fromLink){
+  if(p.kind==='tl'){st=p.data;viewing='tl';mode='tl';undo.length=0;document.getElementById('undo').disabled=true}
+  else{if(p.data.multi){multi=p.data.multi;tmm='multi';tidy()}else{team=p.data;tmm='single'}viewing='tm';mode='tm'}
+  sel=null;selSlot=null;renderAll();
+  if(!fromLink)toast('已载入分享的'+(p.kind==='tl'?'排行榜':'阵容')+'。');
+}
+function leaveShared(keep){
+  const k=viewing;viewing=null;
+  if(keep){if(k==='tl')save();else saveT();toast('已存为你自己的。')}
+  else{if(k==='tl'){st=loadJSON(K_TL)||preset(false);undo.length=0;document.getElementById('undo').disabled=true}else{team=loadJSON(K_TM)||blankTeam();multi=fixMulti(loadJSON(K_TMS));tmm=ls.get(K_TMM)==='single'?'single':'multi'}}
+  try{if(/^#(tl|tm)-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  renderAll();
+}
+document.getElementById('bkeep').addEventListener('click',()=>leaveShared(true));
+document.getElementById('bback').addEventListener('click',()=>leaveShared(false));
+function shareModal(kind){
+  const code=kind==='tl'?encTL(st):encTM(),link=PAGE+'#'+code;
+  openModal(`<h3>分享你的${kind==='tl'?'排行榜':'阵容'}</h3><p>把分享码或链接发给别人。对方打开链接，或在这里粘贴分享码，就能看到你做的内容。</p><textarea class="code" id="mcode" readonly>${esc(code)}</textarea><div class="mrow"><button class="btn pri" id="ccode">复制分享码</button><button class="btn" id="clink">复制链接</button></div><h4>打开别人的分享码</h4><textarea class="code" id="incode" placeholder="在这里粘贴分享码或链接" spellcheck="false"></textarea><div class="err" id="inerr"></div><div class="mrow"><button class="btn yel" id="load">打开</button><button class="btn" data-close>关闭</button></div>`);
+  const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){const ta=document.getElementById('mcode');ta.value=t;ta.focus();ta.select();toast('已选中，按 Ctrl+C 或 Cmd+C 复制。')}};
+  document.getElementById('ccode').onclick=()=>cp(code,'分享码已复制。');
+  document.getElementById('clink').onclick=()=>cp(link,'链接已复制。');
+  document.getElementById('load').onclick=()=>{const p=parseCode(document.getElementById('incode').value);if(!p){document.getElementById('inerr').textContent='分享码不正确，请粘贴完整的分享码或链接。';return}closeModal();openShared(p,false)};
+}
+document.getElementById('share').addEventListener('click',()=>shareModal('tl'));
+document.getElementById('tshare').addEventListener('click',()=>shareModal('tm'));
+
+/* ---------- tabs + banner ---------- */
+function renderAll(){
+  document.getElementById('v-tl').hidden=mode!=='tl';document.getElementById('v-tm').hidden=mode!=='tm';
+  document.getElementById('h1').innerHTML=mode==='tm'?'阵容<b>搭配</b>':'排行榜<b>制作</b>';document.title=(mode==='tm'?'阵容搭配':'排行榜制作')+' | 变形金刚：永恒之战 | ChronoMirage';
+  const bn=document.getElementById('banner');bn.classList.toggle('on',!!viewing&&viewing===mode);
+  document.getElementById('btext').textContent=viewing==='tl'?'你正在查看别人分享的排行榜。在你保存它之前，你自己的排行榜不会受影响。':'你正在查看别人分享的阵容。在你保存它之前，你自己的阵容不会受影响。';
+  document.querySelectorAll('.nl a[data-m]').forEach(a=>a.setAttribute('aria-current',a.dataset.m===mode?'page':'false'));
+  if(mode==='tl')render();else renderTeam();
+}
+
+/* ---------- tier list ---------- */
+function tileHTML(id,extra){const b=BY[id],a=AV[id];return`<button class="tile${sel===id?' sel':''}${extra||''}" data-id="${id}" style="--rc:${RC[b.rarity]}" aria-label="${esc(b.name)}, ${b.rarity}" title="${esc(b.name)}">${a?`<img src="${a}" alt="" draggable="false">`:`<span class="tx">${esc(b.name)}</span>`}<span class="nm">${esc(b.name)}</span>${b.u?'<span class="unrel" title="未上线：仅测试服">?</span>':''}</button>`}
+function labSize(l){const n=[...l].length;return n<=2?'':n<=4?'font-size:26px':n<=7?'font-size:18px':'font-size:14px'}
+function render(){
+  document.body.classList.remove('nonames');document.body.classList.toggle('editing',editing);document.body.classList.toggle('sel-on',!!sel);
+  const ti=document.getElementById('title');if(document.activeElement!==ti)ti.value=st.title;
+  document.getElementById('edit').setAttribute('aria-pressed',editing);
+  document.getElementById('board').innerHTML=st.tiers.map((t,i)=>`<div class="row" data-tier="${t.id}"><div class="lab" style="background:${t.color}"><input id="lab-${t.id}" data-tier="${t.id}" value="${esc(t.label)}" maxlength="14" aria-label="第 ${i+1} 个等级的名称" style="${labSize(t.label)}" spellcheck="false"></div><div class="items" data-zone="${t.id}">${t.items.map(id=>tileHTML(id)).join('')}</div><div class="ctl"><button class="ib" data-act="color" data-tier="${t.id}" aria-label="更改颜色"><span class="sw" style="background:${t.color}"></span></button><button class="ib" data-act="up" data-tier="${t.id}" aria-label="上移" ${i===0?'disabled':''}>▲</button><button class="ib" data-act="down" data-tier="${t.id}" aria-label="下移" ${i===st.tiers.length-1?'disabled':''}>▼</button><button class="ib" data-act="del" data-tier="${t.id}" aria-label="删除等级">✕</button></div></div>`).join('')+(editing?`<div class="row" style="grid-template-columns:1fr;min-height:0"><button class="btn" data-act="add" style="margin:8px;justify-self:start">+ 添加等级</button></div>`:'');
+  const P=placed(),pool=BOTS.filter(b=>!P.has(b.id)),qq=q.trim().toLowerCase(),vis=pool.filter(b=>!qq||(b.name+" "+b.en).toLowerCase().includes(qq));
+  document.getElementById('pool').innerHTML=vis.length?vis.map(b=>tileHTML(b.id)).join(''):`<div class="empty">${pool.length?'没有匹配的角色。':'所有角色都已排名。拖回这里可取消排名。'}</div>`;
+  document.getElementById('pct').textContent=`未排名 ${pool.length} / ${BOTS.length}`;
+  renderMove();
+}
+function renderMove(){
+  const mv=document.getElementById('mv'),box=document.getElementById('mvi');
+  if(!sel||mode!=='tl'){mv.classList.remove('on');return}
+  const b=BY[sel];mv.classList.add('on');
+  box.innerHTML=`<span class="who" style="--rc:${RC[b.rarity]}">${AV[sel]?`<img src="${AV[sel]}" alt="">`:''}把${esc(b.name)}移到</span>${st.tiers.map((t,i)=>`<button class="tb" data-to="${t.id}" style="background:${t.color}">${esc(t.label)||i+1}</button>`).join('')}<button class="btn" data-to="pool">取消排名</button><button class="btn" data-to="cancel">取消</button>`;
+}
+function move(id,zone,idx){
+  snap();for(const t of st.tiers){const k=t.items.indexOf(id);if(k>-1)t.items.splice(k,1)}
+  if(zone!=='pool'){const t=st.tiers.find(t=>t.id===zone);if(t){if(idx==null||idx<0||idx>t.items.length)t.items.push(id);else t.items.splice(idx,0,id)}}
+  save();render();
+}
+
+/* colour picker for a tier */
+function closePal(){const p=document.getElementById('palpop');if(p)p.remove();document.removeEventListener('pointerdown',palOut,true);document.removeEventListener('keydown',palKey,true)}
+function palOut(e){if(!e.target.closest('#palpop')&&!e.target.closest('[data-act="color"]'))closePal()}
+function palKey(e){if(e.key==='Escape'){e.stopPropagation();closePal()}}
+function openPal(btn){
+  const was=document.getElementById('palpop');const same=was&&was.dataset.tier===btn.dataset.tier;closePal();if(same)return;
+  const t=st.tiers.find(t=>t.id===btn.dataset.tier);if(!t)return;
+  const p=document.createElement('div');p.id='palpop';p.dataset.tier=t.id;p.setAttribute('role','dialog');p.setAttribute('aria-label','等级颜色');
+  p.innerHTML='<div class="pt">等级颜色</div><div class="pg">'+PAL_ORDER.map(k=>`<button type="button" class="pc${PAL[k]===t.color?' on':''}" data-c="${k}" style="background:${PAL[k]}" aria-label="颜色 ${k+1}"></button>`).join('')+'</div>';
+  document.body.appendChild(p);
+  const r=btn.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+  let x=r.right-w,y=r.bottom+8;if(x<8)x=8;if(x+w>innerWidth-8)x=innerWidth-8-w;if(y+h>innerHeight-8)y=Math.max(8,r.top-8-h);
+  p.style.left=(x+scrollX)+'px';p.style.top=(y+scrollY)+'px';
+  p.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const col=PAL[+c.dataset.c];if(col!==t.color){snap();t.color=col;save();render()}closePal()});
+  document.addEventListener('pointerdown',palOut,true);document.addEventListener('keydown',palKey,true);
+  const on=p.querySelector('.on')||p.querySelector('.pc');on.focus({preventScroll:true});
+}
+let justDragged=false;
+document.getElementById('v-tl').addEventListener('click',e=>{
+  if(justDragged){justDragged=false;return}
+  const tile=e.target.closest('.tile');if(tile){sel=sel===tile.dataset.id?null:tile.dataset.id;render();return}
+  const zone=e.target.closest('[data-zone]');if(zone&&sel){const id=sel;sel=null;move(id,zone.dataset.zone,null);return}
+  const act=e.target.closest('[data-act]');
+  if(act&&act.dataset.act==='color'){openPal(act);return}
+  if(act){const a=act.dataset.act,i=st.tiers.findIndex(t=>t.id===act.dataset.tier);snap();
+    if(a==='add')st.tiers.push({id:nid(),label:String.fromCharCode(65+Math.min(st.tiers.length,25)),color:PAL[st.tiers.length%PAL.length],items:[]});
+    if(a==='up'&&i>0)[st.tiers[i-1],st.tiers[i]]=[st.tiers[i],st.tiers[i-1]];
+    if(a==='down'&&i<st.tiers.length-1)[st.tiers[i+1],st.tiers[i]]=[st.tiers[i],st.tiers[i+1]];
+    if(a==='del'){if(st.tiers.length<=1){undo.pop();toast('至少保留一个等级。');return}st.tiers.splice(i,1)}
+    save();render()}
+});
+document.getElementById('mv').addEventListener('click',e=>{const to=e.target.closest('[data-to]');if(!to)return;const v=to.dataset.to,id=sel;sel=null;if(v==='cancel'){render();return}move(id,v,null)});
+document.getElementById('board').addEventListener('input',e=>{const inp=e.target.closest('.lab input');if(!inp)return;const t=st.tiers.find(t=>t.id===inp.dataset.tier);t.label=inp.value;inp.style.cssText=labSize(inp.value);save()});
+document.getElementById('board').addEventListener('change',e=>{if(e.target.closest('.lab input'))renderMove()});
+document.getElementById('title').addEventListener('input',e=>{st.title=e.target.value;save()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
+document.getElementById('edit').addEventListener('click',()=>{editing=!editing;render()});
+document.getElementById('undo').addEventListener('click',doUndo);
+function doUndo(){if(!undo.length)return;st=JSON.parse(undo.pop());sel=null;save();render();document.getElementById('undo').disabled=!undo.length}
+document.getElementById('preset').addEventListener('click',()=>{snap();const n=st.names;st=preset(true);st.names=n;sel=null;save();render();toast('已载入 ChronoMirage 排行榜，可撤销。')});
+document.getElementById('clear').addEventListener('click',()=>{if(!st.tiers.some(t=>t.items.length)){toast('榜上没有角色。');return}snap();st.tiers.forEach(t=>t.items=[]);sel=null;save();render();toast('所有角色已放回角色区，可撤销。')});
+/* phones: one trash button for Reset tiers / Clear bots */
+document.getElementById('tdel').addEventListener('click',e=>{e.stopPropagation();const old=document.getElementById('delpop');if(old){old.remove();return}
+  const b=e.currentTarget,r=b.getBoundingClientRect(),m=document.createElement('div');m.id='delpop';m.setAttribute('role','menu');
+  m.innerHTML='<button type="button" role="menuitem" data-a="rtiers"><b>重置等级</b><small>恢复 SS–D 和默认颜色，角色不变。</small></button><button type="button" role="menuitem" data-a="clear"><b>清空角色</b><small>所有角色放回角色区，等级不变。</small></button>';
+  document.body.appendChild(m);const w=m.offsetWidth;m.style.left=Math.max(8,Math.min(innerWidth-8-w,r.right-w))+scrollX+'px';m.style.top=r.bottom+6+scrollY+'px';
+  m.addEventListener('click',ev=>{const x=ev.target.closest('[data-a]');if(!x)return;m.remove();document.getElementById(x.dataset.a).click()});
+  setTimeout(()=>document.addEventListener('click',function off(ev){if(!ev.target.closest('#delpop')){const p=document.getElementById('delpop');if(p)p.remove();document.removeEventListener('click',off)}}),0)});
+document.getElementById('rtiers').addEventListener('click',()=>{snap();const s=preset(false);s.title=st.title;s.names=st.names;const left=[];st.tiers.forEach((t,i)=>{const m=s.tiers.find(d=>d.label.toUpperCase()===String(t.label).trim().toUpperCase());(m?m.items:left).push(...t.items)});/* tiers whose name isn't SS..D: their bots go back to the pool */st=s;sel=null;save();render();toast(left.length?'等级已重置。改名或新增等级里的角色已放回角色区，可撤销。':'已恢复为 SS、S、A、B、C、D，可撤销。')});
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
+  if(mode!=='tl')return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('input')){e.preventDefault();doUndo();return}
+  if(!sel||e.target.closest('input'))return;
+  if(e.key==='Escape'){sel=null;render();return}
+  if(e.key==='0'||e.key==='Backspace'||e.key==='Delete'){const id=sel;sel=null;move(id,'pool',null);return}
+  const n=parseInt(e.key,10);if(n>=1&&n<=st.tiers.length){const id=sel;sel=null;move(id,st.tiers[n-1].id,null);setTimeout(()=>document.querySelector(`#v-tl .tile[data-id="${id}"]`)?.focus(),0)}
+});
+let dr=null,ph=null,ghost=null,lastOver=null;
+document.getElementById('v-tl').addEventListener('pointerdown',e=>{const tile=e.target.closest('.tile');if(!tile||e.pointerType==='touch'||e.button!==0)return;dr={id:tile.dataset.id,el:tile,x:e.clientX,y:e.clientY,on:false,zone:null,idx:null}});
+function slot(zone,x,y){const ts=[...zone.querySelectorAll('.tile:not(.dragging)')];for(let i=0;i<ts.length;i++){const r=ts[i].getBoundingClientRect();if(y<r.top||(y<=r.bottom&&x<r.left+r.width/2))return{i,before:ts[i]}}return{i:ts.length,before:null}}
+function drBegin(){dr.on=true;sel=null;document.getElementById('mv').classList.remove('on');document.querySelectorAll('.tile.sel').forEach(t=>t.classList.remove('sel'));
+    const r=dr.el.getBoundingClientRect();dr.ox=dr.touch?r.width/2:dr.x-r.left;dr.oy=dr.touch?r.height/2:dr.y-r.top;ghost=dr.el.cloneNode(true);ghost.classList.add('ghost');ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';document.body.appendChild(ghost);dr.el.classList.add('dragging');ph=document.createElement('div');ph.className='ph'}
+function drMove(x,y){
+  dr.cx=x;dr.cy=y;
+  ghost.style.transform=`translate(${x-dr.ox}px,${y-dr.oy}px) rotate(-3deg)`;
+  const under=document.elementFromPoint(x,y),zone=under&&under.closest('#v-tl [data-zone]');
+  if(lastOver&&lastOver!==zone)lastOver.classList.remove('over');
+  if(!zone){ph.remove();dr.zone=null;lastOver=null;return}
+  zone.classList.add('over');lastOver=zone;dr.zone=zone.dataset.zone;
+  if(dr.zone==='pool'){ph.remove();dr.idx=null;return}
+  const s=slot(zone,x,y);dr.idx=s.i;if(s.before)zone.insertBefore(ph,s.before);else zone.appendChild(ph);
+}
+window.addEventListener('pointermove',e=>{
+  if(!dr||dr.touch)return;
+  if(!dr.on){if(Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<6)return;drBegin()}
+  drMove(e.clientX,e.clientY);
+});
+/* touch: hold a portrait for a moment, then drag it */
+let tl=null;
+function tlScroll(){if(!tl||!tl.live||!dr)return;tl.raf=0;const E=70,y=dr.cy,v=y<E?-(E-y)/3:y>innerHeight-E?(y-(innerHeight-E))/3:0;if(v){scrollBy(0,v);drMove(dr.cx,dr.cy);tl.raf=requestAnimationFrame(tlScroll)}}
+document.getElementById('v-tl').addEventListener('touchstart',e=>{if(e.touches.length!==1||editing)return;const tile=e.target.closest('.tile');if(!tile)return;const t=e.touches[0];
+  tl={x:t.clientX,y:t.clientY,timer:setTimeout(()=>{if(!tl)return;dr={id:tile.dataset.id,el:tile,x:tl.x,y:tl.y,on:false,zone:null,idx:null,touch:true};drBegin();drMove(tl.x,tl.y);tl.live=true;if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}},220)}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!tl)return;const t=e.touches[0];
+  if(!tl.live){if(Math.hypot(t.clientX-tl.x,t.clientY-tl.y)>8){clearTimeout(tl.timer);tl=null}else{tl.x=t.clientX;tl.y=t.clientY}return}
+  e.preventDefault();drMove(t.clientX,t.clientY);if(!tl.raf)tl.raf=requestAnimationFrame(tlScroll)},{passive:false});
+document.addEventListener('touchend',e=>{if(!tl)return;clearTimeout(tl.timer);if(tl.live){e.preventDefault();endDrag(true);justDragged=true;setTimeout(()=>justDragged=false,150)}tl=null},{passive:false});
+document.addEventListener('touchcancel',()=>{if(!tl)return;clearTimeout(tl.timer);if(tl.live)endDrag(false);tl=null});
+document.getElementById('v-tl').addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
+function endDrag(ok){if(!dr)return;const d=dr;dr=null;if(!d.on)return;justDragged=true;setTimeout(()=>justDragged=false,50);ghost&&ghost.remove();ph&&ph.remove();lastOver&&lastOver.classList.remove('over');lastOver=null;d.el.classList.remove('dragging');if(ok&&d.zone)move(d.id,d.zone,d.idx)}
+window.addEventListener('pointerup',()=>{if(dr&&dr.touch)return;endDrag(true)});
+window.addEventListener('pointercancel',()=>{if(dr&&dr.touch)return;endDrag(false)});
+function asText(){return st.title+'\n'+st.tiers.map(t=>`${t.label||'?'}: ${t.items.map(id=>BY[id].name).join('、')||'-'}`).join('\n')+'\n\n打开：'+PAGE+'#'+encTL(st)}
+document.getElementById('copy').addEventListener('click',async()=>{const t=asText();try{await navigator.clipboard.writeText(t);toast('排行榜已复制为文字，并附上链接。')}catch(e){openModal(`<h3>复制你的排行榜</h3><textarea id="ta" readonly style="height:220px">${esc(t)}</textarea><div class="mrow"><button class="btn" data-close>关闭</button></div>`);document.getElementById('ta').select()}});
+
+/* ---------- team builder ---------- */
+function traitBonus(ids){
+  const list=ids.map(id=>BY[id].trait),n=list.length;if(n<3)return null;
+  const base={};for(const t of list)if(t!=='鼓舞')base[t]=(base[t]||0)+1;
+  const insp=list.filter(t=>t==='鼓舞').length;let best=null;
+  const evalc=c=>{const a=Object.values(c).filter(v=>v>0).sort((x,y)=>y-x);let r=null;
+    if(n===5&&a[0]===5)r={a:25,h:25,name:'5 个相同性格'};
+    else if(n===5&&a.length===5)r={a:20,h:20,name:'5 个不同性格'};
+    else if(a[0]>=4)r={a:15,h:20,name:'4 个相同性格'};
+    else if(a[0]===3&&a[1]===2)r={a:15,h:15,name:'3 个相同性格 + 另外 2 个相同性格'};
+    else if(a[0]>=3)r={a:10,h:10,name:'3 个相同性格'};
+    if(r&&(!best||r.a>best.a||(r.a===best.a&&r.h>best.h)))best=r};
+  const rec=(k,c)=>{if(k===insp){evalc(c);return}for(const t of TRAITS){const d={...c};d[t]=(d[t]||0)+1;rec(k+1,d)}};
+  rec(0,base);return best;
+}
+function renderTeam(){
+  const nm=document.getElementById('tmname');if(document.activeElement!==nm)nm.value=TMO().name;
+  const M=MT(),A=SL(),vtmEl=document.getElementById('v-tm');vtmEl.classList.toggle('multi',M);document.querySelector('#tclear .bl').textContent='清空阵容';
+  document.getElementById('tmodes').innerHTML=`<div class="seg" role="group" aria-label="阵容搭配模式"><button type="button" data-tmm="single" aria-pressed="${!M}">单支队伍</button><button type="button" data-tmm="multi" aria-pressed="${M}">多支队伍</button></div>`+(M?`<div class="seg" role="group" aria-label="队伍数量"><button type="button" data-tn="2" aria-pressed="${multi.n===2}">2 支队伍</button><button type="button" data-tn="3" aria-pressed="${multi.n===3}">3 支队伍</button></div><button type="button" class="tog" data-dup aria-pressed="${multi.dup}"><span class="sw" aria-hidden="true"></span>允许同一角色出现在多支队伍</button>`:'');
+  document.getElementById('thint').innerHTML=M?(multi.dup?'同一角色可以出现在多支队伍，但每队只能有一个。':'每个角色只能在一支队伍里。')+'把角色拖到位置上，在位置之间拖动可互换，拖出队伍即移除。也可以点击：点角色会填入下一个空位，先点位置可以指定放哪里，连点两个位置互换，✕ 移除。':'站位编号和游戏一致：前排 2 · 1，后排 5 · 4 · 3。把角色拖到位置上，在位置之间拖动可互换，拖出阵容即移除。也可以点击：点角色会填入下一个空位，先点位置可以指定放哪里，连点两个位置互换，✕ 移除。';
+  if(M){const slotM=i=>{const id=A[i],t=Math.floor(i/5)+1,lab=`队伍 ${t}，位置 ${i%5+1}`;
+      if(!id)return`<button class="slot${selSlot===i?' sel':''}" data-slot="${i}" aria-label="${lab}，空"><span class="ph3">+</span><span class="sn">&nbsp;</span><span class="sm">&nbsp;</span></button>`;
+      const b=BY[id];return`<div style="position:relative"><button class="slot full${selSlot===i?' sel':''}" data-slot="${i}" style="--rc:${RC[b.rarity]}" aria-label="${lab}: ${esc(b.name)}">${AV[id]?`<img src="${AV[id]}" alt="" draggable="false">`:''}<span class="sn">${esc(b.name)}</span><span class="sm"><i class="dot" style="background:${TRC[b.trait]}"></i>${b.trait}</span></button><button class="x" data-rm="${i}" aria-label="移除${esc(b.name)}">✕</button></div>`};
+    let h='';for(let t=0;t<multi.n;t++)h+=`<div class="mteam"><p class="lt">队伍 ${t+1}</p><div class="lane">${[0,1,2,3,4].map(k=>slotM(t*5+k)).join('')}</div></div>`;
+    document.getElementById('form').innerHTML=h;document.getElementById('sum').hidden=true;
+    const used=new Set(multi.dup?[]:A.slice(0,NL()).filter(Boolean));
+    const qq=tq.trim().toLowerCase(),vis=BOTS.filter(b=>(!tf||b.trait===tf)&&(!qq||(b.name+" "+b.en).toLowerCase().includes(qq)));
+    document.getElementById('tpool').innerHTML=vis.length?vis.map(b=>tileHTML(b.id,used.has(b.id)?' used':'')).join(''):'<div class="empty">没有匹配的角色。</div>';
+    document.getElementById('tfcount').textContent=tf?'1':'';document.getElementById('tchips').innerHTML=['全部',...TRAITS].map(t=>`<button class="chip" data-tf="${t}" aria-pressed="${(t==='全部'&&!tf)||tf===t}">${t!=='全部'?`<i class="dot" style="background:${TRC[t]}"></i>`:''}${t}</button>`).join('');
+    return}
+  document.getElementById('sum').hidden=false;
+  const slotHTML=i=>{const id=team.slots[i],lab=`${i+1} 号位（${i<2?'前排':'后排'}）`;
+    if(!id)return`<button class="slot${selSlot===i?' sel':''}" data-slot="${i}" aria-label="${lab}，空"><span class="ph3">${i+1}</span><span class="sn" style="color:var(--soft)">${i<2?'前排':'后排'}</span><span class="sm">&nbsp;</span></button>`;
+    const b=BY[id];return`<div style="position:relative"><button class="slot full${selSlot===i?' sel':''}" data-slot="${i}" style="--rc:${RC[b.rarity]}" aria-label="${lab}: ${esc(b.name)}"><span class="pn">${i+1}</span>${AV[id]?`<img src="${AV[id]}" alt="" draggable="false">`:''}<span class="sn">${esc(b.name)}</span><span class="sm"><i class="dot" style="background:${TRC[b.trait]}"></i>${b.trait}</span></button><button class="x" data-rm="${i}" aria-label="移除${esc(b.name)}">✕</button></div>`};
+  document.getElementById('form').innerHTML=`<p class="lt">前排</p><div class="lane">${[1,0].map(slotHTML).join('')}</div><p class="lt" style="margin-top:14px">后排</p><div class="lane">${[4,3,2].map(slotHTML).join('')}</div>`;
+  const ids=team.slots.filter(Boolean),bonus=traitBonus(ids);
+  const cnt=(key,vals)=>vals.map(v=>[v,ids.filter(id=>BY[id][key]===v).length]);
+  document.getElementById('sum').innerHTML=`<div class="tbo"><p class="sumh">性格加成</p>${bonus?`<div class="big"><b>攻击 +${bonus.a}%</b><b>生命 +${bonus.h}%</b></div><span class="note">${bonus.name}${ids.some(id=>BY[id].trait==='鼓舞')?' · 鼓舞已按对本队最有利的性格计算':''}</span>`:`<div class="big"><b style="color:var(--soft)">暂无加成</b></div><span class="note">${ids.length<3?'至少放入 3 个角色。':'需要 3 个相同性格，或 5 个不同性格。'}</span>`}</div>
+<div class="ttr"><p class="sumh">性格</p><div class="tp">${cnt('trait',TRAITS).map(([v,c])=>`<span class="${c?'':'z'}"><i class="dot" style="background:${TRC[v]}"></i>${v}<b>${c}</b></span>`).join('')}</div></div>`;
+  const qq=tq.trim().toLowerCase(),vis=BOTS.filter(b=>(!tf||b.trait===tf)&&(!qq||(b.name+" "+b.en).toLowerCase().includes(qq)));
+  document.getElementById('tpool').innerHTML=vis.length?vis.map(b=>tileHTML(b.id,team.slots.includes(b.id)?' used':'')).join(''):'<div class="empty">没有匹配的角色。</div>';
+  document.getElementById('tfcount').textContent=tf?'1':'';document.getElementById('tchips').innerHTML=['全部',...TRAITS].map(t=>`<button class="chip" data-tf="${t}" aria-pressed="${(t==='全部'&&!tf)||tf===t}">${t!=='全部'?`<i class="dot" style="background:${TRC[t]}"></i>`:''}${t}</button>`).join('');
+}
+document.getElementById('v-tm').addEventListener('click',e=>{
+  const mm=e.target.closest('[data-tmm]');if(mm){tmm=mm.dataset.tmm;selSlot=null;saveT();renderTeam();return}
+  const tn=e.target.closest('[data-tn]');if(tn){multi.n=+tn.dataset.tn;selSlot=null;const n=tidy();saveT();renderTeam();if(n)toast('已移除 '+n+' 个重复角色。');return}
+  if(e.target.closest('[data-dup]')){multi.dup=!multi.dup;selSlot=null;const n=tidy();saveT();renderTeam();toast(multi.dup?'现在同一角色可以出现在多支队伍。':n?'每个角色只能在一支队伍，已移除 '+n+' 个重复角色。':'现在每个角色只能在一支队伍。');return}
+  const rm=e.target.closest('[data-rm]');if(rm){SL()[+rm.dataset.rm]=null;selSlot=null;saveT();renderTeam();return}
+  const s=e.target.closest('[data-slot]');
+  if(s){const i=+s.dataset.slot;if(selSlot===i)selSlot=null;else if(selSlot!=null){if(swapSlots(selSlot,i))saveT();selSlot=null}else selSlot=i;renderTeam();return}
+  const ch=e.target.closest('[data-tf]');if(ch){tf=ch.dataset.tf==='全部'?null:ch.dataset.tf;renderTeam();return}
+  const tile=e.target.closest('.tile');if(tile){const id=tile.dataset.id,a=SL();
+    if(selSlot!=null){place(id,selSlot);selSlot=null;saveT();renderTeam();return}
+    if(!DUP()&&findIn(id,0)>-1){toast(BY[id].name+'已经在队伍里了。');return}
+    let i=-1;for(let k=0;k<NL();k++)if(!a[k]&&findIn(id,k)<0){i=k;break}
+    if(i<0){toast(MT()?'没有空位了。先点一个位置，再选角色替换。':'队伍已满。先点一个位置，再选角色替换。');return}
+    a[i]=id;saveT();renderTeam()}
+});
+document.getElementById('tmname').addEventListener('input',e=>{TMO().name=e.target.value;saveT()});
+document.getElementById('tq').addEventListener('input',e=>{tq=e.target.value;renderTeam()});
+document.getElementById('tclear').addEventListener('click',()=>{const a=SL();for(let k=0;k<a.length;k++)a[k]=null;selSlot=null;saveT();renderTeam()});
+
+/* ---------- modal ---------- */
+function openModal(h,wide){const m=document.getElementById('modal'),b=document.getElementById('mbox');b.className='mbox'+(wide?' wide':'');b.innerHTML=h;m.classList.add('on')}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()});
+
+/* ---------- images ---------- */
+const IMG={};const imgLoad=Promise.all(Object.entries(AV).map(([k,src])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r()};i.onerror=r;i.src=src})));
+function fit(x,text,max,size,weight,style){let s=size;do{x.font=`${style||''} ${weight} ${s}px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif`;if(x.measureText(text).width<=max)break;s--}while(s>9);return s}
+async function fonts(){await imgLoad;try{await document.fonts.load('italic 900 40px Montserrat');await document.fonts.load('800 14px Montserrat')}catch(e){}}
+function portrait(x,id,cx,cy,T,names){const b=BY[id];if(IMG[id])x.drawImage(IMG[id],cx,cy,T,T);else{x.fillStyle=RCHEX[b.rarity]+'55';x.fillRect(cx,cy,T,T)}x.strokeStyle=RCHEX[b.rarity];x.lineWidth=4;x.strokeRect(cx+2,cy+2,T-4,T-4);if(names){x.fillStyle='rgba(5,8,18,.8)';x.fillRect(cx+4,cy+T-26,T-8,22);x.fillStyle='#fff';x.textAlign='center';fit(x,b.name,T-14,14,800);x.fillText(b.name,cx+T/2,cy+T-15);x.textAlign='left'}}
+async function drawTL(){
+  await fonts();const W=1600,LAB=170,T=118,G=6,P=10,cols=Math.floor((W-40-LAB-P*2+G)/(T+G));
+  const hs=st.tiers.map(t=>Math.max(1,Math.ceil(t.items.length/cols))*(T+G)-G+P*2),HEAD=110,FOOT=58,H=HEAD+hs.reduce((a,b)=>a+b+3,0)+FOOT;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.textBaseline='middle';
+  x.fillStyle='#111214';x.fillRect(0,0,W,H);x.fillStyle='#eef3ff';fit(x,st.title||'排行榜',W-60,52,900,'italic');x.fillText(st.title||'排行榜',30,HEAD/2);
+  let y=HEAD;st.tiers.forEach((t,ri)=>{const h=hs[ri];x.fillStyle=t.color;x.fillRect(20,y,LAB,h);x.fillStyle='#1a2036';x.fillRect(20+LAB,y,W-40-LAB,h);
+    x.fillStyle='#06122e';x.textAlign='center';const lab=t.label||'';fit(x,lab,LAB-20,lab.length<=2?64:40,900,'italic');x.fillText(lab,20+LAB/2,y+h/2);x.textAlign='left';
+    t.items.forEach((id,k)=>portrait(x,id,20+LAB+P+(k%cols)*(T+G),y+P+Math.floor(k/cols)*(T+G),T,true));y+=h+3});
+  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.fillText('用 ChronoMirage 排行榜制作生成 · tfew.guide',30,H-FOOT/2);return c}
+async function drawTM(){
+  await fonts();const W=1400,H=820,T=210,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.textBaseline='middle';
+  const g=x.createRadialGradient(W/2,0,40,W/2,0,700);g.addColorStop(0,'#1d2a55');g.addColorStop(1,'#111214');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#eef3ff';fit(x,team.name||'阵容',W-60,48,900,'italic');x.fillText(team.name||'阵容',30,56);
+  const ids=team.slots.filter(Boolean),b=traitBonus(ids);x.fillStyle='#b9ff3a';x.font='italic 900 30px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.fillText(b?`攻击 +${b.a}%   生命 +${b.h}%`:'无性格加成',30,108);
+  if(b){x.fillStyle='#a3b0cf';x.font='700 18px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.fillText(b.name,30,140)}
+  const rowY=[200,500],cell=(n,i)=>W/2-(n*T+(n-1)*24)/2+i*(T+24);
+  x.fillStyle='#a3b0cf';x.font='800 16px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.textAlign='center';x.fillText('前排',W/2,rowY[0]-16);x.fillText('后排',W/2,rowY[1]-16);x.textAlign='left';
+  team.slots.forEach((id,i)=>{const r=i<2?0:1,k=i<2?1-i:4-i,n=i<2?2:3,cx=cell(n,k),cy=rowY[r];const num=()=>{x.save();x.fillStyle='rgba(5,8,18,.85)';x.fillRect(cx+T-48,cy+T-44,40,36);x.fillStyle='#5fe6ff';x.font='900 24px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.textAlign='center';x.fillText(String(i+1),cx+T-28,cy+T-25);x.restore()};
+    if(!id){x.strokeStyle='#2a3558';x.setLineDash([10,8]);x.lineWidth=3;x.strokeRect(cx,cy,T,T);x.setLineDash([]);x.save();x.fillStyle='rgba(95,230,255,.5)';x.font='italic 900 72px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.textAlign='center';x.fillText(String(i+1),cx+T/2,cy+T/2);x.restore();return}
+    portrait(x,id,cx,cy,T,false);num();const bt=BY[id];x.fillStyle='#fff';x.textAlign='center';fit(x,bt.name,T,20,800);x.fillText(bt.name,cx+T/2,cy+T+16);x.fillStyle=TRC[bt.trait];x.font='700 14px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.fillText(bt.trait,cx+T/2,cy+T+38);x.textAlign='left'});
+  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.fillText('用 ChronoMirage 阵容搭配生成 · tfew.guide',30,H-28);return c}
+async function exportImg(btn,draw,name){btn.disabled=true;try{const c=await draw();const fn=(name||'eternal-war').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'eternal-war';const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  const url=URL.createObjectURL(blob);
+  if(matchMedia('(pointer:coarse)').matches){openModal(`<h3>你的图片</h3><p>长按图片保存到相册，或点击下载。</p><img src="${url}" alt="导出的图片"><div class="mrow"><a class="btn pri" href="${url}" download="${fn}.png" style="display:inline-flex;align-items:center;text-decoration:none">下载</a><button class="btn" data-close>关闭</button></div>`,true);return}
+  const a=document.createElement('a');a.href=url;a.download=fn+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('图片已保存到下载文件夹。')}finally{btn.disabled=false}}
+document.getElementById('exp').addEventListener('click',e=>exportImg(e.currentTarget,drawTL,st.title));
+document.getElementById('texp').addEventListener('click',e=>exportImg(e.currentTarget,MT()?drawMT:drawTM,TMO().name));
+async function drawMT(){
+  await fonts();const n=multi.n,T=168,G=22,W=1400,top=150,rowH=T+92,H=top+n*rowH+40,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.textBaseline='middle';
+  const g=x.createRadialGradient(W/2,0,40,W/2,0,760);g.addColorStop(0,'#1d2a55');g.addColorStop(1,'#111214');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#eef3ff';fit(x,multi.name||'阵容',W-60,48,900,'italic');x.fillText(multi.name||'阵容',30,56);
+  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.fillText(n+' 支队伍'+(multi.dup?' · 允许同一角色出现在多支队伍':''),30,104);
+  const rw=5*T+4*G,x0=170+(W-170-30-rw)/2;
+  for(let t=0;t<n;t++){const y=top+t*rowH;x.fillStyle='#5fe6ff';x.font='italic 900 30px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.fillText('队伍 '+(t+1),30,y+T/2);
+    for(let k=0;k<5;k++){const id=multi.slots[t*5+k],cx=x0+k*(T+G);
+      if(!id){x.strokeStyle='#2a3558';x.setLineDash([10,8]);x.lineWidth=3;x.strokeRect(cx,y,T,T);x.setLineDash([]);continue}
+      portrait(x,id,cx,y,T,false);const bt=BY[id];x.fillStyle='#fff';x.textAlign='center';fit(x,bt.name,T,19,800);x.fillText(bt.name,cx+T/2,y+T+18);x.textAlign='left'}}
+  x.fillStyle='#a3b0cf';x.font='700 18px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif';x.fillText('用 ChronoMirage 阵容搭配生成 · tfew.guide',30,H-26);return c}
+
+/* ---------- team builder drag and drop ---------- */
+{
+const vtm=document.getElementById('v-tm');let td=null,suppress=0;
+const slotAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest('#form [data-slot]')};
+const inForm=(x,y)=>{const el=document.elementFromPoint(x,y);return !!(el&&el.closest('#form'))};
+function tdStart(src,x,y){
+  const fromSlot=src.dataset.slot!=null?+src.dataset.slot:null,id=fromSlot!=null?SL()[fromSlot]:src.dataset.id;if(!id)return false;
+  const r=(fromSlot!=null?src.querySelector('img'):src).getBoundingClientRect(),sz=Math.min(r.width,96);
+  const g=document.createElement('div');g.className='tile ghost';g.style.cssText=`--rc:${RC[BY[id].rarity]};width:${sz}px;height:${sz}px`;g.innerHTML=AV[id]?`<img src="${AV[id]}" alt="">`:`<span class="tx">${esc(BY[id].name)}</span>`;document.body.appendChild(g);
+  td={id,fromSlot,g,sz,over:null,on:true};selSlot=null;document.querySelectorAll('#form .slot.sel').forEach(s=>s.classList.remove('sel'));
+  src.classList.add(fromSlot!=null?'lift':'dragging');td.src=src;document.body.classList.add('tmdrag');tdMove(x,y);if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}return true}
+function tdMove(x,y){if(!td)return;td.x=x;td.y=y;if(!td.raf)td.raf=requestAnimationFrame(tdScroll);td.g.style.transform=`translate(${x-td.sz/2}px,${y-td.sz/2}px) rotate(-3deg)`;
+  const s=slotAt(x,y);if(td.over&&td.over!==s)td.over.classList.remove('over');td.over=s;if(s)s.classList.add('over');
+  document.body.classList.toggle('tmrm',td.fromSlot!=null&&!s&&!inForm(x,y))}
+function tdEnd(x,y,ok){if(!td)return;const d=td;td=null;d.g.remove();d.src.classList.remove('lift','dragging');if(d.over)d.over.classList.remove('over');document.body.classList.remove('tmdrag','tmrm');suppress=Date.now();
+  if(!ok)return;const s=slotAt(x,y);
+  if(s){const i=+s.dataset.slot;if(d.fromSlot!=null){if(i!==d.fromSlot)swapSlots(i,d.fromSlot)}
+    else place(d.id,i);
+    saveT();renderTeam();return}
+  if(d.fromSlot!=null&&!inForm(x,y)){SL()[d.fromSlot]=null;saveT();renderTeam();toast(BY[d.id].name+'已移出队伍。')}}
+function tdScroll(){if(!td)return;td.raf=0;const e=70,y=td.y,v=y<e?-(e-y)/3:y>innerHeight-e?(y-(innerHeight-e))/3:0;if(v){scrollBy(0,v);const s=slotAt(td.x,td.y);if(td.over&&td.over!==s)td.over.classList.remove('over');td.over=s;if(s)s.classList.add('over');td.raf=requestAnimationFrame(tdScroll)}}
+const srcOf=e=>{if(e.target.closest('[data-rm]'))return null;const s=e.target.closest('#form .slot.full');if(s)return s;return e.target.closest('#tpool .tile')};
+/* mouse and pen */
+let pm=null;
+vtm.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;const src=srcOf(e);if(!src)return;pm={src,x:e.clientX,y:e.clientY}});
+window.addEventListener('pointermove',e=>{if(!pm)return;if(!td){if(Math.hypot(e.clientX-pm.x,e.clientY-pm.y)<6)return;if(!tdStart(pm.src,e.clientX,e.clientY)){pm=null;return}}tdMove(e.clientX,e.clientY)});
+window.addEventListener('pointerup',e=>{if(pm&&td)tdEnd(e.clientX,e.clientY,true);pm=null});
+window.addEventListener('pointercancel',()=>{if(pm&&td)tdEnd(0,0,false);pm=null});
+/* touch: hold for a moment, then drag */
+let tt=null;
+vtm.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const src=srcOf(e);if(!src)return;const t=e.touches[0];
+  tt={src,x:t.clientX,y:t.clientY,timer:setTimeout(()=>{if(tt&&tdStart(tt.src,tt.x,tt.y))tt.live=true},220)}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!tt)return;const t=e.touches[0];
+  if(!tt.live){if(Math.hypot(t.clientX-tt.x,t.clientY-tt.y)>8){clearTimeout(tt.timer);tt=null}else{tt.x=t.clientX;tt.y=t.clientY}return}
+  e.preventDefault();tt.x=t.clientX;tt.y=t.clientY;tdMove(t.clientX,t.clientY)},{passive:false});
+document.addEventListener('touchend',e=>{if(!tt)return;clearTimeout(tt.timer);if(tt.live){e.preventDefault();tdEnd(tt.x,tt.y,true)}tt=null},{passive:false});
+document.addEventListener('touchcancel',()=>{if(!tt)return;clearTimeout(tt.timer);if(tt.live)tdEnd(0,0,false);tt=null});
+vtm.addEventListener('contextmenu',e=>{if(e.target.closest('#form .slot,#tpool .tile'))e.preventDefault()});
+/* a drop is not also a tap */
+vtm.addEventListener('click',e=>{if(Date.now()-suppress<120){e.stopImmediatePropagation();e.preventDefault()}},true);
+}
+
+/* ---------- start ---------- */
+function fromHash(fromLink){const p=parseCode(location.hash.slice(1));if(p&&/^#(tl|tm)-/.test(location.hash))openShared(p,fromLink)}
+function navHash(){const h=location.hash;if(h!=='#team'&&h!=='#tiers')return false;mode=h==='#team'?'tm':'tl';ls.set(K_MODE,mode);sel=null;selSlot=null;return true}
+window.addEventListener('hashchange',()=>{if(navHash())renderAll();else fromHash(true)});
+navHash();renderAll();fromHash(true);
+}
+document.getElementById('tftog').addEventListener('click',e=>{const t=e.currentTarget,o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);document.getElementById('tchips').classList.toggle('open',o)});
+</script>
+</body>
+</html>

@@ -100,6 +100,8 @@ const DEF=[
 const fresh=()=>({v:VER,items:DEF.map(x=>({...x})),done:{},anc:null,off:0});
 let st=fresh();
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.v===VER&&Array.isArray(r.items))st=Object.assign(fresh(),r)}catch(e){}
+/* default items follow the page's language, whichever version saved the list */
+for(const i of st.items){const d=DEF.find(x=>x.id===i.id);if(d)Object.assign(i,{n:d.n,s:d.s,t:d.t,w:d.w})}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAY=864e5;
