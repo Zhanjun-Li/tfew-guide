@@ -538,14 +538,15 @@ function traitBonus(ids){
   const list=ids.map(id=>BY[id].trait),n=list.length;if(n<3)return null;
   const base={};for(const t of list)if(t!=='鼓舞')base[t]=(base[t]||0)+1;
   const insp=list.filter(t=>t==='鼓舞').length;let best=null;
+  /* game rule: Inspiring counts as any Trait only for the same-Trait bonuses. 5 different = the four other Traits + one Inspiring */
+  if(new Set(list).size===5)return{a:20,h:20,name:'5 个不同性格',own:true};
   const evalc=c=>{const a=Object.values(c).filter(v=>v>0).sort((x,y)=>y-x);let r=null;
     if(n===5&&a[0]===5)r={a:25,h:25,name:'5 个相同性格'};
-    else if(n===5&&a.length===5)r={a:20,h:20,name:'5 个不同性格'};
     else if(a[0]>=4)r={a:15,h:20,name:'4 个相同性格'};
     else if(a[0]===3&&a[1]===2)r={a:15,h:15,name:'3 个相同性格 + 另外 2 个相同性格'};
     else if(a[0]>=3)r={a:10,h:10,name:'3 个相同性格'};
     if(r&&(!best||r.a>best.a||(r.a===best.a&&r.h>best.h)))best=r};
-  const rec=(k,c)=>{if(k===insp){evalc(c);return}for(const t of TRAITS){const d={...c};d[t]=(d[t]||0)+1;rec(k+1,d)}};
+  const rec=(k,c)=>{if(k===insp){evalc(c);return}for(const t of TRAITS){if(t==='鼓舞')continue;const d={...c};d[t]=(d[t]||0)+1;rec(k+1,d)}};
   rec(0,base);return best;
 }
 function renderTeam(){
@@ -570,7 +571,7 @@ function renderTeam(){
   document.getElementById('form').innerHTML=`<p class="lt">前排</p><div class="lane">${[1,0].map(slotHTML).join('')}</div><p class="lt" style="margin-top:14px">后排</p><div class="lane">${[4,3,2].map(slotHTML).join('')}</div>`;
   const ids=team.slots.filter(Boolean),bonus=traitBonus(ids);
   const cnt=(key,vals)=>vals.map(v=>[v,ids.filter(id=>BY[id][key]===v).length]);
-  document.getElementById('sum').innerHTML=`<div class="tbo"><p class="sumh">性格加成</p>${bonus?`<div class="big"><b>攻击 +${bonus.a}%</b><b>生命 +${bonus.h}%</b></div><span class="note">${bonus.name}${ids.some(id=>BY[id].trait==='鼓舞')?' · 鼓舞已按对本队最有利的性格计算':''}</span>`:`<div class="big"><b style="color:var(--soft)">暂无加成</b></div><span class="note">${ids.length<3?'至少放入 3 个角色。':'需要 3 个相同性格，或 5 个不同性格。'}</span>`}</div>
+  document.getElementById('sum').innerHTML=`<div class="tbo"><p class="sumh">性格加成</p>${bonus?`<div class="big"><b>攻击 +${bonus.a}%</b><b>生命 +${bonus.h}%</b></div><span class="note">${bonus.name}${!bonus.own&&ids.some(id=>BY[id].trait==='鼓舞')?' · 鼓舞已按对本队最有利的性格计算':''}</span>`:`<div class="big"><b style="color:var(--soft)">暂无加成</b></div><span class="note">${ids.length<3?'至少放入 3 个角色。':'需要 3 个相同性格，或 5 个不同性格。'}</span>`}</div>
 <div class="ttr"><p class="sumh">性格</p><div class="tp">${cnt('trait',TRAITS).map(([v,c])=>`<span class="${c?'':'z'}"><i class="dot" style="background:${TRC[v]}"></i>${v}<b>${c}</b></span>`).join('')}</div></div>`;
   const qq=tq.trim().toLowerCase(),vis=BOTS.filter(b=>(!tf||b.trait===tf)&&(!qq||(b.name+" "+b.en).toLowerCase().includes(qq)));
   document.getElementById('tpool').innerHTML=vis.length?vis.map(b=>tileHTML(b.id,team.slots.includes(b.id)?' used':'')).join(''):'<div class="empty">没有匹配的角色。</div>';
