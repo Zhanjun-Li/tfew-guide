@@ -18,7 +18,7 @@ import markdown
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import support_page
-import zh_site
+import lang_site
 import bot_pages
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'site')
 YT = 'https://www.youtube.com/@chronomirageYT'
@@ -515,7 +515,6 @@ PAGEW = (f'/*pagew*/.wrap,.site .in{{max-width:{PAGE_W}px!important}}'
          '@media(min-width:1280px){#v-tm:not([hidden]){grid-template-columns:220px minmax(0,1fr) 380px!important}'
          '#v-tm{--s:118px}#v-tm.multi{--s:108px}#v-tm .poolbox{display:flex!important;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:flex-start}#v-tm .poolbox .tile{width:calc((100% - 24px) / 4);height:auto;aspect-ratio:1;flex:none}#v-tm .sum .big b{font-size:26px!important}}/*/pagew*/')
 FOOT_LINKS = ' <span class="fl"><a href="/glossary/">Glossary</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a></span>'
-FOOT_LINKS_ZH = ' <span class="fl"><a href="/zh/glossary/">效果词典</a> · <a href="/zh/about/">关于本站</a> · <a href="/zh/privacy/">隐私政策</a></span>'
 FOOT_CSS = '<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>'
 
 NAV3 = ('/*nav3*/.site .ls{display:none}'
@@ -679,26 +678,26 @@ def finish_all():
             h = re.sub(r'<link rel="canonical"[^>]*>\n?', '', h)
             h = re.sub(r'<script>/\*apex\*/.*?</script>\n?', '', h, flags=re.S)
             rel = os.path.relpath(root, SITE).replace(os.sep, '/')
-            zh = rel == 'zh' or rel.startswith('zh/')
-            h = zh_site.switch(h, '' if rel == '.' else rel, SITE)
+            lang = lang_site.lang_of(rel)[0]
+            h = lang_site.switch(h, '' if rel == '.' else rel, SITE)
             if f == 'index.html':
                 url = SITE_URL + '/' + ('' if rel == '.' else rel + '/')
                 h = h.replace('</head>', f'<link rel="canonical" href="{url}">\n</head>', 1)
             h = h.replace('</head>', '<script>/*apex*/if(location.hostname.indexOf("www.")===0)location.replace("https://tfew.guide"+location.pathname+location.search+location.hash)</script>\n</head>', 1)
             h = re.sub(r' ?<span class="fl">.*?</span>', '', h, count=1, flags=re.S)
-            h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1).rstrip() + (FOOT_LINKS_ZH if zh else FOOT_LINKS) + m.group(2), h, count=1, flags=re.S)
+            h, n = re.subn(r'(<footer>.*?)(</footer>)', lambda m: m.group(1).rstrip() + (lang_site.foot_links(lang) if lang != 'en' else FOOT_LINKS) + m.group(2), h, count=1, flags=re.S)
             assert n == 1, p
             h = re.sub(r'/\*nav3\*/.*?/\*/nav3\*/\n?', '', h, flags=re.S)
             h = re.sub(r'<style>/\*pagew\*/.*?/\*/pagew\*/</style>\n?', '', h, flags=re.S)
             if '<nav class="site"' in h:
                 h = h.replace('</head>', '<style>' + PAGEW + '</style>\n</head>', 1)
             if '<nav class="site"' in h:
-                h = h.replace('</head>', '<style>' + NAV3.replace('/*nav3*/', '/*nav3*/' + zh_site.LG_CSS, 1) + '</style>\n</head>', 1)
+                h = h.replace('</head>', '<style>' + NAV3.replace('/*nav3*/', '/*nav3*/' + lang_site.LG_CSS, 1) + '</style>\n</head>', 1)
                 h = h.replace('<style></style>\n', '')
             h = re.sub(r'<style>/\*ads\*/.*?/\*/ads\*/</style>\n?', '', h, flags=re.S)
             h = re.sub(r'<script>/\*tfad\*/.*?/\*/tfad\*/</script>\n?', '', h, flags=re.S)
             if 'class="adslot"' in h or 'TFAD' in h:
-                h = h.replace('</head>', '<style>' + AD_CSS + '</style>\n' + ad_js() + '\n</head>', 1)
+                h = h.replace('</head>', '<style>' + AD_CSS + '</style>\n' + (ad_js() if lang == 'en' else ad_js().replace('>Advertisement<', '>' + lang_site._load(lang, 'ui').MSG['ad'] + '<')) + '\n</head>', 1)
             if '/*foot*/' not in h:
                 h = h.replace('</head>', FOOT_CSS + '\n</head>', 1)
             h = re.sub(r'<!--ads-->.*?<!--/ads-->\n?', '', h, flags=re.S)
@@ -730,8 +729,10 @@ write(os.path.join(SITE, 'support-units', 'index.html'),
 bot_pages.build(SITE, dict(head=head, nav=nav, FOOT=FOOT, css=BASE_CSS + NAV_CSS + ART_CSS, tier_chip=tier_chip, portrait=portrait,
                            ad_slot=ad_slot, with_article_ads=with_article_ads, D=D, BOTS=BOTS, ARTICLES=ARTICLES, TIERS=TIERS,
                            slug=slug, write=write, read=read, KCOL=KCOL, imgv=imgv, RARC=RARC))
-# /zh/ is made from the finished English pages above, so it always follows them
-zh_site.build(SITE, dict(read=read, write=write, D=D, slug=slug, GLOSS=GLOSS, ARTICLES=ARTICLES, UNITS=support_page.UNITS, md_to_html=md_to_html))
+# /zh/ and /fr/ are made from the finished English pages above, so they always follow them
+for lang in lang_site.LANGS:
+    lang_site.build(SITE, dict(read=read, write=write, D=D, slug=slug, GLOSS=GLOSS, ARTICLES=ARTICLES, UNITS=support_page.UNITS, md_to_html=md_to_html,
+                               tier_list_body=tier_list_body, with_article_ads=with_article_ads), lang)
 finish_all()
 print('sitemap:', bot_pages.sitemap(SITE, write), 'pages')
 write(os.path.join(SITE, '_headers'), '/img/*\n  Cache-Control: public, max-age=604800\n')

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幻影好不好？混乱详解 | ChronoMirage</title>
+<meta name="description" content="混乱到底有什么用，两个测试结果，以及为什么他要大黄蜂而不要爵士。">
+<meta property="og:title" content="幻影好不好？混乱详解 | ChronoMirage">
+<meta property="og:description" content="混乱到底有什么用，两个测试结果，以及为什么他要大黄蜂而不要爵士。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#111214;--plate:#12172a;--plate2:#171d35;--line:#2a3558;--ink:#eaf2ff;--soft:#a9b9dc;--cyan:#5fe6ff;--lime:#b9ff3a;--yel:#ffe34d;--red:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 16px/1.55 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,system-ui,sans-serif;overflow-x:clip;background:var(--deep)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(95,230,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(95,230,255,.035) 1px,transparent 1px);background-size:60px 60px}
+a{color:var(--cyan);font-weight:700}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{position:relative;max-width:1400px;margin:0 auto;padding:0 max(3vw,16px)}
+h1{font:italic 900 clamp(28px,4.2vw,46px)/1.08 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 b{color:var(--yel)}
+.sub{color:var(--soft);margin:10px 0 0;font-size:15px;max-width:70ch}
+footer{color:var(--soft);font-size:13px;padding:34px 0 30px}
+.tier{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;border-radius:7px;background:var(--c);color:#0b0e17;font:italic 900 14px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;vertical-align:middle}
+.pt{border-radius:12px;border:2.5px solid var(--rc);background:#0b1024;display:block;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.site{position:relative;z-index:6;border-bottom:1.5px solid #2a3558;background:rgba(9,10,12,.92)}
+.site .in{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:6px 22px;min-height:62px}
+.brand{font:italic 900 21px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font:800 10.5px/1.3 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5fe6ff;font-style:normal;margin-top:3px}
+.nl{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nl a{color:#a3b0cf;text-decoration:none;font:800 14px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;padding:9px 13px;border-radius:10px;white-space:nowrap}
+.nl a:hover{color:#eef3ff;background:rgba(95,230,255,.09)}
+.nl a[aria-current=page]{color:#06122e;background:#5fe6ff}
+.nl a:focus-visible,.brand:focus-visible,.site .yt:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}
+.site .yt{height:40px;padding:0 14px 0 10px;font:800 13.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;border-radius:10px;display:inline-flex;align-items:center;gap:8px;background:#e62117;color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+.site .yt:hover{background:#ff2a1f}
+.site .yt svg{width:22px;height:22px}
+@media(max-width:760px){.site .in{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:8px 12px}.nl{order:3;flex-basis:100%;margin:0 -4px}.brand{flex:1}.site .yt .lbl{display:none}.site .yt{padding:0 9px}}
+@media(max-width:760px){.nl{flex-wrap:wrap;overflow:visible;row-gap:2px}}/*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
+.art{max-width:860px;margin:0 auto;padding:26px 0 0}
+.crumb{font:800 12.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.crumb a{color:var(--cyan);text-decoration:none}
+.ah{display:flex;gap:22px;align-items:center;margin:16px 0 0}
+.hero{display:flex;gap:8px;flex:none}
+.by{color:var(--soft);font-size:14.5px;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border:1.5px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;font:700 13.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}
+.toc a:hover{border-color:var(--cyan);color:var(--cyan)}
+.body{margin:22px 0 0;padding:clamp(18px,3.4vw,38px);background:var(--plate);border:1.5px solid var(--line);border-radius:16px;font-size:17px;line-height:1.72}
+.body>:first-child{margin-top:0}.body>:last-child{margin-bottom:0}
+.body p{margin:0 0 1.05em}
+.body figure{margin:1.5em 0}
+.body figure img{display:block;max-width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line)}
+.body figcaption{color:var(--soft);font-size:14.5px;line-height:1.5;margin:8px 0 0}
+.body>p:first-child{font-size:18.5px;color:#f4f8ff}
+.body h2{font:italic 900 clamp(23px,3vw,30px)/1.15 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--yel);margin:1.9em 0 .6em;padding-top:.9em;border-top:1.5px solid var(--line);text-wrap:balance;scroll-margin-top:14px}
+.body h3{font:800 20px/1.25 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--cyan);margin:1.7em 0 .5em;scroll-margin-top:14px}
+.body strong{color:#fff;font-weight:800}
+.body em{color:var(--soft)}
+.body ul,.body ol{margin:0 0 1.05em;padding-left:1.35em}
+.body li{margin:.35em 0}
+.body li::marker{color:var(--cyan);font-weight:800}
+.tw{overflow-x:auto;margin:0 0 1.2em;border:1.5px solid var(--line);border-radius:12px}
+.body table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:480px}
+.body th{text-align:left;font:800 12.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:#0c1124;padding:11px 14px}
+.body td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.body td:first-child{font-weight:800;color:#fff;white-space:nowrap}
+.formula{font:800 clamp(18px,2.6vw,24px)/1.4 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--lime);text-align:center;background:#0c1124;border:1.5px solid var(--line);border-radius:12px;padding:16px 12px;font-variant-numeric:tabular-nums}
+.watch{margin:22px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;border:1.5px solid var(--line);border-radius:16px;background:var(--plate2)}
+.watch p{margin:0;flex:1 1 260px;color:var(--soft)}
+.watch p b{color:var(--ink);display:block;font-weight:800;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:11px;background:#e62117;color:#fff;font:800 14.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ff2a1f}
+.btn.alt{background:transparent;border:1.5px solid var(--cyan);color:var(--cyan)}
+.btn.alt:hover{background:rgba(95,230,255,.1)}
+.video{margin:22px 0 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#000}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0}
+.pn a{display:block;padding:14px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--plate);text-decoration:none;color:var(--ink);font-weight:700;line-height:1.35}
+.pn a:hover{border-color:var(--cyan)}
+.pn small{display:block;font:800 11.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.pn .nx{text-align:right;grid-column:2}
+/* tier board */
+.tb{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 1.2em;background:#0c1124}
+.trw{display:flex;border-top:1.5px solid var(--line)}
+.trw:first-child{border-top:0}
+.tl{flex:none;width:64px;display:grid;place-items:center;background:var(--c);color:#0b0e17;font:italic 900 26px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}
+.ti{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+.bt{width:78px;text-decoration:none;color:var(--ink);font:700 11px/1.2 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;text-align:center;border-radius:12px;overflow-wrap:anywhere}
+.bt img{width:78px;height:78px;margin-bottom:4px}
+.bt:hover img{box-shadow:0 0 0 3px rgba(95,230,255,.5)}
+.body h3.bh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--ink);font-size:21px;margin-top:1.9em}
+.bh .ps{display:flex;gap:6px}
+.bh img{width:52px;height:52px;border-radius:10px;border-width:2px}
+.bh .note{font:700 13.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--soft)}
+.bh .dbl{margin-left:auto;font:800 12.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){.ah{flex-direction:column;align-items:flex-start;gap:14px}.body{font-size:16.5px;border-radius:14px;margin-left:-6px;margin-right:-6px}.tl{width:46px;font-size:21px}.body>p:first-child{font-size:17.5px}.bt{width:60px;font-size:9.5px}.bt img{width:60px;height:60px}.pn{grid-template-columns:1fr}.pn .nx{grid-column:1;text-align:left}.bh .dbl{margin-left:0}}
+</style>
+<style>/*lang*/html{font-synthesis-style:none}.sub,.lead,p{text-wrap:pretty}.nl a{letter-spacing:.02em}.bh h1 small,.dh h2 small{font:700 .42em Montserrat,sans-serif;color:var(--soft);letter-spacing:0;margin-left:8px}</style>
+<link rel="alternate" hreflang="en" href="https://tfew.guide/articles/mirage-chaos-explained/">
+<link rel="alternate" hreflang="zh-CN" href="https://tfew.guide/zh/articles/mirage-chaos-explained/">
+<link rel="alternate" hreflang="fr" href="https://tfew.guide/fr/articles/mirage-chaos-explained/">
+<link rel="alternate" hreflang="x-default" href="https://tfew.guide/articles/mirage-chaos-explained/">
+<link rel="canonical" href="https://tfew.guide/zh/articles/mirage-chaos-explained/">
+<script>/*apex*/if(location.hostname.indexOf("www.")===0)location.replace("https://tfew.guide"+location.pathname+location.search+location.hash)</script>
+<style>/*pagew*/.wrap,.site .in{max-width:1120px!important}.site .lf{display:none!important}.site .ls{display:inline!important}.site .nl{gap:2px}.site .nl a{padding:9px 10px}@media(min-width:1280px){#v-tm:not([hidden]){grid-template-columns:220px minmax(0,1fr) 380px!important}#v-tm{--s:118px}#v-tm.multi{--s:108px}#v-tm .poolbox{display:flex!important;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:flex-start}#v-tm .poolbox .tile{width:calc((100% - 24px) / 4);height:auto;aspect-ratio:1;flex:none}#v-tm .sum .big b{font-size:26px!important}}/*/pagew*/</style>
+<style>/*nav3*/.site .lgsw{position:relative;flex:none}.site .lgsw summary{box-sizing:border-box;height:40px;padding:0 10px;border:1.5px solid #2a3558;border-radius:10px;display:flex;align-items:center;gap:6px;color:#eef3ff;font:800 13px/1 Montserrat,PingFang SC,Microsoft YaHei,sans-serif;white-space:nowrap;cursor:pointer;list-style:none}.site .lgsw summary::-webkit-details-marker{display:none}.site .lgsw svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}.site .lgsw summary:hover,.site .lgsw[open] summary{border-color:#5fe6ff;color:#5fe6ff}.site .lgsw summary:focus-visible,.site .lgsw a:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}.site .lgsw div{position:absolute;right:0;top:46px;z-index:20;min-width:130px;padding:6px;border:1.5px solid #2a3558;border-radius:12px;background:#12172a;box-shadow:0 12px 30px rgba(0,0,0,.5);display:grid;gap:2px}.site .lgsw a{display:block;padding:11px 12px;border-radius:8px;color:#eef3ff;text-decoration:none;font:700 14px/1 Montserrat,PingFang SC,Microsoft YaHei,sans-serif;white-space:nowrap}.site .lgsw a:hover{background:rgba(95,230,255,.12)}.site .lgsw a[aria-current]{color:#5fe6ff}@media(min-width:601px) and (max-width:900px){.site .lgsw summary{padding:0 9px}.site .lgsw svg{display:none}.site .nl a{padding:9px 4px!important}}.site .ls{display:none}@media(max-width:1180px){.site .lf{display:none}.site .ls{display:inline}.site .nl{gap:2px}.site .nl a{padding:9px 9px}}@media(min-width:601px) and (max-width:900px){.site .in{column-gap:12px}.site .nl a{font-size:12.5px;padding:9px 6px}.site .yt .lbl{display:none}}@media(max-width:600px){.site .in{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px 6px}.site .brand{flex-direction:row;align-items:center;gap:8px;flex:1 1 0;min-width:0}.site .cm{order:-1;gap:0;font-size:0;flex:none}.site .cm span{display:none}.site .cm img{width:26px;height:26px;margin:0}.site .bt1{font-size:17px}.site .yt{order:2;flex:none;height:34px;padding:0 10px}.site .nl{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow:visible;margin:0 -4px}.site .nl a{font-size:clamp(9.5px,2.85vw,12.5px);padding:7px 3px;border-radius:8px;flex:none}.site .lf{display:none}.site .ls{display:inline}}/*/nav3*/</style>
+<style>/*ads*/.adslot{display:none;margin:32px 0;clear:both}.adslot.show,.adslot.live{display:block}.adl{display:block;text-align:center;font:700 10.5px/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7f8aa8;margin:0 0 8px}.adbox{border:1.5px solid #283257;border-radius:14px;background:rgba(5,8,18,.45);padding:10px;min-height:250px;overflow:hidden}.adph{display:grid;place-items:center;align-content:center;gap:6px;min-height:250px;border:1.5px dashed #3a4670;border-radius:14px;background:rgba(5,8,18,.45);color:#8f9bb8;font:800 15px Montserrat,system-ui,sans-serif}.adph small{font:600 12px system-ui,sans-serif;color:#6f7a96}.adslot[data-ad=articles-list] .adph,.adslot[data-ad=articles-list] .adbox{min-height:140px}.grid>.adslot{grid-column:1/-1;margin:4px 0}.dos .adslot{margin:22px 0 6px}/*/ads*/</style>
+<script>/*tfad*/(function(){var U={},C="ca-pub-6483284745609256";var pv=/^preview-/.test(location.hostname)||/[?&]adpreview/.test(location.search)||location.hostname==="localhost";function fill(r){(r||document).querySelectorAll(".adslot:not([data-done])").forEach(function(s){s.setAttribute("data-done","1");var k=s.getAttribute("data-kind"),u=U[k];if(u&&C){var a=k==="inarticle"?' data-ad-layout="in-article" data-ad-format="fluid"':k==="infeed"?' data-ad-format="fluid" data-ad-layout-key="'+u.key+'"':' data-ad-format="auto" data-full-width-responsive="true"';s.innerHTML='<span class="adl">广告</span><div class="adbox"><ins class="adsbygoogle" style="display:block'+(k==="inarticle"?";text-align:center":"")+'" data-ad-client="'+C+'" data-ad-slot="'+u.slot+'"'+a+'></ins></div>';s.classList.add("live");try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}else if(pv){s.innerHTML='<span class="adl">广告</span><div class="adph">Ad slot<small>'+s.getAttribute("data-ad")+'</small></div>';s.classList.add("show")}})}window.TFAD={html:function(n,k){return '<div class="adslot" data-ad="'+n+'" data-kind="'+(k||"display")+'"></div>'},fill:fill};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){fill()});else fill()})();/*/tfad*/</script>
+<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>
+<!--ads--><meta name="google-adsense-account" content="ca-pub-6483284745609256"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6483284745609256" crossorigin="anonymous"></script><!--/ads-->
+</head>
+<body>
+<nav class="site" aria-label="网站"><div class="in"><div class="brand"><a class="bt1" href="/zh/">变形金刚：<b>永恒之战</b></a><a class="cm" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><img src="/img/chronomirage.jpg" width="22" height="22" alt="">作者<span>ChronoMirage</span></a></div><div class="nl"><a href="/zh/" data-m="db"><span class="lf">角色库</span><span class="ls">角色库</span></a><a href="/zh/support-units/"><span class="lf">协战单元</span><span class="ls">协战</span></a><a href="/zh/tier-maker/#tiers" data-m="tl">排行榜制作</a><a href="/zh/tier-maker/#team" data-m="tm">阵容搭配</a><a href="/zh/articles/" aria-current="page">攻略文章</a><a href="/zh/daily/"><span class="lf">每日清单</span><span class="ls">每日</span></a></div><details class="lgsw"><summary aria-label="Language / 语言 / Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>中文</summary><div><a href="/articles/mirage-chaos-explained/" hreflang="en" lang="en">English</a><a href="/zh/articles/mirage-chaos-explained/" hreflang="zh-CN" lang="zh-CN" aria-current=true>简体中文</a><a href="/fr/articles/mirage-chaos-explained/" hreflang="fr" lang="fr">Français</a></div></details><a class="yt" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#e62117"/></svg><span class="lbl">YouTube</span></a></div></nav>
+<div class="wrap">
+<article class="art">
+<p class="crumb"><a href="/zh/articles/">攻略文章</a> / 角色攻略 / 2026年12月</p>
+<header class="ah"><div class="hero"><img class="pt" src="/img/mirage.webp?v=dd29eb12" width="112" height="112" alt="幻影" loading="lazy" style="--rc:#ff4d5e"></div><div><h1>幻影好不好？<b>混乱详解</b></h1><p class="by">作者：ChronoMirage · <span class="tier" style="--c:#ff4d5e">S</span>神话 · 侦察 · 无畏 · <a href="/zh/#mirage">角色库中的幻影</a></p></div></header>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/lGhXHJtsMnM" title="幻影好不好？混乱详解" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><ul class="toc" aria-label="本页内容"><li><a href="#_1">技能解析</a></li><li><a href="#_7">混乱有多好？</a></li><li><a href="#_9">形态超载与天赋</a></li><li><a href="#_12">和大黄蜂的配合</a></li><li><a href="#_13">结论</a></li></ul>
+<div class="body">
+<!--body-->
+<p>从我频道的名字大概就能看出来，幻影是我最喜欢的变形金刚之一。在《永恒之战》里，他是<strong>神话</strong>、<strong>无畏</strong>、<strong>侦察</strong>的汽车人，会让敌人自相残杀，有点像他在 G1 某一集里做的事。我给他 <strong>S 或 A 级</strong>，具体要看让敌人互相攻击实际上有多大影响。</p>
+<div class="adslot" data-ad="article-top" data-kind="display"></div>
+<h2 id="_1">技能解析</h2>
+<h3 id="_2">混乱</h3>
+<p>幻影做的每件事都离不开混乱。游戏里的说明是：<em>控制效果，会改为攻击自己的队友，但不会释放主动技能。</em></p>
+<h3 id="_3">亦真亦幻（被动）</h3>
+<p>对同一名敌人连续普通攻击 3 次后，幻影施加 3 秒混乱。2 级时，处于混乱的敌人会把获得能量的 10% 转移给幻影，3 级（红4星或以上）为 15%。</p>
+<p>混乱的敌人会继续攻击、继续获得能量，其中一部分直接给了幻影，让他更快放出终结技。这就是幻影喜欢<strong>攻击速度</strong>的原因。</p>
+<h3 id="_4">实弹射击（循环）</h3>
+<p>攻击 1 名随机后排敌人，造成 190% 攻击力的伤害并施加 2 秒混乱。2 级时混乱持续 3 秒，3 级时伤害提高到 280%，4 级时，之前被它打过的目标，混乱时间永久 +1 秒，持续到战斗结束。</p>
+<p>这是幻影施加混乱的主要来源，所以放得越勤越好。他也需要很多<strong>加速</strong>。攻击速度和加速他都要。</p>
+<h3 id="_5">幻影斩（终结技）</h3>
+<p>幻影在敌人之间冲刺，攻击 5 次，每次造成 100% 攻击力的伤害。每一击都算作普通攻击，而且释放期间他处于无敌状态。2 级时对混乱的敌人伤害提高 25%，3 级时每击造成 150% 攻击力的伤害。</p>
+<p>无敌是指完全免疫伤害、减益和控制，而且无法被驱散，所以没有任何东西能打断这个终结技。它有点像擎天柱的终结技，同样不会被控制打断。但擎天柱仍然会受到伤害，有时终结技还没放完就死在空中了。幻影不会这样。无敌的时间很短，所以幻影并不是打不死。</p>
+<p>幻影斩<strong>不会</strong>让全体敌人混乱。5 次攻击打的是随机敌人，而混乱需要对同一目标普通攻击 3 次。如果攻击平均分散，就没有人会混乱。得有一个敌人“幸运”地挨到其中 3 次。</p>
+<p>敌人只剩几个的时候，它就非常强了。剩 2 个时，他可以用终结技让一个混乱，用普通攻击让另一个混乱，然后他们互相消灭。剩 1 个时更好。</p>
+<p><strong>测试：对最后一个敌人用混乱。</strong> 混乱的敌人应该攻击自己的队友。如果已经没有队友，它也不会转过来打你，而是停下来什么都不做。面对最后一个敌人，混乱的效果就像眩晕，幻影可以一直锁住它。</p>
+<h3 id="_6">遁形（被动）</h3>
+<p>这是他最经典的能力，但在这个游戏里有点怪。幻影的生命首次降至 60% 时，他会清除所有负面效果，隐身并离开战场，3 秒内每秒恢复 10% 最大生命。2 级时隐身期间每秒还恢复 1000 点能量，3 级时每秒恢复的生命提高到 20%。</p>
+<p>没有形态超载时，遁形几乎是个负面效果。整整 3 秒幻影什么都不做。敌人打不到他，但仍然能打你的其他角色。能量不错，但也就这样了。</p>
+<p><strong>测试：遁形挡不住秒杀。</strong> 在我的测试录像里，幻影的生命在 60% 以上，受到一次 404,000 的伤害后直接死亡。遁形完全没有触发，因为它要求生命先降到 60%。想让它触发，就得想办法不让他被一击秒杀。</p>
+<h2 id="_7">混乱有多好？</h2>
+<p>评价幻影，关键是评价混乱有多好。</p>
+<p>混乱是最高级的沉默。这个游戏里有几种不同程度的沉默：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>效果</th>
+<th>阻止敌人放技能</th>
+<th>还能控制敌人打谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沉默</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>嘲讽</td>
+<td>是</td>
+<td>打你的一个角色</td>
+</tr>
+<tr>
+<td>混乱</td>
+<td>是</td>
+<td>打它自己的队友</td>
+</tr>
+</tbody>
+</table></div>
+<p>混乱比眩晕好吗？总体来说是的。眩晕有一点更好：被眩晕的敌人完全停止攻击，所以不能靠普通攻击攒终结技。混乱的敌人仍在普通攻击，即使打的是自己人，也还在攒能量。但这对幻影可能反而是好事，因为混乱的敌人获得的能量，他会偷走 15%。</p>
+<h3 id="_8">不要带太多控制</h3>
+<p>这里有点反直觉。和封锁一样，幻影不希望队伍里有太多控制。</p>
+<p>控制技能本来就不该带太多，因为会重叠，重叠的眩晕就浪费了。有混乱时更是如此：如果处于混乱的敌人被你的角色眩晕或失衡，它就停止攻击自己的队友了。你等于打断了敌方对自己造成的伤害。</p>
+<p>减益也是同样的道理。避免使用降低敌人伤害的减益，因为它们也会降低敌人互相造成的伤害。降低敌人防御的减益就很好，因为敌人会受到来自自己队友的更多伤害。</p>
+<div class="adslot" data-ad="article-mid" data-kind="inarticle"></div>
+<h2 id="_9">形态超载与天赋</h2>
+<p>遁形本身几乎是个负面效果，所以他的形态超载才这么重要。形态超载还给他加速，这正是他很需要的。</p>
+<h3 id="_10">形态超载</h3>
+<ol>
+<li>隐身期间，每秒恢复 1200 点能量。</li>
+<li>幻影斩每击造成 170% 攻击力的伤害。</li>
+<li>生命首次降至 30% 时，会再次触发遁形。</li>
+<li>隐身时，使全体敌人陷入 2 秒混乱。</li>
+</ol>
+<p>最后一个改变了一切。遁形不再只是躲起来：他每次消失，敌方全队都会陷入混乱。加上第三个效果，一场战斗可以发生两次。</p>
+<h3 id="_11">天赋：锁定目标</h3>
+<ul>
+<li><strong>3/9：</strong> 混乱的敌人把获得能量的 25% 转移给幻影。它取代了亦真亦幻的 15%，所以是纯粹的提升。</li>
+<li><strong>9/9：</strong> 他的普通攻击总会额外攻击正对面的目标，造成 50% 攻击力的伤害。这次额外攻击也算普通攻击，所以同样会累积亦真亦幻的混乱。</li>
+</ul>
+<p>和飞标一样，幻影也想要完整的 9/9 天赋。最大的区别是，飞标没有 9/9 几乎没用。幻影的形态超载和天赋对他帮助很大，但没有它们他也有用，因为循环技能本身就能施加混乱。</p>
+<h2 id="_12">和大黄蜂的配合</h2>
+<p>我还不能百分之百确定幻影最好的完整阵容是什么，因为混乱带来了以前没见过的新效果。但有一个配合很明确：大黄蜂。</p>
+<p>大黄蜂的裂隙会提高敌人受到的普通攻击伤害。幻影的普通攻击很多，他的终结技也算普通攻击，这非常少见，所以也能吃到裂隙加成。混乱的敌人互相攻击用的也是普通攻击，所以这些攻击应该也能吃到裂隙加成。</p>
+<p><strong>这支队伍不要放爵士。</strong> 大黄蜂和爵士同时在场时，大黄蜂的终结技会变成合体技，而合体技不会施加裂隙。想要这个配合，就带大黄蜂，不带爵士。</p>
+<h2 id="_13">结论</h2>
+<p>幻影和飞标很像：天赋和形态超载拉满后都非常夸张。但和飞标不同，没有这些他也有用。我给他 <strong>S 或 A 级</strong>，看让敌人互相攻击有多大影响。至于我自己，我会把存下来的概率提升召唤券全花在他身上。</p>
+<div class="adslot" data-ad="article-end" data-kind="display"></div>
+<!--/body-->
+</div>
+<nav class="pn" aria-label="更多文章"><a href="/zh/articles/dead-end-guide/"><small>← 上一篇</small>封锁攻略：挑选队友的三条规则</a><a class="nx" href="/zh/articles/hound-guide/"><small>下一篇 →</small>探长攻略：让运气任你摆布</a></nav>
+</article>
+<footer>制作：<a href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener">ChronoMirage</a>（YouTube）。《变形金刚：永恒之战》的攻略、强度排行和阵容搭配。玩家自制网站，与 Hasbro 及游戏发行商无关。 <span class="fl"><a href="/zh/glossary/">效果词典</a> · <a href="/zh/about/">关于本站</a> · <a href="/zh/privacy/">隐私政策</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test : l’Accélération augmente bien la vitesse d’attaque | ChronoMirage</title>
+<meta name="description" content="Même équipe, même boss, +30 d’Accélération grâce au Noyau de Jambe : les deux Bots ont attaqué environ 15 % plus vite. Ultimes, animations et temps de recharge vérifiés aussi.">
+<meta property="og:title" content="Test : l’Accélération augmente bien la vitesse d’attaque | ChronoMirage">
+<meta property="og:description" content="Même équipe, même boss, +30 d’Accélération grâce au Noyau de Jambe : les deux Bots ont attaqué environ 15 % plus vite. Ultimes, animations et temps de recharge vérifiés aussi.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#111214;--plate:#12172a;--plate2:#171d35;--line:#2a3558;--ink:#eaf2ff;--soft:#a9b9dc;--cyan:#5fe6ff;--lime:#b9ff3a;--yel:#ffe34d;--red:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;background:var(--deep)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(95,230,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(95,230,255,.035) 1px,transparent 1px);background-size:60px 60px}
+a{color:var(--cyan);font-weight:700}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{position:relative;max-width:1400px;margin:0 auto;padding:0 max(3vw,16px)}
+h1{font:italic 900 clamp(28px,4.2vw,46px)/1.08 Montserrat,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 b{color:var(--yel)}
+.sub{color:var(--soft);margin:10px 0 0;font-size:15px;max-width:70ch}
+footer{color:var(--soft);font-size:13px;padding:34px 0 30px}
+.tier{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;border-radius:7px;background:var(--c);color:#0b0e17;font:italic 900 14px/1 Montserrat,sans-serif;vertical-align:middle}
+.pt{border-radius:12px;border:2.5px solid var(--rc);background:#0b1024;display:block;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.site{position:relative;z-index:6;border-bottom:1.5px solid #2a3558;background:rgba(9,10,12,.92)}
+.site .in{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:6px 22px;min-height:62px}
+.brand{font:italic 900 21px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font:800 10.5px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5fe6ff;font-style:normal;margin-top:3px}
+.nl{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nl a{color:#a3b0cf;text-decoration:none;font:800 14px Montserrat,sans-serif;padding:9px 13px;border-radius:10px;white-space:nowrap}
+.nl a:hover{color:#eef3ff;background:rgba(95,230,255,.09)}
+.nl a[aria-current=page]{color:#06122e;background:#5fe6ff}
+.nl a:focus-visible,.brand:focus-visible,.site .yt:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}
+.site .yt{height:40px;padding:0 14px 0 10px;font:800 13.5px Montserrat,sans-serif;border-radius:10px;display:inline-flex;align-items:center;gap:8px;background:#e62117;color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+.site .yt:hover{background:#ff2a1f}
+.site .yt svg{width:22px;height:22px}
+@media(max-width:760px){.site .in{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:8px 12px}.nl{order:3;flex-basis:100%;margin:0 -4px}.brand{flex:1}.site .yt .lbl{display:none}.site .yt{padding:0 9px}}
+@media(max-width:760px){.nl{flex-wrap:wrap;overflow:visible;row-gap:2px}}/*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
+.art{max-width:860px;margin:0 auto;padding:26px 0 0}
+.crumb{font:800 12.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.crumb a{color:var(--cyan);text-decoration:none}
+.ah{display:flex;gap:22px;align-items:center;margin:16px 0 0}
+.hero{display:flex;gap:8px;flex:none}
+.by{color:var(--soft);font-size:14.5px;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border:1.5px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;font:700 13.5px Montserrat,sans-serif}
+.toc a:hover{border-color:var(--cyan);color:var(--cyan)}
+.body{margin:22px 0 0;padding:clamp(18px,3.4vw,38px);background:var(--plate);border:1.5px solid var(--line);border-radius:16px;font-size:17px;line-height:1.72}
+.body>:first-child{margin-top:0}.body>:last-child{margin-bottom:0}
+.body p{margin:0 0 1.05em}
+.body figure{margin:1.5em 0}
+.body figure img{display:block;max-width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line)}
+.body figcaption{color:var(--soft);font-size:14.5px;line-height:1.5;margin:8px 0 0}
+.body>p:first-child{font-size:18.5px;color:#f4f8ff}
+.body h2{font:italic 900 clamp(23px,3vw,30px)/1.15 Montserrat,sans-serif;color:var(--yel);margin:1.9em 0 .6em;padding-top:.9em;border-top:1.5px solid var(--line);text-wrap:balance;scroll-margin-top:14px}
+.body h3{font:800 20px/1.25 Montserrat,sans-serif;color:var(--cyan);margin:1.7em 0 .5em;scroll-margin-top:14px}
+.body strong{color:#fff;font-weight:800}
+.body em{color:var(--soft)}
+.body ul,.body ol{margin:0 0 1.05em;padding-left:1.35em}
+.body li{margin:.35em 0}
+.body li::marker{color:var(--cyan);font-weight:800}
+.tw{overflow-x:auto;margin:0 0 1.2em;border:1.5px solid var(--line);border-radius:12px}
+.body table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:480px}
+.body th{text-align:left;font:800 12.5px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:#0c1124;padding:11px 14px}
+.body td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.body td:first-child{font-weight:800;color:#fff;white-space:nowrap}
+.formula{font:800 clamp(18px,2.6vw,24px)/1.4 Montserrat,sans-serif;color:var(--lime);text-align:center;background:#0c1124;border:1.5px solid var(--line);border-radius:12px;padding:16px 12px;font-variant-numeric:tabular-nums}
+.watch{margin:22px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;border:1.5px solid var(--line);border-radius:16px;background:var(--plate2)}
+.watch p{margin:0;flex:1 1 260px;color:var(--soft)}
+.watch p b{color:var(--ink);display:block;font-weight:800;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:11px;background:#e62117;color:#fff;font:800 14.5px Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ff2a1f}
+.btn.alt{background:transparent;border:1.5px solid var(--cyan);color:var(--cyan)}
+.btn.alt:hover{background:rgba(95,230,255,.1)}
+.video{margin:22px 0 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#000}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0}
+.pn a{display:block;padding:14px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--plate);text-decoration:none;color:var(--ink);font-weight:700;line-height:1.35}
+.pn a:hover{border-color:var(--cyan)}
+.pn small{display:block;font:800 11.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.pn .nx{text-align:right;grid-column:2}
+/* tier board */
+.tb{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 1.2em;background:#0c1124}
+.trw{display:flex;border-top:1.5px solid var(--line)}
+.trw:first-child{border-top:0}
+.tl{flex:none;width:64px;display:grid;place-items:center;background:var(--c);color:#0b0e17;font:italic 900 26px/1 Montserrat,sans-serif}
+.ti{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+.bt{width:78px;text-decoration:none;color:var(--ink);font:700 11px/1.2 Montserrat,sans-serif;text-align:center;border-radius:12px;overflow-wrap:anywhere}
+.bt img{width:78px;height:78px;margin-bottom:4px}
+.bt:hover img{box-shadow:0 0 0 3px rgba(95,230,255,.5)}
+.body h3.bh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--ink);font-size:21px;margin-top:1.9em}
+.bh .ps{display:flex;gap:6px}
+.bh img{width:52px;height:52px;border-radius:10px;border-width:2px}
+.bh .note{font:700 13.5px Montserrat,sans-serif;color:var(--soft)}
+.bh .dbl{margin-left:auto;font:800 12.5px Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){.ah{flex-direction:column;align-items:flex-start;gap:14px}.body{font-size:16.5px;border-radius:14px;margin-left:-6px;margin-right:-6px}.tl{width:46px;font-size:21px}.body>p:first-child{font-size:17.5px}.bt{width:60px;font-size:9.5px}.bt img{width:60px;height:60px}.pn{grid-template-columns:1fr}.pn .nx{grid-column:1;text-align:left}.bh .dbl{margin-left:0}}
+</style>
+<style>/*lang*/.sub,.lead,p{text-wrap:pretty}@media(min-width:601px){.site .nl a{font-size:13px}}</style>
+<link rel="alternate" hreflang="en" href="https://tfew.guide/articles/haste-increases-attack-speed/">
+<link rel="alternate" hreflang="zh-CN" href="https://tfew.guide/zh/articles/haste-increases-attack-speed/">
+<link rel="alternate" hreflang="fr" href="https://tfew.guide/fr/articles/haste-increases-attack-speed/">
+<link rel="alternate" hreflang="x-default" href="https://tfew.guide/articles/haste-increases-attack-speed/">
+<link rel="canonical" href="https://tfew.guide/fr/articles/haste-increases-attack-speed/">
+<script>/*apex*/if(location.hostname.indexOf("www.")===0)location.replace("https://tfew.guide"+location.pathname+location.search+location.hash)</script>
+<style>/*pagew*/.wrap,.site .in{max-width:1120px!important}.site .lf{display:none!important}.site .ls{display:inline!important}.site .nl{gap:2px}.site .nl a{padding:9px 10px}@media(min-width:1280px){#v-tm:not([hidden]){grid-template-columns:220px minmax(0,1fr) 380px!important}#v-tm{--s:118px}#v-tm.multi{--s:108px}#v-tm .poolbox{display:flex!important;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:flex-start}#v-tm .poolbox .tile{width:calc((100% - 24px) / 4);height:auto;aspect-ratio:1;flex:none}#v-tm .sum .big b{font-size:26px!important}}/*/pagew*/</style>
+<style>/*nav3*/.site .lgsw{position:relative;flex:none}.site .lgsw summary{box-sizing:border-box;height:40px;padding:0 10px;border:1.5px solid #2a3558;border-radius:10px;display:flex;align-items:center;gap:6px;color:#eef3ff;font:800 13px/1 Montserrat,PingFang SC,Microsoft YaHei,sans-serif;white-space:nowrap;cursor:pointer;list-style:none}.site .lgsw summary::-webkit-details-marker{display:none}.site .lgsw svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}.site .lgsw summary:hover,.site .lgsw[open] summary{border-color:#5fe6ff;color:#5fe6ff}.site .lgsw summary:focus-visible,.site .lgsw a:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}.site .lgsw div{position:absolute;right:0;top:46px;z-index:20;min-width:130px;padding:6px;border:1.5px solid #2a3558;border-radius:12px;background:#12172a;box-shadow:0 12px 30px rgba(0,0,0,.5);display:grid;gap:2px}.site .lgsw a{display:block;padding:11px 12px;border-radius:8px;color:#eef3ff;text-decoration:none;font:700 14px/1 Montserrat,PingFang SC,Microsoft YaHei,sans-serif;white-space:nowrap}.site .lgsw a:hover{background:rgba(95,230,255,.12)}.site .lgsw a[aria-current]{color:#5fe6ff}@media(min-width:601px) and (max-width:900px){.site .lgsw summary{padding:0 9px}.site .lgsw svg{display:none}.site .nl a{padding:9px 4px!important}}.site .ls{display:none}@media(max-width:1180px){.site .lf{display:none}.site .ls{display:inline}.site .nl{gap:2px}.site .nl a{padding:9px 9px}}@media(min-width:601px) and (max-width:900px){.site .in{column-gap:12px}.site .nl a{font-size:12.5px;padding:9px 6px}.site .yt .lbl{display:none}}@media(max-width:600px){.site .in{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px 6px}.site .brand{flex-direction:row;align-items:center;gap:8px;flex:1 1 0;min-width:0}.site .cm{order:-1;gap:0;font-size:0;flex:none}.site .cm span{display:none}.site .cm img{width:26px;height:26px;margin:0}.site .bt1{font-size:17px}.site .yt{order:2;flex:none;height:34px;padding:0 10px}.site .nl{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow:visible;margin:0 -4px}.site .nl a{font-size:clamp(9.5px,2.85vw,12.5px);padding:7px 3px;border-radius:8px;flex:none}.site .lf{display:none}.site .ls{display:inline}}/*/nav3*/</style>
+<style>/*ads*/.adslot{display:none;margin:32px 0;clear:both}.adslot.show,.adslot.live{display:block}.adl{display:block;text-align:center;font:700 10.5px/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7f8aa8;margin:0 0 8px}.adbox{border:1.5px solid #283257;border-radius:14px;background:rgba(5,8,18,.45);padding:10px;min-height:250px;overflow:hidden}.adph{display:grid;place-items:center;align-content:center;gap:6px;min-height:250px;border:1.5px dashed #3a4670;border-radius:14px;background:rgba(5,8,18,.45);color:#8f9bb8;font:800 15px Montserrat,system-ui,sans-serif}.adph small{font:600 12px system-ui,sans-serif;color:#6f7a96}.adslot[data-ad=articles-list] .adph,.adslot[data-ad=articles-list] .adbox{min-height:140px}.grid>.adslot{grid-column:1/-1;margin:4px 0}.dos .adslot{margin:22px 0 6px}/*/ads*/</style>
+<script>/*tfad*/(function(){var U={},C="ca-pub-6483284745609256";var pv=/^preview-/.test(location.hostname)||/[?&]adpreview/.test(location.search)||location.hostname==="localhost";function fill(r){(r||document).querySelectorAll(".adslot:not([data-done])").forEach(function(s){s.setAttribute("data-done","1");var k=s.getAttribute("data-kind"),u=U[k];if(u&&C){var a=k==="inarticle"?' data-ad-layout="in-article" data-ad-format="fluid"':k==="infeed"?' data-ad-format="fluid" data-ad-layout-key="'+u.key+'"':' data-ad-format="auto" data-full-width-responsive="true"';s.innerHTML='<span class="adl">Publicité</span><div class="adbox"><ins class="adsbygoogle" style="display:block'+(k==="inarticle"?";text-align:center":"")+'" data-ad-client="'+C+'" data-ad-slot="'+u.slot+'"'+a+'></ins></div>';s.classList.add("live");try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}else if(pv){s.innerHTML='<span class="adl">Publicité</span><div class="adph">Ad slot<small>'+s.getAttribute("data-ad")+'</small></div>';s.classList.add("show")}})}window.TFAD={html:function(n,k){return '<div class="adslot" data-ad="'+n+'" data-kind="'+(k||"display")+'"></div>'},fill:fill};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){fill()});else fill()})();/*/tfad*/</script>
+<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>
+<!--ads--><meta name="google-adsense-account" content="ca-pub-6483284745609256"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6483284745609256" crossorigin="anonymous"></script><!--/ads-->
+</head>
+<body>
+<nav class="site" aria-label="Site"><div class="in"><div class="brand"><a class="bt1" href="/fr/">Transformers: <b>Eternal War</b></a><a class="cm" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><img src="/img/chronomirage.jpg" width="22" height="22" alt="">par <span>ChronoMirage</span></a></div><div class="nl"><a href="/fr/" data-m="db"><span class="lf">Base de Bots</span><span class="ls">Bots</span></a><a href="/fr/support-units/"><span class="lf">Unités de Soutien</span><span class="ls">Soutien</span></a><a href="/fr/tier-maker/#tiers" data-m="tl">Tier list</a><a href="/fr/tier-maker/#team" data-m="tm">Équipes</a><a href="/fr/articles/" aria-current="page">Articles</a><a href="/fr/daily/"><span class="lf">Liste du jour</span><span class="ls">Du jour</span></a></div><details class="lgsw"><summary aria-label="Language / 语言 / Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>FR</summary><div><a href="/articles/haste-increases-attack-speed/" hreflang="en" lang="en">English</a><a href="/zh/articles/haste-increases-attack-speed/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/fr/articles/haste-increases-attack-speed/" hreflang="fr" lang="fr" aria-current=true>Français</a></div></details><a class="yt" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#e62117"/></svg><span class="lbl">YouTube</span></a></div></nav>
+<div class="wrap">
+<article class="art">
+<p class="crumb"><a href="/fr/articles/">Articles</a> / Test / Décembre 2026</p>
+<header class="ah"><div class="hero"><img class="pt" src="/img/thundercracker.webp?v=7c695fa2" width="96" height="96" alt="Thundercracker" loading="lazy" style="--rc:#ffc93d"><img class="pt" src="/img/skywarp.webp?v=898982c8" width="96" height="96" alt="Skywarp" loading="lazy" style="--rc:#ff4d5e"></div><div><h1>Test : l’Accélération augmente bien la <b>vitesse d’attaque</b></h1><p class="by">Par ChronoMirage · Détails des Bots dans la <a href="/fr/">Base de Bots</a></p></div></header>
+<ul class="toc" aria-label="Sur cette page"><li><a href="#le-dispositif">Le dispositif</a></li><li><a href="#resultat-1-les-attaques-normales-sont-environ-15-plus-rapides">Résultat 1 : les attaques normales sont environ 15 % plus rapides</a></li><li><a href="#resultat-2-les-ultimes-arrivent-plus-tot-grace-a-lenergie">Résultat 2 : les Ultimes arrivent plus tôt, grâce à l’énergie</a></li><li><a href="#resultat-3-les-animations-des-ultimes-et-des-aptitudes-douverture-ne-sont-pas-plus-rapides">Résultat 3 : les animations des Ultimes et des aptitudes d’Ouverture ne sont pas plus rapides</a></li><li><a href="#et-les-temps-de-recharge">Et les temps de recharge ?</a></li><li><a href="#a-retenir">À retenir</a></li></ul>
+<div class="body">
+<!--body-->
+<p>L’Accélération est une statistique que l’on peut augmenter sur tous les Bots, mais sa description anglaise ne dit jamais vraiment ce qu’elle fait. La version chinoise du jeu l’appelle 加速 (« accélérer ») et explique qu’elle rend plus rapides les attaques normales et les temps de recharge. J’ai donc testé : même équipe, même boss, avec pour seule différence 30 points d’Accélération en plus. La réponse courte : oui, l’Accélération augmente bien la vitesse d’attaque. Avec 30 d’Accélération, les deux Bots ont attaqué environ 15 % plus vite.</p>
+<div class="adslot" data-ad="article-top" data-kind="display"></div>
+<h2 id="le-dispositif">Le dispositif</h2>
+<p>J’ai fait deux fois le même niveau de boss avec seulement deux Bots, Thundercracker et Skywarp. La seule chose changée entre les deux essais est le Noyau de Jambe. Dans l’un, les deux Bots avaient un Noyau de Jambe niv. 200, qui leur donne +30 d’Accélération chacun. Dans l’autre, l’emplacement était vide. Rien d’autre n’a changé : même niveau, mêmes étoiles, mêmes aptitudes.</p>
+<figure><img src="/img/haste-leg-core.webp" width="830" height="640" alt="Thundercracker avant et après le Noyau de Jambe : puissance 228K sans, 252K avec un Noyau de Jambe niv. 200" loading="lazy"><figcaption>Le seul changement entre les deux essais : un Noyau de Jambe niv. 200 (+30 d’Accélération) sur les deux Bots.</figcaption></figure>
+
+<p>Pour mesurer la vitesse, j’ai regardé les deux enregistrements image par image en suivant la barre d’énergie de chaque Bot. Chaque attaque normale ajoute environ 1 000 points d’énergie, donc chaque saut de la barre correspond à une attaque. Les temps ci-dessous sont des secondes de l’enregistrement, lu à vitesse normale. Ce n’est pas le chrono du combat, qui avance environ 20 % plus lentement que le temps réel.</p>
+<h2 id="resultat-1-les-attaques-normales-sont-environ-15-plus-rapides">Résultat 1 : les attaques normales sont environ 15 % plus rapides</h2>
+<figure><img src="/img/haste-attack-speed.gif" width="620" height="352" alt="Comparaison côte à côte : Thundercracker avec +30 d’Accélération attaque toutes les 1,57 seconde, sans toutes les 1,81 seconde" loading="lazy"><figcaption>Les deux essais côte à côte. Avec +30 d’Accélération (à gauche), Thundercracker attaque toutes les 1,57 seconde ; sans (à droite), toutes les 1,81 seconde.</figcaption></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Bot</th>
+<th>Sans Accélération en plus</th>
+<th>Avec +30 d’Accélération</th>
+<th>Plus rapide de</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thundercracker</td>
+<td>une attaque toutes les 1,81 s</td>
+<td>une attaque toutes les 1,57 s</td>
+<td>environ 15 %</td>
+</tr>
+<tr>
+<td>Skywarp</td>
+<td>une attaque toutes les 1,97 s</td>
+<td>une attaque toutes les 1,70 s</td>
+<td>environ 16 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ces chiffres étaient très stables. Les attaques de Thundercracker étaient espacées de 1,57 seconde presque à chaque fois avec le Noyau de Jambe, et de 1,80 à 1,86 seconde sans, sur plus d’une douzaine d’attaques par essai. Les deux Bots ont accéléré d’autant, donc <strong>30 d’Accélération valent à peu près +15 % de vitesse d’attaque</strong>.</p>
+<p>« 15 % plus vite » veut dire ici 15 % d’attaques en plus dans le même temps. L’intervalle entre deux attaques diminue un peu moins, car il est égal à l’intervalle de base divisé par 1,15. Les autres bonus de vitesse d’attaque fonctionnent aussi comme ça dans mes tests : les bonus de sources différentes s’additionnent, et l’intervalle est l’intervalle de base divisé par (1 + bonus total).</p>
+<h2 id="resultat-2-les-ultimes-arrivent-plus-tot-grace-a-lenergie">Résultat 2 : les Ultimes arrivent plus tôt, grâce à l’énergie</h2>
+<p>Des attaques plus rapides donnent plus d’énergie, donc l’Ultime revient plus vite.</p>
+<ul>
+<li><strong>Thundercracker :</strong> 22,0 secondes entre deux Ultimes sans le Noyau de Jambe, 19,2 secondes avec. C’est environ 15 % plus rapide, comme sa vitesse d’attaque : ses Ultimes plus rapides viennent donc des attaques en plus.</li>
+<li><strong>Skywarp :</strong> presque aucune différence (environ 19,1 contre 18,8 secondes). Environ 5,8 secondes de chaque cycle sont son Ultime elle-même, pendant laquelle il n’attaque pas et ne gagne pas d’énergie, et l’Accélération ne raccourcit pas cette partie. Je n’ai eu qu’un seul cycle complet sans le Noyau de Jambe, donc à prendre avec prudence.</li>
+</ul>
+<div class="adslot" data-ad="article-mid" data-kind="inarticle"></div>
+<h2 id="resultat-3-les-animations-des-ultimes-et-des-aptitudes-douverture-ne-sont-pas-plus-rapides">Résultat 3 : les animations des Ultimes et des aptitudes d’Ouverture ne sont pas plus rapides</h2>
+<p>L’Accélération n’accélère pas les animations :</p>
+<ul>
+<li><strong>Ouverture de Thundercracker (Vague de chaleur) :</strong> le premier chiffre de dégâts apparaît environ 0,45 seconde après le début du chrono dans les deux essais.</li>
+<li><strong>Ultime de Thundercracker :</strong> environ 1,7 seconde d’animation dans les deux essais.</li>
+<li><strong>Ultime de Skywarp :</strong> environ 5,8 secondes entre son lancement et l’attaque normale suivante dans les deux essais.</li>
+</ul>
+<h2 id="et-les-temps-de-recharge">Et les temps de recharge ?</h2>
+<p>C’est la partie que je n’ai pas pu confirmer complètement. L’aptitude en Boucle la plus facile à repérer est la Bombe à retardement de Thundercracker, quand il lance trois orbes rouges. Deux indices suggèrent que l’Accélération la rend aussi plus rapide :</p>
+<ul>
+<li><strong>Première Bombe à retardement du combat :</strong> 6,2 secondes sans le Noyau de Jambe, 5,1 secondes avec. Environ 20 % plus tôt.</li>
+<li><strong>Plus court intervalle entre deux Bombes à retardement :</strong> 13,9 secondes sans, 12,1 à 12,3 secondes avec. Environ 13 % plus rapide.</li>
+</ul>
+<p>Mais il n’y avait que quelques lancements bien visibles. Les aptitudes du boss couvrent l’écran, et son Silence ainsi que l’Ultime de Thundercracker peuvent retarder un lancement, donc certains intervalles étaient bien plus longs. Cela correspond à la description chinoise, mais je voudrais un test plus propre avant de dire que c’est prouvé.</p>
+<h2 id="a-retenir">À retenir</h2>
+<ul>
+<li><strong>L’Accélération augmente vraiment la vitesse d’attaque.</strong> 30 points ont donné environ +15 % à Thundercracker comme à Skywarp. Je ne sais pas encore si chaque point vaut autant, donc ne supposez pas que 60 donnent exactement +30 %.</li>
+<li><strong>Les Bots qui comptent sur leurs attaques normales y gagnent le plus.</strong> Plus d’attaques, c’est plus de dégâts, plus d’effets à l’impact et plus d’énergie, donc des Ultimes plus tôt.</li>
+<li><strong>L’Accélération n’accélère pas les animations</strong>, donc les Bots dont l’Ultime dure longtemps (comme Skywarp) en profitent moins de ce côté.</li>
+<li><strong>Les temps de recharge sont probablement réduits aussi</strong>, dans des proportions proches, mais cela demande encore un test plus propre.</li>
+</ul>
+<div class="adslot" data-ad="article-end" data-kind="display"></div>
+<!--/body-->
+</div>
+<nav class="pn" aria-label="Autres articles"><a href="/fr/articles/supercharge-costs/"><small>← Plus ancien</small>Coûts de Surcharge : Cellule d’impulsion, Unité de Stase et Noyau de Nexus</a></nav>
+</article>
+<footer>Réalisé par <a href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener">ChronoMirage</a> sur YouTube. Guides, tier lists et équipes pour Transformers: Eternal War. Site de fans, sans lien avec Hasbro ni l’éditeur du jeu. <span class="fl"><a href="/fr/glossary/">Glossaire</a> · <a href="/fr/about/">À propos</a> · <a href="/fr/privacy/">Confidentialité</a></span></footer>
+</div>
+</body>
+</html>

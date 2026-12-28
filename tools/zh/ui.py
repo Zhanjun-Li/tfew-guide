@@ -71,8 +71,8 @@ TEXT = {
  ', or filter the database by any effect.': '中查看，也可以按任意效果筛选角色库。', 'Show in Bot Database': '在角色库中查看', 'No bot in the database yet.': '角色库中暂无角色。', 'No effect matches. Try another word.': '没有匹配的效果，换个词试试。',
  "Effect tags are based on a skill spreadsheet built and kindly shared by Thunder, R5 of Forged. Thank you! Definitions are written from the in-game skill text; where the game doesn't explain an effect, the entry says so.": '效果标签参考了 Forged 联盟 R5 Thunder 整理并分享的技能表，非常感谢！游戏自带说明的效果直接使用游戏原文，其余由本站根据技能说明编写。',
  # bot pages
- '← Bot Database': '← 角色库', 'Unreleased · soft launch only': '未上线 · 仅测试服', 'Note from ChronoMirage:': 'ChronoMirage 备注：', 'Read the guide': '阅读攻略（英文）', '· ': '· ', '📺': '📺', '·': '·',
- 'Skills': '技能', 'Every skill by level, with the star that unlocks each level.': '各等级技能，以及解锁所需的星级。', 'Supercharge': '形态超载', 'Supercharge Costs': '形态超载材料表（英文）',
+ '← Bot Database': '← 角色库', 'Unreleased · soft launch only': '未上线 · 仅测试服', 'Note from ChronoMirage:': 'ChronoMirage 备注：', 'Read the guide': '阅读攻略', '· ': '· ', '📺': '📺', '·': '·',
+ 'Skills': '技能', 'Every skill by level, with the star that unlocks each level.': '各等级技能，以及解锁所需的星级。', 'Supercharge': '形态超载', 'Supercharge Costs': '形态超载材料表',
  'Supercharge and Talent': '形态超载与天赋', 'Epic bots have no Supercharge and no Talent.': '史诗角色没有形态超载和天赋。', 'Not recorded yet.': '尚未收录。',
  'The first bot starts the Link. Numbers are the effect at Link Power Lv.10 / 20 / 30, and all linked bots must fight in the same team.': '排在最前面的角色是联结的发起者。数字依次为契合之力 10 / 20 / 30 级时的效果，联结的角色必须同时上阵。',
  '← Previous': '← 上一个', 'Next →': '下一个 →', '404': '404', "This page doesn't exist. It may have moved, or the link has a typo.": '这个页面不存在，可能已经移动，或者链接有误。',
@@ -189,3 +189,34 @@ JS_DAILY = [
  ("+' h '+", "+' 小时 '+"), ("+' min'", "+' 分'"), ("'Other':'Resets at '+tm(nextReset(g.hour))", "'其他':tm(nextReset(g.hour))+' 重置'"), ('Wrong day? Switch', '日期不对？切换'), ('aria-label="Remove \'+esc(i.n)', 'aria-label="移除\'+esc(i.n)'),
  ("<span>Until the '+esc(tm(t))+' reset</span>", "<span>距离 '+esc(tm(t))+' 重置</span>") , ("'Done today: '+dn", "'今日完成：'+dn"), ("' · All done'", "' · 全部完成'"), ("+k+' h</option>'", "+k+' 小时</option>'"), ("'Your time zone: '", "'你的时区：'"), (".replace(/_/g,' ')+'.'", ".replace(/_/g,' ')+'。'"),
 ]
+
+# articles
+TEXT.update({
+ 'Bot guide': '角色攻略', 'Test report': '测试报告', 'Reference': '资料', 'Tips': '技巧', 'Strategy': '策略', 'December 2026': '2026年12月', 'November 2026': '2026年11月', '← Older': '← 上一篇', 'Newer →': '下一篇 →',
+ 'Bot guides, tier lists and test reports for Transformers: Eternal War, written from the ChronoMirage videos. Skills for every bot are in the': '《变形金刚：永恒之战》的角色攻略、强度排行和测试报告，根据 ChronoMirage 的视频整理。每个角色的技能见',
+ 'By ChronoMirage · Make your own with the': '作者：ChronoMirage · 自己排一份：', 'By ChronoMirage · Bot details in the': '作者：ChronoMirage · 角色详情见', 'By ChronoMirage ·': '作者：ChronoMirage ·', 'Skills in the database →': '在角色库查看技能 →', 'Tier List': '强度排行',
+})
+ATTR['More articles'] = '更多文章'
+HEAD['articles'] = ('变形金刚：永恒之战 攻略文章 | ChronoMirage', '《变形金刚：永恒之战》的角色攻略、强度排行和测试报告，根据 ChronoMirage 的视频整理。')
+# slug -> (title, h1, description)
+ART = {
+ 'haste-increases-attack-speed': ('测试报告：加速真的会提升攻击速度', '测试报告：加速真的会提升<b>攻击速度</b>', '同样的队伍，同样的 BOSS，腿部核心多给 30 点加速：两个角色的攻击都快了约 15%。终结技、动画和冷却也一起检查了。'),
+ 'supercharge-costs': ('形态超载材料：脉冲电池、稳态能量体和奇点核心', '形态超载<b>材料表</b>', '形态超载从 1 级到 40 级每一级的花费，解锁每个效果需要多少材料，附计算器。'),
+ 'star-upgrade-costs': ('升星花费：碎片、副本和概率提升召唤保底', '升星<b>花费</b>', '神话、传说和史诗角色每颗星需要的碎片，以及副本数和保底抽数，附计算器。'),
+ 'tier-list-december-2026': ('变形金刚：永恒之战 强度排行（2026年12月）', '永恒之战<b>强度排行</b>，2026年12月', '全部 38 个角色从 SS 到 D 的排名，以及每个位置的理由。'),
+ 'hound-guide': ('探长攻略：让运气任你摆布', '探长攻略：<b>让运气任你摆布</b>', '全息光域、他的形态超载和天赋，以及和警车的比较。'),
+ 'mirage-chaos-explained': ('幻影好不好？混乱详解', '幻影好不好？<b>混乱详解</b>', '混乱到底有什么用，两个测试结果，以及为什么他要大黄蜂而不要爵士。'),
+ 'dead-end-guide': ('封锁攻略：挑选队友的三条规则', '封锁攻略：<b>挑选队友的三条规则</b>', '不要控制型终结技，放得勤，错开时间，以及适合他的角色。'),
+ 'motormaster': ('我严重低估了汽车大师', '我严重低估了<b>汽车大师</b>', '写错的英文技能说明，为什么先锋很重要，以及高星的他会变成什么样。'),
+ 'prowl-guide': ('警车攻略：敌人的技能如何 74% 失效', '警车攻略：<b>敌人的技能如何 74% 失效</b>', '战场分析，74% 是怎么算出来的，以及如何尽早放出第一个终结技。'),
+ 'swoop-guide': ('飞标攻略：B 级，直到 9/9 天赋', '飞标攻略：<b>B 级，直到 9/9 天赋</b>', '他的技能，为什么是 B 级，以及集齐 9 个专属校准仪后会变成什么。'),
+ 'things-you-might-miss': ('永恒之战里你可能忽略的东西', '你可能<b>忽略</b>的东西', '活动商店最划算的东西，两个最好的战斗核心，战士考核满星的窍门，以及 12 月 2 日更新意味着什么。'),
+ 'optimus-prime-has-no-weakness': ('擎天柱没有弱点', '擎天柱<b>没有弱点</b>', '为什么你秒不掉他也磨不死他，以及怎么培养他。'),
+ 'thundercracker-guide': ('惊天雷攻略：最好的零氪输出', '惊天雷攻略：<b>最好的零氪输出</b>', '定时炸弹怎么运作，为什么他需要擎天柱和吊钩，以及该培养什么。'),
+ 'how-to-counter-starscream': ('如何克制红蜘蛛和救护车', '如何克制<b>红蜘蛛</b>和救护车', '他们的控制技能打的是你攻击力最高的角色。让坦克成为那个角色，输出就自由了。'),
+}
+MSG = {'lang': 'zh-CN', 'level': '{} 级', 'star': '{c}{n}星', 'unlock': '{}解锁', 'sclv': '（技能「{}」{} 生效）', 'and': '、', 'colon': '：', 'dot': '。', 'bots': '{} 名角色', 'links': '{} 个联结',
+       'watch': '观看{}解析视频（英文）', 'starts': '{}发起的联结（{}）', 'member': '{}参与的联结（{}）', 'more': '更多 {} 级角色', 'charge': '超载 40 级时：生命 +{}，攻击 +{}，防御 +{}，{} +{}。各等级材料见',
+       'cal': '9/9 校准总加成：{}。', 'gloss': '《变形金刚：永恒之战》角色技能中的 {} 种状态效果和关键词：各有什么作用，哪些角色拥有。点击头像可在', 'max': '{}，满级 {}', 'tested': 'ChronoMirage 实测', 'talent': '天赋：{}',
+       'indb': '角色库中的{}', 'and2': '和', 'bot_title': '{0}（{1}）技能、形态超载与天赋 | 变形金刚：永恒之战', 'bot_desc': '《变形金刚：永恒之战》{0}（{1}）：{rar}、{tr}、{cls}（{fac}）。各等级技能及解锁星级{extra}。ChronoMirage 强度：{tier} 级。', 'extra': '、形态超载和天赋',
+       'nf': '找不到页面 | ChronoMirage', 'nfd': '这个页面不存在。', 'dbname': '角色库', 'h1about': '关于 <b>tfew.guide</b>', 'h1priv': '隐私<b>政策</b>', 'arts_h1': '永恒之战 <b>攻略文章</b>', 'foot': ('效果词典', '关于本站', '隐私政策'), 'ad': '广告'}

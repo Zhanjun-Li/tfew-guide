@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>封锁攻略：挑选队友的三条规则 | ChronoMirage</title>
+<meta name="description" content="不要控制型终结技，放得勤，错开时间，以及适合他的角色。">
+<meta property="og:title" content="封锁攻略：挑选队友的三条规则 | ChronoMirage">
+<meta property="og:description" content="不要控制型终结技，放得勤，错开时间，以及适合他的角色。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#111214;--plate:#12172a;--plate2:#171d35;--line:#2a3558;--ink:#eaf2ff;--soft:#a9b9dc;--cyan:#5fe6ff;--lime:#b9ff3a;--yel:#ffe34d;--red:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 16px/1.55 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,system-ui,sans-serif;overflow-x:clip;background:var(--deep)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(95,230,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(95,230,255,.035) 1px,transparent 1px);background-size:60px 60px}
+a{color:var(--cyan);font-weight:700}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{position:relative;max-width:1400px;margin:0 auto;padding:0 max(3vw,16px)}
+h1{font:italic 900 clamp(28px,4.2vw,46px)/1.08 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 b{color:var(--yel)}
+.sub{color:var(--soft);margin:10px 0 0;font-size:15px;max-width:70ch}
+footer{color:var(--soft);font-size:13px;padding:34px 0 30px}
+.tier{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;border-radius:7px;background:var(--c);color:#0b0e17;font:italic 900 14px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;vertical-align:middle}
+.pt{border-radius:12px;border:2.5px solid var(--rc);background:#0b1024;display:block;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.site{position:relative;z-index:6;border-bottom:1.5px solid #2a3558;background:rgba(9,10,12,.92)}
+.site .in{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:6px 22px;min-height:62px}
+.brand{font:italic 900 21px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font:800 10.5px/1.3 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5fe6ff;font-style:normal;margin-top:3px}
+.nl{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nl a{color:#a3b0cf;text-decoration:none;font:800 14px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;padding:9px 13px;border-radius:10px;white-space:nowrap}
+.nl a:hover{color:#eef3ff;background:rgba(95,230,255,.09)}
+.nl a[aria-current=page]{color:#06122e;background:#5fe6ff}
+.nl a:focus-visible,.brand:focus-visible,.site .yt:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}
+.site .yt{height:40px;padding:0 14px 0 10px;font:800 13.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;border-radius:10px;display:inline-flex;align-items:center;gap:8px;background:#e62117;color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+.site .yt:hover{background:#ff2a1f}
+.site .yt svg{width:22px;height:22px}
+@media(max-width:760px){.site .in{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:8px 12px}.nl{order:3;flex-basis:100%;margin:0 -4px}.brand{flex:1}.site .yt .lbl{display:none}.site .yt{padding:0 9px}}
+@media(max-width:760px){.nl{flex-wrap:wrap;overflow:visible;row-gap:2px}}/*nav2*/.site .in{padding-top:9px;padding-bottom:9px}.site .brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:inherit;white-space:normal;flex:none}.site .bt1{font:italic 900 22px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:#eef3ff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}.site .bt1 b{color:#ffe34d;font-weight:900}.site .cm{display:inline-flex;align-items:center;gap:7px;color:#a9b9dc;text-decoration:none;font:700 12.5px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}.site .cm img{width:22px;height:22px;border-radius:50%;border:1.5px solid #5fe6ff;box-sizing:border-box;display:block}.site .cm span{color:#5fe6ff}.site .cm:hover span{text-decoration:underline}.site .bt1:focus-visible,.site .cm:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}@media(max-width:1180px){.site .bt1{font-size:19px}}@media(max-width:760px){.site .brand{flex:1}.site .bt1{font-size:19px;white-space:normal;line-height:1.1}}
+.art{max-width:860px;margin:0 auto;padding:26px 0 0}
+.crumb{font:800 12.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.crumb a{color:var(--cyan);text-decoration:none}
+.ah{display:flex;gap:22px;align-items:center;margin:16px 0 0}
+.hero{display:flex;gap:8px;flex:none}
+.by{color:var(--soft);font-size:14.5px;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border:1.5px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;font:700 13.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}
+.toc a:hover{border-color:var(--cyan);color:var(--cyan)}
+.body{margin:22px 0 0;padding:clamp(18px,3.4vw,38px);background:var(--plate);border:1.5px solid var(--line);border-radius:16px;font-size:17px;line-height:1.72}
+.body>:first-child{margin-top:0}.body>:last-child{margin-bottom:0}
+.body p{margin:0 0 1.05em}
+.body figure{margin:1.5em 0}
+.body figure img{display:block;max-width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line)}
+.body figcaption{color:var(--soft);font-size:14.5px;line-height:1.5;margin:8px 0 0}
+.body>p:first-child{font-size:18.5px;color:#f4f8ff}
+.body h2{font:italic 900 clamp(23px,3vw,30px)/1.15 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--yel);margin:1.9em 0 .6em;padding-top:.9em;border-top:1.5px solid var(--line);text-wrap:balance;scroll-margin-top:14px}
+.body h3{font:800 20px/1.25 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--cyan);margin:1.7em 0 .5em;scroll-margin-top:14px}
+.body strong{color:#fff;font-weight:800}
+.body em{color:var(--soft)}
+.body ul,.body ol{margin:0 0 1.05em;padding-left:1.35em}
+.body li{margin:.35em 0}
+.body li::marker{color:var(--cyan);font-weight:800}
+.tw{overflow-x:auto;margin:0 0 1.2em;border:1.5px solid var(--line);border-radius:12px}
+.body table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;min-width:480px}
+.body th{text-align:left;font:800 12.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:#0c1124;padding:11px 14px}
+.body td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.body td:first-child{font-weight:800;color:#fff;white-space:nowrap}
+.formula{font:800 clamp(18px,2.6vw,24px)/1.4 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--lime);text-align:center;background:#0c1124;border:1.5px solid var(--line);border-radius:12px;padding:16px 12px;font-variant-numeric:tabular-nums}
+.watch{margin:22px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;border:1.5px solid var(--line);border-radius:16px;background:var(--plate2)}
+.watch p{margin:0;flex:1 1 260px;color:var(--soft)}
+.watch p b{color:var(--ink);display:block;font-weight:800;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:11px;background:#e62117;color:#fff;font:800 14.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ff2a1f}
+.btn.alt{background:transparent;border:1.5px solid var(--cyan);color:var(--cyan)}
+.btn.alt:hover{background:rgba(95,230,255,.1)}
+.video{margin:22px 0 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#000}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0}
+.pn a{display:block;padding:14px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--plate);text-decoration:none;color:var(--ink);font-weight:700;line-height:1.35}
+.pn a:hover{border-color:var(--cyan)}
+.pn small{display:block;font:800 11.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.pn .nx{text-align:right;grid-column:2}
+/* tier board */
+.tb{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 1.2em;background:#0c1124}
+.trw{display:flex;border-top:1.5px solid var(--line)}
+.trw:first-child{border-top:0}
+.tl{flex:none;width:64px;display:grid;place-items:center;background:var(--c);color:#0b0e17;font:italic 900 26px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif}
+.ti{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+.bt{width:78px;text-decoration:none;color:var(--ink);font:700 11px/1.2 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;text-align:center;border-radius:12px;overflow-wrap:anywhere}
+.bt img{width:78px;height:78px;margin-bottom:4px}
+.bt:hover img{box-shadow:0 0 0 3px rgba(95,230,255,.5)}
+.body h3.bh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--ink);font-size:21px;margin-top:1.9em}
+.bh .ps{display:flex;gap:6px}
+.bh img{width:52px;height:52px;border-radius:10px;border-width:2px}
+.bh .note{font:700 13.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--soft)}
+.bh .dbl{margin-left:auto;font:800 12.5px Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){.ah{flex-direction:column;align-items:flex-start;gap:14px}.body{font-size:16.5px;border-radius:14px;margin-left:-6px;margin-right:-6px}.tl{width:46px;font-size:21px}.body>p:first-child{font-size:17.5px}.bt{width:60px;font-size:9.5px}.bt img{width:60px;height:60px}.pn{grid-template-columns:1fr}.pn .nx{grid-column:1;text-align:left}.bh .dbl{margin-left:0}}
+</style>
+<style>/*lang*/html{font-synthesis-style:none}.sub,.lead,p{text-wrap:pretty}.nl a{letter-spacing:.02em}.bh h1 small,.dh h2 small{font:700 .42em Montserrat,sans-serif;color:var(--soft);letter-spacing:0;margin-left:8px}</style>
+<link rel="alternate" hreflang="en" href="https://tfew.guide/articles/dead-end-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://tfew.guide/zh/articles/dead-end-guide/">
+<link rel="alternate" hreflang="fr" href="https://tfew.guide/fr/articles/dead-end-guide/">
+<link rel="alternate" hreflang="x-default" href="https://tfew.guide/articles/dead-end-guide/">
+<link rel="canonical" href="https://tfew.guide/zh/articles/dead-end-guide/">
+<script>/*apex*/if(location.hostname.indexOf("www.")===0)location.replace("https://tfew.guide"+location.pathname+location.search+location.hash)</script>
+<style>/*pagew*/.wrap,.site .in{max-width:1120px!important}.site .lf{display:none!important}.site .ls{display:inline!important}.site .nl{gap:2px}.site .nl a{padding:9px 10px}@media(min-width:1280px){#v-tm:not([hidden]){grid-template-columns:220px minmax(0,1fr) 380px!important}#v-tm{--s:118px}#v-tm.multi{--s:108px}#v-tm .poolbox{display:flex!important;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:flex-start}#v-tm .poolbox .tile{width:calc((100% - 24px) / 4);height:auto;aspect-ratio:1;flex:none}#v-tm .sum .big b{font-size:26px!important}}/*/pagew*/</style>
+<style>/*nav3*/.site .lgsw{position:relative;flex:none}.site .lgsw summary{box-sizing:border-box;height:40px;padding:0 10px;border:1.5px solid #2a3558;border-radius:10px;display:flex;align-items:center;gap:6px;color:#eef3ff;font:800 13px/1 Montserrat,PingFang SC,Microsoft YaHei,sans-serif;white-space:nowrap;cursor:pointer;list-style:none}.site .lgsw summary::-webkit-details-marker{display:none}.site .lgsw svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}.site .lgsw summary:hover,.site .lgsw[open] summary{border-color:#5fe6ff;color:#5fe6ff}.site .lgsw summary:focus-visible,.site .lgsw a:focus-visible{outline:3px solid #ffe34d;outline-offset:2px}.site .lgsw div{position:absolute;right:0;top:46px;z-index:20;min-width:130px;padding:6px;border:1.5px solid #2a3558;border-radius:12px;background:#12172a;box-shadow:0 12px 30px rgba(0,0,0,.5);display:grid;gap:2px}.site .lgsw a{display:block;padding:11px 12px;border-radius:8px;color:#eef3ff;text-decoration:none;font:700 14px/1 Montserrat,PingFang SC,Microsoft YaHei,sans-serif;white-space:nowrap}.site .lgsw a:hover{background:rgba(95,230,255,.12)}.site .lgsw a[aria-current]{color:#5fe6ff}@media(min-width:601px) and (max-width:900px){.site .lgsw summary{padding:0 9px}.site .lgsw svg{display:none}.site .nl a{padding:9px 4px!important}}.site .ls{display:none}@media(max-width:1180px){.site .lf{display:none}.site .ls{display:inline}.site .nl{gap:2px}.site .nl a{padding:9px 9px}}@media(min-width:601px) and (max-width:900px){.site .in{column-gap:12px}.site .nl a{font-size:12.5px;padding:9px 6px}.site .yt .lbl{display:none}}@media(max-width:600px){.site .in{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px 6px}.site .brand{flex-direction:row;align-items:center;gap:8px;flex:1 1 0;min-width:0}.site .cm{order:-1;gap:0;font-size:0;flex:none}.site .cm span{display:none}.site .cm img{width:26px;height:26px;margin:0}.site .bt1{font-size:17px}.site .yt{order:2;flex:none;height:34px;padding:0 10px}.site .nl{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;overflow:visible;margin:0 -4px}.site .nl a{font-size:clamp(9.5px,2.85vw,12.5px);padding:7px 3px;border-radius:8px;flex:none}.site .lf{display:none}.site .ls{display:inline}}/*/nav3*/</style>
+<style>/*ads*/.adslot{display:none;margin:32px 0;clear:both}.adslot.show,.adslot.live{display:block}.adl{display:block;text-align:center;font:700 10.5px/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7f8aa8;margin:0 0 8px}.adbox{border:1.5px solid #283257;border-radius:14px;background:rgba(5,8,18,.45);padding:10px;min-height:250px;overflow:hidden}.adph{display:grid;place-items:center;align-content:center;gap:6px;min-height:250px;border:1.5px dashed #3a4670;border-radius:14px;background:rgba(5,8,18,.45);color:#8f9bb8;font:800 15px Montserrat,system-ui,sans-serif}.adph small{font:600 12px system-ui,sans-serif;color:#6f7a96}.adslot[data-ad=articles-list] .adph,.adslot[data-ad=articles-list] .adbox{min-height:140px}.grid>.adslot{grid-column:1/-1;margin:4px 0}.dos .adslot{margin:22px 0 6px}/*/ads*/</style>
+<script>/*tfad*/(function(){var U={},C="ca-pub-6483284745609256";var pv=/^preview-/.test(location.hostname)||/[?&]adpreview/.test(location.search)||location.hostname==="localhost";function fill(r){(r||document).querySelectorAll(".adslot:not([data-done])").forEach(function(s){s.setAttribute("data-done","1");var k=s.getAttribute("data-kind"),u=U[k];if(u&&C){var a=k==="inarticle"?' data-ad-layout="in-article" data-ad-format="fluid"':k==="infeed"?' data-ad-format="fluid" data-ad-layout-key="'+u.key+'"':' data-ad-format="auto" data-full-width-responsive="true"';s.innerHTML='<span class="adl">广告</span><div class="adbox"><ins class="adsbygoogle" style="display:block'+(k==="inarticle"?";text-align:center":"")+'" data-ad-client="'+C+'" data-ad-slot="'+u.slot+'"'+a+'></ins></div>';s.classList.add("live");try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}else if(pv){s.innerHTML='<span class="adl">广告</span><div class="adph">Ad slot<small>'+s.getAttribute("data-ad")+'</small></div>';s.classList.add("show")}})}window.TFAD={html:function(n,k){return '<div class="adslot" data-ad="'+n+'" data-kind="'+(k||"display")+'"></div>'},fill:fill};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){fill()});else fill()})();/*/tfad*/</script>
+<style>/*foot*/footer .fl{display:inline-block;margin-left:6px;white-space:nowrap}</style>
+<!--ads--><meta name="google-adsense-account" content="ca-pub-6483284745609256"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6483284745609256" crossorigin="anonymous"></script><!--/ads-->
+</head>
+<body>
+<nav class="site" aria-label="网站"><div class="in"><div class="brand"><a class="bt1" href="/zh/">变形金刚：<b>永恒之战</b></a><a class="cm" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><img src="/img/chronomirage.jpg" width="22" height="22" alt="">作者<span>ChronoMirage</span></a></div><div class="nl"><a href="/zh/" data-m="db"><span class="lf">角色库</span><span class="ls">角色库</span></a><a href="/zh/support-units/"><span class="lf">协战单元</span><span class="ls">协战</span></a><a href="/zh/tier-maker/#tiers" data-m="tl">排行榜制作</a><a href="/zh/tier-maker/#team" data-m="tm">阵容搭配</a><a href="/zh/articles/" aria-current="page">攻略文章</a><a href="/zh/daily/"><span class="lf">每日清单</span><span class="ls">每日</span></a></div><details class="lgsw"><summary aria-label="Language / 语言 / Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>中文</summary><div><a href="/articles/dead-end-guide/" hreflang="en" lang="en">English</a><a href="/zh/articles/dead-end-guide/" hreflang="zh-CN" lang="zh-CN" aria-current=true>简体中文</a><a href="/fr/articles/dead-end-guide/" hreflang="fr" lang="fr">Français</a></div></details><a class="yt" href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#e62117"/></svg><span class="lbl">YouTube</span></a></div></nav>
+<div class="wrap">
+<article class="art">
+<p class="crumb"><a href="/zh/articles/">攻略文章</a> / 角色攻略 / 2026年12月</p>
+<header class="ah"><div class="hero"><img class="pt" src="/img/dead-end.webp?v=14b16751" width="112" height="112" alt="封锁" loading="lazy" style="--rc:#ff4d5e"></div><div><h1>封锁攻略：<b>挑选队友的三条规则</b></h1><p class="by">作者：ChronoMirage · <span class="tier" style="--c:#b57bff">SS</span>神话 · 强袭 · 无畏 · <a href="/zh/#dead-end">角色库中的封锁</a></p></div></header>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/8hdx0agNaow" title="封锁攻略：挑选队友的三条规则" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><ul class="toc" aria-label="本页内容"><li><a href="#_1">技能解析</a></li><li><a href="#_2">三条规则</a></li><li><a href="#_6">适合和封锁搭配的角色</a></li><li><a href="#_13">形态超载与天赋</a></li><li><a href="#_16">总结与我的阵容</a></li></ul>
+<div class="body">
+<!--body-->
+<p>封锁是《变形金刚：永恒之战》里最强的角色之一（<strong>S 级</strong>），但他有点奇怪。想发挥出他的全部实力，就得挑剔他的队友。他要的是三件事：</p>
+<ol>
+<li>队友的终结技<strong>不要</strong>是控制技能，尤其是群体控制。</li>
+<li>队友要<strong>经常</strong>放终结技。</li>
+<li>队友要在<strong>不同的时间</strong>放终结技，中间有间隔，而不是同时放。</li>
+</ol>
+<div class="adslot" data-ad="article-top" data-kind="display"></div>
+<h2 id="_1">技能解析</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>类型</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>气压炮击</td>
+<td>终结技</td>
+<td>对全体敌人造成 170% 攻击力的伤害（2 级 230%），并封闭 3 秒（3 级 4.5 秒）</td>
+</tr>
+<tr>
+<td>电磁阻断</td>
+<td>循环</td>
+<td>对正对面的敌人造成 230% 攻击力的伤害（2 级 340%），并使其失衡 3 秒（3 级 4 秒）；4 级时，如果目标已被封闭，封闭时间延长到 4 秒</td>
+</tr>
+<tr>
+<td>陷阱</td>
+<td>开场</td>
+<td>战斗开始的前 5 秒，全体敌人的攻击力和攻击速度降低 15%（2 级 25%，红3星 35%）</td>
+</tr>
+<tr>
+<td>全域封锁</td>
+<td>被动</td>
+<td>任意队友释放终结技时，封闭全体敌人 1.5 秒（红4星 2 秒，红5星 2.5 秒）</td>
+</tr>
+</tbody>
+</table></div>
+<p>被封闭的敌人无法释放终结技。</p>
+<p>全域封锁就是封锁特别的地方。实际效果是，队友的每个终结技都附带了一次封闭。那三条规则就是从这里来的。</p>
+<h2 id="_2">三条规则</h2>
+<h3 id="_3">规则一：不要控制型终结技</h3>
+<p>大多数人忽略的就是这一条。如果队友的终结技本身已经是控制技能，尤其是群体控制，封锁的封闭就会叠在上面，等于什么也没增加。</p>
+<p>最明显的例子是声波。他的终结技会沉默敌人，敌人本来就已经不能释放主动技能了。这时封锁再封闭他们，这次封闭就完全浪费了。</p>
+<p>循环技能带控制没关系。它们触发的时候，敌人不一定处于封闭状态，所以重叠不多。</p>
+<p>我们通常觉得控制技能很强。但如果你想让封锁发挥作用，就要反着来。另外四个位置放能保护、能治疗或伤害高、但没有控制的角色。这样的队伍缺的正是控制，这时封锁作为第五个角色就非常舒服。拥有强力群控的角色可以放到另一支队伍。</p>
+<h3 id="_4">规则二：经常放终结技</h3>
+<p>队友每放一次终结技，就多一次封闭。队伍放得越多，敌人被锁住的次数就越多。有了他的天赋，每次封闭还会给封锁 1000 点能量，他自己的终结技也会更快回来。</p>
+<p>但这不只是队伍攒能量快不快的问题，还关系到节奏。</p>
+<h3 id="_5">规则三：在不同的时间放终结技</h3>
+<p>如果所有队友攒能量的速度一样，他们就会同时放终结技。封闭重叠在一起，又浪费了。封锁喜欢按自己节奏攒终结技的队友。</p>
+<div class="adslot" data-ad="article-mid" data-kind="inarticle"></div>
+<h2 id="_6">适合和封锁搭配的角色</h2>
+<h3 id="_7">救护车</h3>
+<p>救护车是很好的搭档，而且原因不是他们有联结。他们的联结会提高对低血量角色的伤害，但两个人都不是输出。真正的原因有三个：</p>
+<ol>
+<li>救护车的终结技没有控制。</li>
+<li>3 级时，他的终结技每秒为全体队友恢复 400 点能量，持续 5 秒。能量更多，终结技就更多，封闭也更多。</li>
+<li>他的被动「振奋」在场上有 3 名或以上队友时，提升自己 8% 的攻击速度，红5星时最高 20%。他攒能量比一般队友快，所以有自己的节奏。</li>
+</ol>
+<p>他们之间还有一个特殊的互动。队友受到致命伤害时，救护车的「末日郎中」会把他撤出战斗进行治疗。如果这个队友是封锁，他在场外时被动仍然有效。你的队伍每放一次终结技，照样会封闭敌人。</p>
+<p>所以有救护车的时候，你可以把封锁放在前排 2 号位，让他在被撤走之前先扛一些伤害。封锁是强袭角色，基础属性本来就偏肉一点。伤害不是他的主要工作，所以可以主要堆生命和防御，而不是攻击力。</p>
+<h3 id="_8">钢锁</h3>
+<p>钢锁非常强，他的终结技是伤害和燃烧，不是控制。恐龙形态下，他每秒恢复 400 点能量（红3星 600 点），而且只给自己。所以他的终结技有自己的节奏，和别人都不同。</p>
+<h3 id="_9">千斤顶</h3>
+<p>千斤顶自身的能量获取比正常快 20%（红5星 30%），所以他的节奏和队伍其他人不一样。他的终结技确实带一点控制：导弹会随机造成失衡或沉默。但这种控制不稳定，也不是群体的，所以和封闭重叠不多。</p>
+<h3 id="_10">吊钩</h3>
+<p>吊钩能让整支队伍更快放出终结技。他的开场技能在战斗前 5 秒给全体队友额外的能量。循环技能为生命最低的两名队友恢复生命和能量。因为一次只给两个人，它也会让队伍错开释放时间，这正是封锁需要的。而且他的终结技保护前排，没有控制。</p>
+<h3 id="_11">例外：擎天柱</h3>
+<p>擎天柱是唯一一个终结技带群体控制、却仍然和封锁非常搭的角色。他的终结技会击倒全体敌人，这部分确实重叠。但他的光环每 3 秒给全体队友额外的能量，和封锁这种依赖终结技的打法完美契合。他们都是无畏性格，而且有联结。大多数联结都不强，不值得为它改阵容。但我认为这个是最好的：战斗 10 秒后提升攻击力和能量恢复，正是封锁需要的。</p>
+<p>如果不想用擎天柱当先锋，可以换成<strong>汽车大师</strong>或<strong>开路先锋</strong>。</p>
+<h3 id="_12">警车</h3>
+<p>警车的终结技也不是控制技能。他最大的弱点是战斗开头，也就是放出第一个终结技之前，而封锁的「陷阱」一开场就降低敌人的攻击力和攻击速度，正好盖住这段时间。</p>
+<h2 id="_13">形态超载与天赋</h2>
+<p>没有这两项强化，封锁也已经很强，但它们都会让他强很多。</p>
+<h3 id="_14">形态超载</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>超载等级</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lv.1</td>
+<td>电磁阻断造成 420% 攻击力的伤害</td>
+</tr>
+<tr>
+<td>Lv.10</td>
+<td>电磁阻断失衡 5 秒</td>
+</tr>
+<tr>
+<td>Lv.20</td>
+<td>陷阱持续 7 秒，足以盖住敌人在 6 到 7 秒时放出的循环技能</td>
+</tr>
+<tr>
+<td>Lv.30</td>
+<td>陷阱还会使全体敌人的能量恢复下降 30%，防御力下降 50%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_15">天赋：完全封闭</h3>
+<p>不是每个角色的天赋都值得投入，但封锁的非常强。</p>
+<p><strong>3/9：</strong> 每当有敌人被封闭，封锁立即恢复 1000 点能量（冷却 4 秒）。所以队友每放一次终结技，封锁就能拿到能量。他自己的终结技也会封闭，所以冷却好了的话，也能返还 1000 点能量。通常是队友先放，封锁拿到 1000 点能量，然后更快放出自己的终结技。他的伤害不算高，但是群体伤害，有时能收掉残血的敌人。我自己有 3/9 天赋，不错，但不夸张。</p>
+<p><strong>9/9</strong> 才是真正夸张的地方：封锁在场时，被封闭的敌人完全无法恢复能量。平时的风险是，你的封闭之间留了一个小空档，敌人挤出一个终结技，局面就翻转了。挑战比你强的敌人时尤其如此，他们哪怕放出一个终结技都可能受不了。有了 9/9 就不会发生：被封闭时，他们放不出终结技，也攒不了能量。我认为这是游戏里最强的天赋之一，仅次于飞标那种真正超模的天赋。</p>
+<h2 id="_16">总结与我的阵容</h2>
+<p>封锁很强，但很怪。他要的队友没有控制型终结技、放得勤、还要错开时间。围绕这一点组队，队伍放出的每个终结技都会锁住敌人。</p>
+<p>我自己的阵容：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前排</td>
+<td>钢锁、开路先锋</td>
+</tr>
+<tr>
+<td>后排</td>
+<td>警车、吊钩、封锁</td>
+</tr>
+</tbody>
+</table></div>
+<p>擎天柱和救护车放在我的第二支队伍。</p>
+<div class="adslot" data-ad="article-end" data-kind="display"></div>
+<!--/body-->
+</div>
+<nav class="pn" aria-label="更多文章"><a href="/zh/articles/motormaster/"><small>← 上一篇</small>我严重低估了汽车大师</a><a class="nx" href="/zh/articles/mirage-chaos-explained/"><small>下一篇 →</small>幻影好不好？混乱详解</a></nav>
+</article>
+<footer>制作：<a href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener">ChronoMirage</a>（YouTube）。《变形金刚：永恒之战》的攻略、强度排行和阵容搭配。玩家自制网站，与 Hasbro 及游戏发行商无关。 <span class="fl"><a href="/zh/glossary/">效果词典</a> · <a href="/zh/about/">关于本站</a> · <a href="/zh/privacy/">隐私政策</a></span></footer>
+</div>
+</body>
+</html>

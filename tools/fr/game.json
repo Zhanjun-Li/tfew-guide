@@ -1,0 +1,3182 @@
+{
+"names": {
+"Jetfire": "Jetfire",
+"Hook": "Hook",
+"Blaster": "Blaster",
+"Kickback": "Kickback",
+"Optimus Prime": "Optimus Prime",
+"Hound": "Hound",
+"Skywarp": "Skywarp",
+"Dead End": "Dead End",
+"Grimlock": "Grimlock",
+"Shockwave": "Shockwave",
+"Slag": "Slag",
+"Blitzwing": "Blitzwing",
+"Arcee": "Arcee",
+"Bombshell": "Bombshell",
+"Soundwave": "Soundwave",
+"Prowl": "Prowl",
+"Megatron": "Megatron",
+"Ratchet": "Ratchet",
+"Bluestreak": "Bluestreak",
+"Mirage": "Mirage",
+"Wheeljack": "Wheeljack",
+"Thundercracker": "Thundercracker",
+"First Aid": "First Aid",
+"Starscream": "Starscream",
+"Ironhide": "Ironhide",
+"Motormaster": "Motormaster",
+"Wildrider": "Wildrider",
+"Jazz": "Jazz",
+"Bumblebee": "Bumblebee",
+"Drag Strip": "Drag Strip",
+"Sludge": "Sludge",
+"Trailbreaker": "Trailbreaker",
+"Cliffjumper": "Cliffjumper",
+"Swoop": "Swoop",
+"Snarl": "Snarl",
+"Huffer": "Huffer",
+"Shrapnel": "Shrapnel",
+"Bonecrusher": "Bonecrusher",
+"Long Haul": "Long Haul",
+"Breakdown": "Breakdown",
+"Mixmaster": "Mixmaster",
+"Scavenger": "Scavenger",
+"Sunstreaker": "Sunstreaker",
+"Scrapper": "Scrapper",
+"Sideswipe": "Sideswipe"
+},
+"S": {
+"Hook|Uplift|1": [
+"Élévation",
+"Inspire les deux alliés en première ligne, les empêchant de subir des dégâts pendant 5 secondes et leur rendant chaque seconde un nombre de PV équivalent à 60 % de l’attaque de Hook. Après la fin d’Inspiration, 70 % du total des dégâts subis pendant son effet est progressivement retiré des PV sur 5 secondes"
+],
+"Hook|Uplift|2": [
+"Élévation",
+"Inspiration dure 6 secondes et restaure chaque seconde des PV équivalents à 80 % de l’attaque de Hook"
+],
+"Hook|Uplift|3": [
+"Élévation",
+"Restaure chaque seconde des PV équivalents à 100 % de l’attaque de Hook"
+],
+"Hook|Energy Charge|1": [
+"Charge d’énergie",
+"Répare les 2 alliés ayant le plus faible pourcentage de PV. Chacun récupère des PV équivalents à 180 % de l’attaque et 600 énergie"
+],
+"Hook|Energy Charge|2": [
+"Charge d’énergie",
+"Restaure un nombre de PV égal à 250 % de la puissance d’attaque"
+],
+"Hook|Energy Charge|3": [
+"Charge d’énergie",
+"Restaure 800 énergie"
+],
+"Hook|Energy Charge|4": [
+"Charge d’énergie",
+"Restaure 1 000 points d’énergie"
+],
+"Hook|Power Draw|1": [
+"Extraction de puissance",
+"Pendant les 5 premières secondes du combat, tous les alliés bénéficient de Soin prolongé et récupèrent chaque seconde des PV équivalents à 20 % de l’attaque ainsi que 200 énergie supplémentaires"
+],
+"Hook|Power Draw|2": [
+"Extraction de puissance",
+"Chaque seconde, restaure des PV équivalents à 30 % de l’attaque et récupère 300 énergie en plus"
+],
+"Hook|Power Draw|3": [
+"Extraction de puissance",
+"Chaque seconde, restaure des PV équivalents à 50 % de l’attaque et récupère 400 énergie en plus"
+],
+"Hook|The Perfectionist|1": [
+"Le perfectionniste",
+"Pour chaque tranche de 5 % de PV perdus par les ennemis, les soins qu’ils reçoivent sont réduits de 4 %. Pour chaque tranche de 5 % de PV perdus par les alliés, les soins qu’ils reçoivent augmentent de 4 %"
+],
+"Hook|The Perfectionist|2": [
+"Le perfectionniste",
+"Pour chaque tranche de 5 % de PV perdus par les alliés, les soins qu’ils reçoivent augmentent de 8 %"
+],
+"Hook|The Perfectionist|3": [
+"Le perfectionniste",
+"Pour chaque tranche de 5 % de PV perdus par les ennemis, les soins qu’ils reçoivent sont réduits de 8 %"
+],
+"Grimlock|Flame Jet|1": [
+"Jet de flammes",
+"Inflige des dégâts équivalents à 200 % de l’attaque plus 5 % des PV max de Grimlock aux ennemis de première ligne. En forme de dinosaure, cette aptitude attaque tous les ennemis et applique Brûlure pendant 4 secondes, infligeant 20 % de dégâts d’attaque par seconde et réduisant l’attaque de la cible de 30 %"
+],
+"Grimlock|Flame Jet|2": [
+"Jet de flammes",
+"Inflige des dégâts équivalents à 250 % de l’attaque plus 10 % des PV max de Grimlock"
+],
+"Grimlock|Flame Jet|3": [
+"Jet de flammes",
+"Inflige des dégâts équivalents à 300 % de l’attaque plus 15 % des PV max de Grimlock"
+],
+"Grimlock|Fire Blade Strike|1": [
+"Lame enflammée",
+"Attaque tous les ennemis de première ligne, infligeant des dégâts d’attaque de 160 %. Plus le pourcentage de PV de la cible est élevé, plus les dégâts infligés sont importants, jusqu’à un supplément de 30 %. En Forme Dino, cette aptitude frappe deux fois ; chaque coup inflige 60 % des dégâts de base et repousse la cible pendant 0,5 seconde"
+],
+"Grimlock|Fire Blade Strike|2": [
+"Lame enflammée",
+"Les dégâts de base augmentent à 220 % de l’attaque"
+],
+"Grimlock|Fire Blade Strike|3": [
+"Lame enflammée",
+"Plus le pourcentage de PV de la cible est élevé, plus les dégâts infligés sont importants, jusqu’à +50 %"
+],
+"Grimlock|Fire Blade Strike|4": [
+"Lame enflammée",
+"En Forme Dino, cette aptitude inflige 100 % des dégâts de base par coup"
+],
+"Grimlock|Bold and Assertive|1": [
+"Incarnation téméraire",
+"Chaque attaque normale accorde 1 cumul de Témérité. Chaque aptitude active accorde 3 cumuls de Témérité. Chaque cumul de Témérité augmente la réduction des dégâts de 3 %. À 10 cumuls, tous les cumuls sont consommés et Grimlock entre en Forme Dino, gagnant +100 % d’attaque, +100 % de défense et +30 % de PV max"
+],
+"Grimlock|Bold and Assertive|2": [
+"Incarnation téméraire",
+"En Forme Dino, restaure 400 d’énergie par seconde"
+],
+"Grimlock|Bold and Assertive|3": [
+"Incarnation téméraire",
+"En Forme Dino, restaure 600 d’énergie par seconde"
+],
+"Grimlock|Rending Bite|1": [
+"Morsure déchirante",
+"Chaque fois que Grimlock inflige des dégâts à une cible, applique 1 charge d’Érosion pendant 3 secondes. Sous l’effet de l’Érosion, la cible perd 1 % de ses PV max par seconde (jusqu’à 50 % de l’attaque). Les dégâts d’Érosion sont indépendants de l’attaquant. Jusqu’à 5 charges sur le même Bot"
+],
+"Grimlock|Rending Bite|2": [
+"Morsure déchirante",
+"La durée de l’Érosion augmente à 4 secondes"
+],
+"Grimlock|Rending Bite|3": [
+"Morsure déchirante",
+"En Forme Dino, chaque coup applique 2 charges d’Érosion"
+],
+"Jetfire|Maximum Firepower|1": [
+"Puissance de feu maximale",
+"Lance d’innombrables rayons d’Énergie ailée, infligeant 220 % des dégâts d’attaque à tous les ennemis. Les rayons dissipent tout, supprimant tous les buffs des cibles touchées. Lorsque Jetfire utilise son Ultime, il consomme la moitié de son énergie actuelle. Pour chaque tranche de 1 000 points d’énergie consommés, les dégâts de cette aptitude augmentent de 5 %. Cette aptitude s’active une fois toutes les 12 secondes"
+],
+"Jetfire|Maximum Firepower|2": [
+"Puissance de feu maximale",
+"Cette aptitude s’active une fois toutes les 10 secondes"
+],
+"Jetfire|Maximum Firepower|3": [
+"Puissance de feu maximale",
+"Cette aptitude s’active une fois toutes les 8 secondes"
+],
+"Jetfire|Tracking Missile|1": [
+"Missile de pistage",
+"Inflige 180 % des dégâts d’attaque à tous les ennemis en première ligne et vole 600 points d’énergie"
+],
+"Jetfire|Tracking Missile|2": [
+"Missile de pistage",
+"À l’impact, applique Étourdissement à l’ennemi, l’empêchant d’agir pendant 3 secondes"
+],
+"Jetfire|Tracking Missile|3": [
+"Missile de pistage",
+"Vole 900 points d’énergie"
+],
+"Jetfire|Tracking Missile|4": [
+"Missile de pistage",
+"Inflige 270 % des dégâts d’attaque"
+],
+"Jetfire|Reflective Barrier|1": [
+"Barrière réflective",
+"Au début de la bataille, renvoie toutes les attaques pendant 3 secondes, en renvoyant à l’attaquant uniquement les dégâts et les effets subis par le personnage"
+],
+"Jetfire|Reflective Barrier|2": [
+"Barrière réflective",
+"Au début de la bataille, renvoie toutes les attaques pendant 4 secondes"
+],
+"Jetfire|Reflective Barrier|3": [
+"Barrière réflective",
+"Au début de la bataille, renvoie toutes les attaques pendant 5 secondes"
+],
+"Jetfire|Skyward Surge|1": [
+"Élan vers le ciel",
+"Lorsque Jetfire accumule 3 000/10 000/20 000 énergie en bataille, il évolue en trois étapes : Évolution I : L’énergie maximale atteint le triple de celle d’un Bot standard. Gain d’énergie +25 %. Évolution II : vitesse d’attaque +50 %. Évolution III : Les tirs normaux volent 500 énergie supplémentaire à la cible"
+],
+"Jetfire|Skyward Surge|2": [
+"Élan vers le ciel",
+"Chaque évolution augmente de façon permanente l’attaque de Jetfire de 10 % et sa Célérité de 10 %"
+],
+"Jetfire|Skyward Surge|3": [
+"Élan vers le ciel",
+"Chaque évolution augmente de façon permanente l’attaque de Jetfire de 15 % et sa Célérité de 15 %"
+],
+"Optimus Prime|Heroic Swipe|1": [
+"Coup héroïque",
+"Attaque tous les ennemis, appliquant un Renversement puis déclenche une rafale de coups infligeant des dégâts totaux équivalents à 180 % de l’attaque plus 10 % des PV max d’Optimus Prime. Le coup final applique un Renversement sur les ennemis pendant 1 seconde. Tant que cette aptitude est active, Optimus Prime devient Imparable"
+],
+"Optimus Prime|Heroic Swipe|2": [
+"Coup héroïque",
+"Les dégâts totaux augmentent à 180 % de l’attaque plus 20 % des PV max d’Optimus Prime"
+],
+"Optimus Prime|Heroic Swipe|3": [
+"Coup héroïque",
+"Le coup final inflige Renversement aux ennemis pendant 2 secondes"
+],
+"Optimus Prime|Stun Blast|1": [
+"Tir étourdissant",
+"Tire 3 coups d’affilée. Chaque coup touche un ennemi aléatoire juste devant et inflige des dégâts équivalents à 120 % de l’attaque plus 6 % des PV max d’Optimus Prime. Après le troisième coup, restaure 10 % de ses propres PV max"
+],
+"Optimus Prime|Stun Blast|2": [
+"Tir étourdissant",
+"Inflige des dégâts équivalents à 160 % de l’attaque plus 8 % des PV max d’Optimus Prime"
+],
+"Optimus Prime|Stun Blast|3": [
+"Tir étourdissant",
+"Se confère Réduction des dégâts, réduisant tous les dégâts subis de 30 % pendant 3 secondes"
+],
+"Optimus Prime|Stun Blast|4": [
+"Tir étourdissant",
+"Restaure 20 % des PV max"
+],
+"Optimus Prime|Power of Unity|1": [
+"Pouvoir de l’unité",
+"Au combat, tous les alliés récupèrent 200 points d’énergie supplémentaires toutes les 3 secondes"
+],
+"Optimus Prime|Power of Unity|2": [
+"Pouvoir de l’unité",
+"Récupère 300 points d’énergie supplémentaires toutes les 3 secondes"
+],
+"Optimus Prime|Power of Unity|3": [
+"Pouvoir de l’unité",
+"Récupère 500 points d’énergie supplémentaires toutes les 3 secondes"
+],
+"Optimus Prime|Stand as One|1": [
+"Tenir bon",
+"Devient immunisé dès la première fois où des dégâts mortels sont subis, tout en supprimant tous les effets négatifs. Inébranlable s’active pendant 4 secondes ; tant que cette capacité est active, Optimus Prime ne peut pas battre en retraite et ses PV ne peuvent pas descendre en dessous de 1"
+],
+"Optimus Prime|Stand as One|2": [
+"Tenir bon",
+"Pendant Inébranlable, restaure 10 % des PV max par seconde"
+],
+"Optimus Prime|Stand as One|3": [
+"Tenir bon",
+"Pendant Inébranlable, restaure 1 000 points d’énergie par seconde"
+],
+"Ratchet|Triage|1": [
+"Triage",
+"Passif : Au début de la bataille, Ratchet passe en mode sauvetage, ce qui permet à tous les alliés de récupérer chaque seconde un nombre de PV égal à 25 % de l’attaque de Ratchet. Si Ratchet est contrôlé ou interrompu, Sauvetage se met en pause et reprend après 3 secondes. Actif : Restaure immédiatement la santé de tous les alliés à hauteur de 220 % de l’attaque de Ratchet et augmente les soins de Sauvetage de 100 % pendant 5 secondes"
+],
+"Ratchet|Triage|2": [
+"Triage",
+"Sauvetage restaure chaque seconde la santé de tous les alliés à hauteur de 35 % de l’attaque de Ratchet"
+],
+"Ratchet|Triage|3": [
+"Triage",
+"Lorsqu’elle est activée, tous les alliés récupèrent 400 points d’énergie par seconde pendant 5 secondes"
+],
+"Ratchet|Low Kick|1": [
+"Charge volante",
+"Donne un coup de pied à l’ennemi ayant la plus forte attaque, infligeant 240 % des dégâts d’attaque et provoquant un Renversement pendant 2 secondes"
+],
+"Ratchet|Low Kick|2": [
+"Charge volante",
+"Augmentation d’attaque dans les 4 secondes suivantes, augmentant l’attaque de 15 %"
+],
+"Ratchet|Low Kick|3": [
+"Charge volante",
+"Inflige 320 % des dégâts d’attaque"
+],
+"Ratchet|Low Kick|4": [
+"Charge volante",
+"Si la cible est immunisée contre Renversement, les dégâts augmentent de 30 % et le temps de recharge est réduit de 30 %"
+],
+"Ratchet|Field Medic|1": [
+"Médic de terrain",
+"Lorsqu’un allié subit des dégâts mortels, il est temporairement retiré de la bataille et récupère des PV équivalents à 70 % de l’attaque par seconde de Ratchet. Il revient au combat une fois complètement soigné ou lorsque Ratchet utilise une Ultime. Cet effet se déclenche une fois toutes les 16 secondes"
+],
+"Ratchet|Field Medic|2": [
+"Médic de terrain",
+"Cet effet se déclenche une fois toutes les 12 secondes"
+],
+"Ratchet|Field Medic|3": [
+"Médic de terrain",
+"Cet effet se déclenche une fois toutes les 8 secondes"
+],
+"Ratchet|Pull Together|1": [
+"Union des forces",
+"Lorsque 3 Bots alliés ou plus sont en vie, augmente l’attaque et la vitesse d’attaque de 8 %. Lorsqu’il y en a moins de 3 en vie, augmente la défense et la réduction des dégâts de 8 % (les Bots temporairement retirés de la bataille ne sont pas pris en compte)"
+],
+"Ratchet|Pull Together|2": [
+"Union des forces",
+"Lorsque 3 Bots alliés ou plus sont en vie, augmente l’attaque et la vitesse d’attaque de 12 %. Lorsqu’il y en a moins de 3 en vie, augmente la défense et la réduction des dégâts de 12 %"
+],
+"Ratchet|Pull Together|3": [
+"Union des forces",
+"Lorsque 3 Bots alliés ou plus sont en vie, augmente l’attaque et la vitesse d’attaque de 20 %. Lorsqu’il y en a moins de 3 en vie, augmente la défense et la réduction des dégâts de 20 %"
+],
+"Prowl|Tactical Master|1": [
+"Maître tacticien",
+"Inflige à tous les ennemis des dégâts équivalents à 200 % de l’attaque, puis Prowl entre en mode Analyse de bataille pendant 5 secondes, ordonnant à tous les alliés d’agir avec une vitesse d’attaque et un taux d’esquive augmentés de 20 %"
+],
+"Prowl|Tactical Master|2": [
+"Maître tacticien",
+"En mode Analyse de bataille, Prowl réduit également la vitesse d’attaque et le taux de réussite des attaques ennemies de 20 %"
+],
+"Prowl|Tactical Master|3": [
+"Maître tacticien",
+"L’Analyse de bataille dure 7 secondes"
+],
+"Prowl|Homing Fire|1": [
+"Tir à tête chercheuse",
+"Actif : Lance un Tir à Tête Chercheuse sur les ennemis situés en arrière-plan, infligeant 140 % de dégâts d’attaque. Passif : En mode Analyse de bataille, lorsqu’un ennemi utilise une aptitude active, Prowl a 50 % de chances de tirer automatiquement 1 Tir à Tête Chercheuse sur cette cible, infligeant 100 % de dégâts d’attaque et ayant 25 % de chances d’interrompre son action"
+],
+"Prowl|Homing Fire|2": [
+"Tir à tête chercheuse",
+"Pendant l’Analyse de bataille, les dégâts des aptitudes actives augmentent de 30 %"
+],
+"Prowl|Homing Fire|3": [
+"Tir à tête chercheuse",
+"Les dégâts de base de l’aptitude active ont été augmentés à 200 % de l’attaque"
+],
+"Prowl|Homing Fire|4": [
+"Tir à tête chercheuse",
+"Prowl a 100 % de chances de lancer automatiquement 1 Tir à Tête Chercheuse sur n’importe quel ennemi utilisant une aptitude active"
+],
+"Prowl|Fighting Withdrawal|1": [
+"Repli combatif",
+"Actif : Confère aux 2 alliés ayant le moins de PV un bouclier équivalent à 240 % de l’attaque de Prowl, d’une durée de 6 secondes. Passif : Pendant l’Analyse de bataille, lorsque des ennemis attaquent Prowl à travers les boucliers générés par Repli Combatif, Prowl a 25 % de chances de tirer automatiquement 1 Tir à Tête Chercheuse sur cette cible, infligeant 100 % de dégâts d’attaque avec 25 % de chances d’interrompre son action"
+],
+"Prowl|Fighting Withdrawal|2": [
+"Repli combatif",
+"Pendant l’Analyse de bataille, l’effet bouclier est augmenté de 30 %"
+],
+"Prowl|Fighting Withdrawal|3": [
+"Repli combatif",
+"Lorsqu’il est en mode Analyse de bataille, Prowl a 50 % de chances de tirer automatiquement 1 Tir à Tête Chercheuse sur tout ennemi qui attaque un bouclier accordé par Repli Combatif"
+],
+"Prowl|Acid Pellets|1": [
+"Billes d’acide",
+"Après avoir utilisé une aptitude active ou tiré un Tir à Tête Chercheuse, le prochain tir normal de Prowl projette une bille d’acide corrosif sur un ennemi aléatoire, infligeant 50 % de dégâts d’attaque et appliquant Corrosion pendant 4 secondes. Tant que cet effet est actif, la défense de la cible diminue de 30 % et elle subit 30 % de dégâts d’attaque par seconde"
+],
+"Prowl|Acid Pellets|2": [
+"Billes d’acide",
+"Le Tir Acide inflige 100 % de dégâts d’attaque"
+],
+"Prowl|Acid Pellets|3": [
+"Billes d’acide",
+"La durée de Corrosion est de 5 secondes"
+],
+"Dead End|Air Blast|1": [
+"Souffle aérien",
+"Attaque tous les ennemis, infligeant 170 % des dégâts d’attaque et appliquant Sceau, empêchant l’utilisation des Ultimes pendant 3 secondes"
+],
+"Dead End|Air Blast|2": [
+"Souffle aérien",
+"Inflige 230 % des dégâts d’attaque"
+],
+"Dead End|Air Blast|3": [
+"Souffle aérien",
+"Sceau : la durée passe à 4,5 secondes"
+],
+"Dead End|EMP Blockade|1": [
+"Blocus EMP",
+"Attaque l’ennemi en face, infligeant 230 % des dégâts d’attaque et appliquant Déséquilibre pendant 3 secondes"
+],
+"Dead End|EMP Blockade|2": [
+"Blocus EMP",
+"Inflige 340 % des dégâts d’attaque"
+],
+"Dead End|EMP Blockade|3": [
+"Blocus EMP",
+"Applique Déséquilibre pendant 4 secondes"
+],
+"Dead End|EMP Blockade|4": [
+"Blocus EMP",
+"Si la cible est scellée, la durée du Sceau est prolongée à 4 secondes"
+],
+"Dead End|Trap|1": [
+"Piège",
+"Au début de la bataille, crée un piège qui réduit l’attaque et la vitesse d’attaque de tous les ennemis de 15 % pendant 5 secondes"
+],
+"Dead End|Trap|2": [
+"Piège",
+"Réduit l’attaque et la vitesse d’attaque de tous les ennemis de 25 % pendant 5 secondes"
+],
+"Dead End|Trap|3": [
+"Piège",
+"Réduit l’attaque et la vitesse d’attaque de tous les ennemis de 35 % pendant 5 secondes"
+],
+"Dead End|Complete Lockdown|1": [
+"Verrouillage complet",
+"Lorsqu’un autre allié lance une capacité Ultime, applique Sceau à tous les ennemis pendant 1,5 seconde"
+],
+"Dead End|Complete Lockdown|2": [
+"Verrouillage complet",
+"Applique Sceau à tous les ennemis pendant 2 secondes"
+],
+"Dead End|Complete Lockdown|3": [
+"Verrouillage complet",
+"Applique Sceau à tous les ennemis pendant 2,5 secondes"
+],
+"Bluestreak|Fire at Will|1": [
+"Tirer à volonté",
+"Peut transporter jusqu’à 8 missiles en bataille. Le nombre de missiles est au maximum dès le début de la bataille. Actif : Recharge immédiatement les missiles jusqu’au maximum, puis lance jusqu’à 4 missiles consécutifs sur 2 ennemis en arrière-plan. Chaque missile inflige 150 % des dégâts d’attaque"
+],
+"Bluestreak|Fire at Will|2": [
+"Tirer à volonté",
+"Chaque missile inflige en outre des dégâts équivalents à 15 % des PV manquants de la cible"
+],
+"Bluestreak|Fire at Will|3": [
+"Tirer à volonté",
+"Lance jusqu’à 6 missiles consécutifs"
+],
+"Bluestreak|Load & Launch|1": [
+"Charger et lancer",
+"Lance immédiatement 2 missiles sur 2 ennemis choisis au hasard. Chaque missile inflige 120 % des dégâts d’attaque et provoque un Repoussement. S’il ne reste pas assez de missiles, 2 sont immédiatement rechargés et le temps de recharge suivant de cette aptitude est réduit de 50 %"
+],
+"Bluestreak|Load & Launch|2": [
+"Charger et lancer",
+"Chaque missile inflige 180 % des dégâts d’attaque et provoque un Repoussement"
+],
+"Bluestreak|Load & Launch|3": [
+"Charger et lancer",
+"Lance 4 missiles sur 2 ennemis choisis au hasard. Si le nombre de missiles est insuffisant, 4 sont immédiatement rechargés"
+],
+"Bluestreak|Load & Launch|4": [
+"Charger et lancer",
+"Si les missiles sont rechargés en raison d’un manque de munitions, le temps de recharge suivant est réduit de 75 %"
+],
+"Bluestreak|Ion Beam|1": [
+"Rayon ionique",
+"Toutes les 4 attaques normales, un Rayon Ionique est tiré sur l’ennemi ayant la plus forte attaque, infligeant 140 % des dégâts d’attaque et appliquant Verrouillage de Missile pendant 4 secondes. Tant que cet effet est actif, les missiles de Bluestreak ciblent toujours cet ennemi"
+],
+"Bluestreak|Ion Beam|2": [
+"Rayon ionique",
+"Inflige 220 % de dégâts d’attaque"
+],
+"Bluestreak|Ion Beam|3": [
+"Rayon ionique",
+"Le Verrouillage de Missile dure 6 secondes"
+],
+"Bluestreak|Press the Advantage|1": [
+"Tirer parti de l’avantage",
+"Une fois la bataille engagée, recharge automatiquement 1 missile toutes les 6 secondes. Chaque missile tiré au cours de cette bataille augmente l’attaque de Bluestreak de 5 %, jusqu’à 60 %"
+],
+"Bluestreak|Press the Advantage|2": [
+"Tirer parti de l’avantage",
+"Lorsqu’un ennemi est vaincu, tous les alliés gagnent 10 % d’attaque et 10 points de Célérité, cumulables jusqu’à 3 fois. Bluestreak gagne également 2 missiles immédiatement"
+],
+"Bluestreak|Press the Advantage|3": [
+"Tirer parti de l’avantage",
+"Lorsqu’un ennemi est vaincu, Bluestreak gagne immédiatement 3 missiles"
+],
+"Megatron|Oppressive Bombardment|1": [
+"Bombardement oppressif",
+"Megatron restaure 30 % de ses PV max, puis entre en forme de Tank pendant 8 secondes. Lorsqu’il entre en forme de Tank, il tire immédiatement un obus massif sur tous les ennemis, infligeant des dégâts équivalents à 180 % de l’attaque et appliquant Renversement pendant 1 seconde. Ensuite, Megatron tire un obus sur tous les ennemis toutes les 2 secondes, infligeant dégâts réels équivalents à 50 % de l’attaque plus 5 % des PV max de la cible. Ces attaques comptent comme des attaques normales, et leur intervalle de tir ne peut pas être réduit. Megatron repasse en forme de Robot après 8 secondes"
+],
+"Megatron|Oppressive Bombardment|2": [
+"Bombardement oppressif",
+"En forme de Tank, l’intervalle de tir de base est réduit à 1,5 seconde et est affecté par la VIT. ATQ, mais ne peut pas être réduit en dessous de 1 seconde"
+],
+"Megatron|Oppressive Bombardment|3": [
+"Bombardement oppressif",
+"Le premier coup inflige 260 % des dégâts d’attaque. Chaque obus suivant inflige dégâts réels équivalents à 75 % de l’attaque plus 7,5 % des PV max de la cible"
+],
+"Megatron|Resilient Leader|1": [
+"Chef résilient",
+"Au début de la bataille, un bouclier équivalent à 60 % des PV max est actif. Tant que le bouclier est actif, une immunité aux effets de contrôle est accordée pendant jusqu’à 6 secondes"
+],
+"Megatron|Resilient Leader|2": [
+"Chef résilient",
+"Tant que le bouclier est actif, l’attaque et la défense de Megatron augmentent de 4 % par seconde. Si le bouclier reste intact après 6 secondes, Megatron gagne de façon permanente 15 % de taux critique et de dégâts critiques jusqu’à la fin de la bataille"
+],
+"Megatron|Resilient Leader|3": [
+"Chef résilient",
+"Tant que le bouclier est actif, l’attaque et la défense de Megatron augmentent de 6 % par seconde"
+],
+"Megatron|Fusion Cannon|1": [
+"Canon à fusion",
+"Tire 3 canons sur des ennemis aléatoires, infligeant des dégâts équivalents à 140 % de l’attaque et appliquant Silence pendant 3 secondes. En forme de Tank, cette aptitude tire à la place un obus puissant sur tous les ennemis, infligeant dégâts réels équivalents à 140 % de l’attaque plus 12 % des PV max de la cible, et appliquant Silence pendant 2 secondes"
+],
+"Megatron|Fusion Cannon|2": [
+"Canon à fusion",
+"La durée de Silence passe à 4 secondes"
+],
+"Megatron|Fusion Cannon|3": [
+"Canon à fusion",
+"Les dégâts des missiles augmentent à 210 %. En forme de Tank, l’obus puissant inflige des dégâts réels équivalents à 210 % de l’attaque plus 18 % des PV max de la cible"
+],
+"Megatron|Fusion Cannon|4": [
+"Canon à fusion",
+"Si plusieurs canons touchent le même ennemi, la durée de Silence se cumule jusqu’à 6 secondes"
+],
+"Megatron|Suppressive Fire|1": [
+"Tir de suppression",
+"14 secondes après le début de la bataille, une frappe de puissance de feu est déclenchée sur tous les ennemis, infligeant des dégâts réels équivalents à 25 % de leurs PV actuels (jusqu’à 1000 % de l’attaque)"
+],
+"Megatron|Suppressive Fire|2": [
+"Tir de suppression",
+"Inflige des dégâts réels équivalents à 35 % des PV actuels à tous les ennemis (jusqu’à 1000 % de l’attaque)"
+],
+"Megatron|Suppressive Fire|3": [
+"Tir de suppression",
+"Inflige des dégâts réels équivalents à 50 % des PV actuels à tous les ennemis (jusqu’à 1000 % de l’attaque)"
+],
+"First Aid|Peace Keeper|1": [
+"Gardien de la paix",
+"Restaure immédiatement 17 % de PV max de tous les alliés et soigne 6 % de leur santé maximale par seconde pendant 3 secondes. Applique également Déséquilibre à tous les ennemis, les empêchant d’effectuer des attaques normales pendant 3 secondes"
+],
+"First Aid|Peace Keeper|2": [
+"Gardien de la paix",
+"Soigne 10 % de PV max par seconde"
+],
+"First Aid|Peace Keeper|3": [
+"Gardien de la paix",
+"Déséquilibre dure 4 secondes"
+],
+"First Aid|Selfless Repairs|1": [
+"Réparations altruistes",
+"Répare les alliés en première ligne, restaurant des PV équivalents à 20 % des PV max de First Aid"
+],
+"First Aid|Selfless Repairs|2": [
+"Réparations altruistes",
+"Accorde également aux alliés en première ligne Réduction des dégâts, réduisant les dégâts subis de 12 % pendant 4 secondes"
+],
+"First Aid|Selfless Repairs|3": [
+"Réparations altruistes",
+"Les alliés en première ligne restaurent des PV équivalents à 25 % des PV max de First Aid"
+],
+"First Aid|Selfless Repairs|4": [
+"Réparations altruistes",
+"Réduit également les dégâts subis par les alliés en première ligne de 20 % pendant 5 secondes"
+],
+"First Aid|Emergency Treatment|1": [
+"Traitement d’urgence",
+"Lorsque des attaques normales touchent leur cible, chaque coup soigne également l’allié ayant le moins de PV, à hauteur de 60 % de la puissance d’attaque de First Aid"
+],
+"First Aid|Emergency Treatment|2": [
+"Traitement d’urgence",
+"Soigne 90 % de la puissance d’attaque de First Aid"
+],
+"First Aid|Emergency Treatment|3": [
+"Traitement d’urgence",
+"Soigne 120 % de la puissance d’attaque de First Aid"
+],
+"First Aid|Maintenance|1": [
+"Maintenance",
+"À chaque fois qu’un allié est soigné, sa défense et sa Résilience critique augmentent de 1 %, avec un cumul pouvant aller jusqu’à 10 fois jusqu’à la fin de la bataille"
+],
+"First Aid|Maintenance|2": [
+"Maintenance",
+"La défense et la Résilience critique augmentent de 1,5 % à chaque fois"
+],
+"First Aid|Maintenance|3": [
+"Maintenance",
+"La défense et la Résilience critique augmentent de 2 % à chaque fois"
+],
+"Thundercracker|Sonic Boom|1": [
+"Bang supersonique",
+"Inflige 180 % des dégâts d’attaque aux ennemis en arrière-plan et applique Brûlure pendant 4 secondes. Brûlure inflige 30 % des dégâts d’attaque par seconde et réduit l’attaque de l’ennemi de 30 %"
+],
+"Thundercracker|Sonic Boom|2": [
+"Bang supersonique",
+"À l’impact, toutes les Bombes à Retardement sur la cible explosent. Si l’une d’entre elles explose, applique Étourdissement pendant 3 secondes"
+],
+"Thundercracker|Sonic Boom|3": [
+"Bang supersonique",
+"Inflige 270 % de dégâts d’attaque et provoque un Brûlure qui dure 5 secondes"
+],
+"Thundercracker|Time Bomb|1": [
+"Bombe à retardement",
+"Tire 3 balles. Chaque balle inflige 70 % des dégâts d’attaque à des ennemis aléatoires et applique 1 Bombe à Retardement. La bombe explose après 10 secondes, infligeant 100 % des dégâts d’attaque de Thundercracker et 10 % de PV max de la cible sous forme de dégâts réels (jusqu’à 500 % des dégâts d’attaque). Chaque ennemi peut être affecté par jusqu’à 2 Bombes à Retardement, et chaque bombe dispose de son propre compte à rebours"
+],
+"Thundercracker|Time Bomb|2": [
+"Bombe à retardement",
+"Inflige 120 % de dégâts d’attaque"
+],
+"Thundercracker|Time Bomb|3": [
+"Bombe à retardement",
+"Chaque ennemi peut porter jusqu’à 3 Bombes à Retardement"
+],
+"Thundercracker|Time Bomb|4": [
+"Bombe à retardement",
+"Inflige 170 % de dégâts d’attaque"
+],
+"Thundercracker|Heat Wave|1": [
+"Vague de chaleur",
+"Au début de la bataille, inflige à tous les ennemis des dégâts équivalents à 60 % des dégâts d’attaque et leur applique 1 Bombe à Retardement"
+],
+"Thundercracker|Heat Wave|2": [
+"Vague de chaleur",
+"Inflige 100 % des dégâts d’attaque"
+],
+"Thundercracker|Heat Wave|3": [
+"Vague de chaleur",
+"Inflige 150 % de dégâts d’attaque"
+],
+"Thundercracker|Intimidation|1": [
+"Intimidation",
+"Toutes les 11 secondes, inflige 1 Bombe à Retardement à l’ennemi qui en a le moins"
+],
+"Thundercracker|Intimidation|2": [
+"Intimidation",
+"Utilisé une fois toutes les 8 secondes"
+],
+"Thundercracker|Intimidation|3": [
+"Intimidation",
+"Utilisé une fois toutes les 5 secondes"
+],
+"Hound|Holo-Field|1": [
+"Champ holographique",
+"Hound projette une illusion et crée un Champ Holographique appliquant un effet d’environnement, réduisant les chances de toucher des ennemis de 25 %. Hound tire ensuite de véritables projectiles sur les ennemis de l’arrière-garde, leur infligeant 260 % des dégâts d’attaque et les réduisant au silence pendant 3 secondes. Le Champ Holographique est un effet d’environnement qui ne peut être dissipé ni supprimé par des moyens normaux. Tant qu’il se trouve dans le Champ Holographique, Hound est immunisé contre la plupart des effets de contrôle"
+],
+"Hound|Holo-Field|2": [
+"Champ holographique",
+"Dans le Champ Holographique, les chances de toucher des ennemis sont réduites de 35 %"
+],
+"Hound|Holo-Field|3": [
+"Champ holographique",
+"Le missile réduit la cible au silence pendant 4 secondes"
+],
+"Hound|Shoulder Cannon|1": [
+"Canon d’épaule",
+"Tire des roquettes d’épaule sur 2 ennemis aléatoires, infligeant 140 % de dégâts d’attaque et réduisant leur vitesse de 30 pendant 4,5 secondes"
+],
+"Hound|Shoulder Cannon|2": [
+"Canon d’épaule",
+"Le ralentissement dure 6 secondes"
+],
+"Hound|Shoulder Cannon|3": [
+"Canon d’épaule",
+"Inflige 200 % de dégâts d’attaque. À l’intérieur du Champ Holographique, cette aptitude inflige Renversement aux cibles pendant 1,5 seconde"
+],
+"Hound|Shoulder Cannon|4": [
+"Canon d’épaule",
+"Les cibles sont ralenties de 45"
+],
+"Hound|Rapid Charging|1": [
+"Charge rapide",
+"Les attaques de Hound appliquent une marque de projection qui dure 4 secondes. Lorsqu’un ennemi marqué utilise ensuite une aptitude active, la marque se déclenche, infligeant 160 % des dégâts d’attaque et appliquant Étourdissement pendant 1 seconde. Après déclenchement, le même ennemi ne peut pas être marqué à nouveau pendant 8 secondes"
+],
+"Hound|Rapid Charging|2": [
+"Charge rapide",
+"Inflige 280 % de dégâts d’attaque et applique Étourdissement pendant 2 secondes"
+],
+"Hound|Rapid Charging|3": [
+"Charge rapide",
+"Après déclenchement, le même ennemi ne peut pas être marqué à nouveau pendant 6 secondes"
+],
+"Hound|Agility|1": [
+"Agilité",
+"Au début de la bataille, déploie automatiquement un Champ Holographique pendant 4 secondes"
+],
+"Hound|Agility|2": [
+"Agilité",
+"Au début du combat, un Champ Holographique est automatiquement déployé pendant 5 secondes"
+],
+"Hound|Agility|3": [
+"Agilité",
+"Au début du combat, un Champ Holographique est automatiquement déployé pendant 6 secondes"
+],
+"Starscream|Triple Threat|1": [
+"Triple menace",
+"Inflige 210 % des dégâts d’attaque à 3 ennemis aléatoires et leur applique Réduction du gain d’énergie, réduisant leur gain d’énergie de 20 % pendant 5 secondes"
+],
+"Starscream|Triple Threat|2": [
+"Triple menace",
+"Inflige 320 % des dégâts d’attaque"
+],
+"Starscream|Triple Threat|3": [
+"Triple menace",
+"Réduction du gain d’énergie réduit le gain d’énergie de l’ennemi de 30 % pendant 6 secondes"
+],
+"Starscream|Null-Ray|1": [
+"Rayon d’annihilation",
+"Lance un Rayon d’Annihilation sur l’ennemi ayant la plus forte attaque, infligeant 240 % des dégâts d’attaque et appliquant un effet de gel pendant 2,5 secondes. Tant qu’elle est gelée, la cible ne peut pas agir"
+],
+"Starscream|Null-Ray|2": [
+"Rayon d’annihilation",
+"Vole jusqu’à 1 500 points d’énergie lorsqu’il est utilisé"
+],
+"Starscream|Null-Ray|3": [
+"Rayon d’annihilation",
+"Inflige 350 % des dégâts d’attaque"
+],
+"Starscream|Null-Ray|4": [
+"Rayon d’annihilation",
+"L’effet de gel dure 3,5 secondes"
+],
+"Starscream|Dismiss|1": [
+"Renvoyer",
+"Lorsqu’un ennemi bat en retraite, Starscream récupère 30 % de ses PV max. Lorsque des alliés battent en retraite, la régénération est réduite de moitié"
+],
+"Starscream|Dismiss|2": [
+"Renvoyer",
+"Lorsqu’un ennemi bat en retraite, Starscream gagne 20 % en attaque et en défense, jusqu’à 120 %. Lorsque des alliés battent en retraite, ces gains sont divisés par deux"
+],
+"Starscream|Dismiss|3": [
+"Renvoyer",
+"Lorsqu’un ennemi bat en retraite, Starscream gagne 30 % en attaque et en défense, jusqu’à 180 %. Lorsque des alliés battent en retraite, ces gains sont divisés par deux"
+],
+"Starscream|Ambitions|1": [
+"Ambitions",
+"Inflige 10 % de dégâts supplémentaires. Si l’attaque d’un ennemi est inférieure à celle de Starscream, inflige-lui 10 % de dégâts supplémentaires"
+],
+"Starscream|Ambitions|2": [
+"Ambitions",
+"Subit 10 % de dégâts en moins. Si l’attaque d’un ennemi est supérieure à celle de Starscream, subit 10 % de dégâts supplémentaires en moins de sa part"
+],
+"Starscream|Ambitions|3": [
+"Ambitions",
+"Si l’attaque d’un ennemi est inférieure à celle de Starscream, inflige-lui 20 % de dégâts supplémentaires. Si l’attaque d’un ennemi est supérieure à celle de Starscream, subit 20 % de dégâts en moins de sa part"
+],
+"Soundwave|Spy Cassettes|1": [
+"Cassettes espion",
+"Convoque toutes les unités Cassettes Espion pour attaquer, infligeant 140 % des dégâts d’attaque et appliquant Silence pendant 3 secondes. Pendant Silence, les ennemis ne peuvent pas utiliser d’aptitudes actives"
+],
+"Soundwave|Spy Cassettes|2": [
+"Cassettes espion",
+"Inflige 210 % de dégâts d’attaque"
+],
+"Soundwave|Spy Cassettes|3": [
+"Cassettes espion",
+"Une fois que Silence prend fin, applique Déséquilibre pendant 3 secondes, empêchant l’ennemi d’effectuer des attaques normales"
+],
+"Soundwave|Furious Bite|1": [
+"Morsure furieuse",
+"Invoque Ravage pour attaquer l’ennemi le plus proche, infligeant 240 % des dégâts d’attaque et appliquant Déchirure pendant 4 secondes, infligeant 20 % des dégâts d’attaque par seconde et réduisant les dégâts infligés par la cible de 15 %"
+],
+"Soundwave|Furious Bite|2": [
+"Morsure furieuse",
+"Ravage inflige 320 % des dégâts d’attaque"
+],
+"Soundwave|Furious Bite|3": [
+"Morsure furieuse",
+"Pendant Déchirure, 25 % des dégâts d’attaque sont infligés chaque seconde"
+],
+"Soundwave|Furious Bite|4": [
+"Morsure furieuse",
+"Pendant Déchirure, 35 % des dégâts d’attaque sont infligés chaque seconde"
+],
+"Soundwave|Aerial Suppression|1": [
+"Suppression aérienne",
+"Invoque Laserbeak pour attaquer tous les ennemis de l’arrière-garde, infligeant 130 % des dégâts d’attaque et les étourdissant pendant 2 seconde"
+],
+"Soundwave|Aerial Suppression|2": [
+"Suppression aérienne",
+"Inflige 220 % des dégâts d’attaque"
+],
+"Soundwave|Aerial Suppression|3": [
+"Suppression aérienne",
+"Étourdissement dure 3 secondes"
+],
+"Soundwave|Coordinated Combat|1": [
+"Combat coordonné",
+"Dès qu’un allié a effectué 4 attaques normales, Soundwave inflige immédiatement 45 % des dégâts d’attaque à un ennemi aléatoire, puis applique aléatoirement Étourdissement, Silence, Déséquilibre ou Déchirure pendant 2 secondes. Déchirure inflige 30 % des dégâts d’attaque par seconde et réduit les dégâts infligés par la cible de 15 %"
+],
+"Soundwave|Coordinated Combat|2": [
+"Combat coordonné",
+"Inflige 70 % des dégâts d’attaque"
+],
+"Soundwave|Coordinated Combat|3": [
+"Combat coordonné",
+"Étourdissement, Silence, Déséquilibre et Déchirure durent 3 secondes"
+],
+"Skywarp|Heat Seekers|1": [
+"Missiles à tête chercheuse",
+"Lance des missiles sur les 3 ennemis devant, infligeant un total de 450 % de dégâts d’attaque. Chaque instance de dégâts réduit la défense de la cible de 4 %. Cela se cumule, et la réduction de défense dure seulement jusqu’à la fin de l’aptitude. Moins il y a de cibles touchées, plus les dégâts sont élevés, jusqu’à un supplément de 60 %"
+],
+"Skywarp|Heat Seekers|2": [
+"Missiles à tête chercheuse",
+"Chaque coup réduit la défense de la cible de 7 %"
+],
+"Skywarp|Heat Seekers|3": [
+"Missiles à tête chercheuse",
+"Chaque coup réduit la défense de la cible de 10 %"
+],
+"Skywarp|Enhanced Shot|1": [
+"Tir renforcé",
+"Passe en mode Tir renforcé pendant 6 secondes. Pendant cette durée, tous les tirs normaux deviennent de puissants Tirs Renforcés. Les dégâts de Tir Renforcé augmentent de 80 % et appliquent Court-circuit pendant 5 secondes à l’impact. Sous Court-circuit, la cible subit chaque seconde des dégâts équivalents à 20 % de l’attaque de Skywarp et reçoit 25 % de dégâts supplémentaires. Tir renforcé augmente également les dégâts de Missiles à Tête Chercheuse, mais son efficacité est réduite de 50 %"
+],
+"Skywarp|Enhanced Shot|2": [
+"Tir renforcé",
+"Les dégâts de Tir Renforcé augmentent de 120 %"
+],
+"Skywarp|Enhanced Shot|3": [
+"Tir renforcé",
+"Le mode Tir Renforcé dure 9 secondes"
+],
+"Skywarp|Enhanced Shot|4": [
+"Tir renforcé",
+"Les dégâts de Tir Renforcé augmentent de 160 %"
+],
+"Skywarp|Teleport|1": [
+"Téléportation",
+"Skywarp effectue une esquive parfaite lorsqu’il est touché par une aptitude cyclique, évitant ainsi tous les dégâts et effets. Une esquive réussie restaure des PV équivalents à 120 % de l’attaque et confère Augmentation d’attaque, augmentant l’attaque de 20 % pendant 6 secondes. Se déclenche une fois toutes les 7 secondes"
+],
+"Skywarp|Teleport|2": [
+"Téléportation",
+"En cas d’esquive réussie, des PV équivalents à 180 % de l’attaque sont restaurés et Augmentation d’attaque est renforcée à +25 % d’attaque"
+],
+"Skywarp|Teleport|3": [
+"Téléportation",
+"En cas d’esquive réussie, des PV équivalents à 260 % de l’attaque sont restaurés et Augmentation d’attaque est renforcée à +30 % d’attaque"
+],
+"Skywarp|Spread Terror|1": [
+"Terreur généralisée",
+"Tant que Skywarp est sur le champ de bataille, chaque ennemi vaincu par votre équipe augmente l’attaque de tous les alliés de 10 % jusqu’à la fin du combat. Cet effet peut se cumuler jusqu’à 3 fois"
+],
+"Skywarp|Spread Terror|2": [
+"Terreur généralisée",
+"Tant que Skywarp est sur le champ de bataille, chaque ennemi vaincu par votre équipe restaure instantanément 1 600 énergie à tous les alliés. Cet effet peut se déclencher jusqu’à 5 fois"
+],
+"Skywarp|Spread Terror|3": [
+"Terreur généralisée",
+"Tant que Skywarp est sur le champ de bataille, chaque ennemi vaincu par votre équipe augmente l’attaque de tous les alliés de 15 % jusqu’à la fin du combat. Cet effet peut se cumuler jusqu’à 3 fois"
+],
+"Breakdown|Sonic Paralysis|1": [
+"Paralysie sonique",
+"Aptitude de canalisation : Breakdown se transforme en véhicule et inflige 60 % de ses Dégâts d’attaque toutes les 0,5 seconde aux ennemis en première ligne pendant 2,5 secondes. Chaque coup a 40 % de chances de paralyser les ennemis pendant 1 seconde. La durée est cumulable. Lorsqu’ils sont paralysés, les ennemis voient leurs actions interrompues et perdent 600 points d’énergie"
+],
+"Breakdown|Sonic Paralysis|2": [
+"Paralysie sonique",
+"Inflige 90 % des Dégâts d’attaque par seconde"
+],
+"Breakdown|Sonic Paralysis|3": [
+"Paralysie sonique",
+"Chaque fois qu’il inflige des dégâts, il a 55 % de chances d’appliquer Déséquilibre à la cible pendant 1 seconde"
+],
+"Breakdown|Cannon Volley|1": [
+"Salve de canons",
+"Attaque un ennemi aléatoire de la ligne arrière 5 fois, chaque coup infligeant 50 % de dégâts d’attaque. Chaque coup a 30 % de chance d’appliquer Paralysie pendant 1 seconde"
+],
+"Breakdown|Cannon Volley|2": [
+"Salve de canons",
+"Chaque coup inflige 70 % des Dégâts d’attaque"
+],
+"Breakdown|Cannon Volley|3": [
+"Salve de canons",
+"Chaque charge de « Pression » réduit le temps de recharge de cette aptitude de 0,5 seconde. Cet effet se déclenche une fois par seconde"
+],
+"Breakdown|Cannon Volley|4": [
+"Salve de canons",
+"Chaque charge de « Pression » réduit le temps de recharge de cette aptitude de 1 seconde. Cet effet se déclenche une fois par seconde"
+],
+"Breakdown|Lurking Lens|1": [
+"Œil invisible",
+"Les chances d’appliquer Paralysie aux ennemis ayant plus de 6 500 énergie augmentent de 10 % ; les dégâts infligés aux ennemis ayant moins de 6 500 énergie augmentent de 15 %"
+],
+"Breakdown|Lurking Lens|2": [
+"Œil invisible",
+"Les chances d’appliquer Paralysie aux ennemis ayant plus de 6 500 énergie augmentent de 15 % ; les dégâts infligés aux ennemis ayant moins de 6 500 énergie augmentent de 25 %"
+],
+"Breakdown|Lurking Lens|3": [
+"Œil invisible",
+"Les chances d’appliquer Paralysie aux ennemis ayant plus de 6 500 énergie augmentent de 20 % ; les dégâts infligés aux ennemis ayant moins de 6 500 énergie augmentent de 35 %"
+],
+"Breakdown|Under Pressure|1": [
+"Sous pression",
+"Chaque fois qu’un allié subit des dégâts équivalents à 20 % de ses PV max, Breakdown gagne 1 charge de Pression (max. 5 charges par allié, 10 charges au total). Chaque charge confère +5 en Célérité"
+],
+"Breakdown|Under Pressure|2": [
+"Sous pression",
+"Lors de l’utilisation de l’Ultime, si Breakdown a Pression actif, il inflige des dégâts supplémentaires équivalents à 30 % par charge de Pression et applique Paralysie pendant 1 seconde, puis toutes les charges de Pression sont supprimées"
+],
+"Breakdown|Under Pressure|3": [
+"Sous pression",
+"Chaque charge de Pression augmente également l’attaque de 2 % et le taux de CRIT de 1 %"
+],
+"Snarl|Solar Power|1": [
+"Puissance solaire",
+"Consomme toute l’énergie et la convertit en un maximum de 10 cumuls de [Énergie solaire], stockés dans les plaques dorsales de Snarl. Snarl prend sa forme de dinosaure et attaque 3 fois des ennemis aléatoires en première ligne. Chaque coup inflige des dégâts équivalents à 160 % de l’attaque et les étourdit pendant 3 secondes. Snarl reste sous forme de dinosaure et gagne 25 % de Pénétration de défense pendant 6 secondes. Utiliser à nouveau son Ultime sous forme de dinosaure génère [Énergie solaire] et prolonge la durée de la Conversion. [Énergie solaire] améliore les autres aptitudes et les attaques normales de Snarl sous forme de dinosaure"
+],
+"Snarl|Solar Power|2": [
+"Puissance solaire",
+"En forme de dinosaure, gagne 45 % de pénétration de défense. La forme de dinosaure dure 8 secondes"
+],
+"Snarl|Solar Power|3": [
+"Puissance solaire",
+"En forme de dinosaure, gagne 65 % de pénétration de défense. La forme de dinosaure dure 10 secondes"
+],
+"Snarl|Stegosaur Slash|1": [
+"Slash du stégosaure",
+"Snarl attaque différemment selon sa forme actuelle : Forme normale : Gagne 3 [Énergie solaire], puis attaque l’ennemi le plus proche en première ligne avec sa lame, infligeant des dégâts équivalents à 260 % de l’attaque. Forme Dino : Consomme jusqu’à 3 [Énergie solaire] et attaque l’ennemi le plus proche en première ligne, infligeant des dégâts équivalents à 260 % de l’attaque et appliquant un Renversement. Chaque [Énergie solaire] consommée augmente les dégâts de 10 %"
+],
+"Snarl|Stegosaur Slash|2": [
+"Slash du stégosaure",
+"Forme normale : Inflige des dégâts équivalents à 380 % de l’attaque Forme Dino : Inflige des dégâts équivalents à 380 % de l’attaque"
+],
+"Snarl|Stegosaur Slash|3": [
+"Slash du stégosaure",
+"Forme normale : Si la cible dispose d’un bouclier, cette attaque inflige 30 % de dégâts supplémentaires. Forme Dino : Chaque [Énergie solaire] consommée applique 1 charge de Réduction de VIT. ATQ à la cible, réduisant la VIT. ATQ de 10 % pendant 4 secondes. Cet effet est cumulable"
+],
+"Snarl|Stegosaur Slash|4": [
+"Slash du stégosaure",
+"Forme normale : Si la cible dispose d’un bouclier, cette attaque inflige 45 % de dégâts supplémentaires. Forme Dino : Chaque [Énergie solaire] consommée applique 1 charge de Réduction de VIT. ATQ à la cible, réduisant la VIT. ATQ de 20 % pendant 4 secondes. Cet effet est cumulable"
+],
+"Snarl|Energy Absorption|1": [
+"Absorption d’énergie",
+"Les attaques normales de Snarl réduisent définitivement la défense de la cible de 4 %. Forme Dino : Chaque attaque normale consomme 1 [Énergie solaire], augmentant ses dégâts de 50 %"
+],
+"Snarl|Energy Absorption|2": [
+"Absorption d’énergie",
+"Les attaques normales de Snarl réduisent définitivement la défense de la cible de 8 %"
+],
+"Snarl|Energy Absorption|3": [
+"Absorption d’énergie",
+"Si une attaque normale consomme [Énergie solaire], elle prive également la cible de 300 points d’énergie"
+],
+"Snarl|Desert Warrior|1": [
+"Guerrier du désert",
+"Chaque fois que Snarl gagne 1 point d’Énergie solaire, l’attaque augmente de 4 % de façon permanente, jusqu’à 60 %. Chaque point d’Énergie solaire consommé inflige également de manière aléatoire des dégâts réels équivalents à 30 % de l’attaque à 1 ennemi"
+],
+"Snarl|Desert Warrior|2": [
+"Guerrier du désert",
+"Pour chaque point d’Énergie solaire gagné, l’attaque augmente de 6 % de façon permanente, jusqu’à 90 %"
+],
+"Snarl|Desert Warrior|3": [
+"Guerrier du désert",
+"Chaque point d’Énergie solaire consommé inflige des dégâts réels équivalents à 40 % de l’attaque à un ennemi aléatoire"
+],
+"Jazz|Razzle Dazzle|1": [
+"Razzle dazzle",
+"Attaque tous les ennemis, les repousse et leur inflige 160 % des dégâts d’attaque, tout en leur appliquant l’effet « Éblouissement » pendant 3 secondes. Tant qu’ils sont éblouis, les attaques normales et les aptitudes actives des ennemis ne peuvent pas toucher les alliés"
+],
+"Jazz|Razzle Dazzle|2": [
+"Razzle dazzle",
+"Inflige 240 % de dégâts d’attaque"
+],
+"Jazz|Razzle Dazzle|3": [
+"Razzle dazzle",
+"L’effet Éblouissement dure 4 secondes"
+],
+"Jazz|Rhythmic Volley|1": [
+"Salve rythmée",
+"Tire un coup d’arme sur un ennemi en première ligne, infligeant 220 % des dégâts d’attaque. La cible ne peut pas agir pendant l’attaque"
+],
+"Jazz|Rhythmic Volley|2": [
+"Salve rythmée",
+"Dégâts augmentés à 300 % de l’attaque"
+],
+"Jazz|Rhythmic Volley|3": [
+"Salve rythmée",
+"Après une attaque, l’attaque de la cible est réduite de 20 % pendant 4 secondes"
+],
+"Jazz|Rhythmic Volley|4": [
+"Salve rythmée",
+"Après une attaque, l’attaque de la cible est réduite de 30 % pendant 4 secondes"
+],
+"Jazz|Damage Up|1": [
+"Dégâts augmentés",
+"Lorsque le même ennemi est attaqué sans interruption, les dégâts des attaques normales augmentent de 12 % à chaque coup, jusqu’à 80 %. Attaquer un nouvel ennemi réinitialise cet effet"
+],
+"Jazz|Damage Up|2": [
+"Dégâts augmentés",
+"Augmente les dégâts des attaques normales de 20 % à chaque fois"
+],
+"Jazz|Damage Up|3": [
+"Dégâts augmentés",
+"Les dégâts des attaques normales augmentent jusqu’à 120 %"
+],
+"Jazz|Let's Rock|1": [
+"C’est parti !",
+"À chaque fois qu’une aptitude active est utilisée, « Rythme » est appliqué à tous les alliés pendant 5 secondes. Pendant « Rythme », l’attaque et la vitesse d’attaque augmentent de 12 %"
+],
+"Jazz|Let's Rock|2": [
+"C’est parti !",
+"Pendant le Rythme, l’attaque augmente de 15 %"
+],
+"Jazz|Let's Rock|3": [
+"C’est parti !",
+"Pendant le Rythme, la vitesse d’attaque augmente de 20 %"
+],
+"Ironhide|Immobilize|1": [
+"Immobilisation",
+"Lance de la colle sur 3 ennemis en première ligne, infligeant 240 % des dégâts d’attaque et leur appliquant l’effet « Coincé » pendant 3 secondes. Tant qu’ils sont coincés, les ennemis ne peuvent pas utiliser de aptitudes et doivent effectuer 2 attaques normales pour s’en libérer"
+],
+"Ironhide|Immobilize|2": [
+"Immobilisation",
+"Inflige 320 % des dégâts d’attaque"
+],
+"Ironhide|Immobilize|3": [
+"Immobilisation",
+"Une fois immobilisés, les ennemis subissent à nouveau les effets de cette aptitude. Le nombre d’attaques normales nécessaires pour se libérer s’accumule"
+],
+"Ironhide|Probing Shot|1": [
+"Tir de sondage",
+"Lance un Tir de Sondage sur 3 ennemis en première ligne, infligeant 130 % des dégâts d’attaque et appliquant Ralentissement de la vitesse d’attaque, ce qui réduit la vitesse d’attaque de 30 % pendant 4 secondes"
+],
+"Ironhide|Probing Shot|2": [
+"Tir de sondage",
+"Inflige 210 % des dégâts d’attaque"
+],
+"Ironhide|Probing Shot|3": [
+"Tir de sondage",
+"Ralentissement de la vitesse d’attaque réduit la vitesse d’attaque de 45 %"
+],
+"Ironhide|Probing Shot|4": [
+"Tir de sondage",
+"Ralentissement de la vitesse d’attaque : la durée passe à 5 secondes"
+],
+"Ironhide|The Protector|1": [
+"Le protecteur",
+"Ironhide subit 40 % de dégâts en moins lors des attaques normales. Toutes les 5 attaques normales subies, il récupère instantanément 300 points d’énergie"
+],
+"Ironhide|The Protector|2": [
+"Le protecteur",
+"Ironhide subit 50 % de dégâts en moins lors des attaques normales"
+],
+"Ironhide|The Protector|3": [
+"Le protecteur",
+"Pour chaque série de 3 attaques normales subies, restaure instantanément 300 points d’énergie"
+],
+"Ironhide|Master Shield|1": [
+"Bouclier maître",
+"Pendant la bataille, obtient périodiquement un bouclier équivalent à 25 % de ses PV max. Cet effet se déclenche une fois toutes les 10 secondes"
+],
+"Ironhide|Master Shield|2": [
+"Bouclier maître",
+"Bénéficie de cet effet une fois toutes les 8 secondes"
+],
+"Ironhide|Master Shield|3": [
+"Bouclier maître",
+"Bénéficie de cet effet une fois toutes les 6 secondes"
+],
+"Bumblebee|Bee Barrage|1": [
+"Barrage d’abeilles",
+"Lance 5 puissants tirs sur les ennemis environnants, chacun infligeant 80 % des dégâts d’attaque à un ennemi aléatoire. Le dernier tir touche tous les ennemis et leur inflige Renversement pendant 1,5 seconde"
+],
+"Bumblebee|Bee Barrage|2": [
+"Barrage d’abeilles",
+"Chaque coup inflige Faille, augmentant les dégâts subis lors des attaques normales de 10 % pendant 4 secondes, avec un maximum de 5 cumuls"
+],
+"Bumblebee|Bee Barrage|3": [
+"Barrage d’abeilles",
+"Chaque tir inflige 120 % des dégâts d’attaque"
+],
+"Bumblebee|Bee Kick|1": [
+"Coup de pied d’abeilles",
+"Lance une série de tirs sur un ennemi aléatoire situé en arrière-plan, infligeant 250 % des dégâts d’attaque et appliquant Repoussement pendant 1,5 seconde"
+],
+"Bumblebee|Bee Kick|2": [
+"Coup de pied d’abeilles",
+"Dégâts augmentés à 350 % de l’attaque"
+],
+"Bumblebee|Bee Kick|3": [
+"Coup de pied d’abeilles",
+"Applique Repoussement à une cible pendant 2 secondes"
+],
+"Bumblebee|Bee Kick|4": [
+"Coup de pied d’abeilles",
+"Après avoir utilisé une Ultime, réinitialise immédiatement le temps de recharge de cette aptitude"
+],
+"Bumblebee|Swift Speed|1": [
+"Vitesse éclair",
+"Une fois la bataille engagée, la vitesse d’attaque augmente de 20 %"
+],
+"Bumblebee|Swift Speed|2": [
+"Vitesse éclair",
+"La vitesse d’attaque augmente de 30 %"
+],
+"Bumblebee|Swift Speed|3": [
+"Vitesse éclair",
+"La vitesse d’attaque augmente de 40 %"
+],
+"Bumblebee|Energy Saving|1": [
+"Économie d’énergie",
+"Après la première Ultime, conserve 3 000 points d’énergie. Chaque Ultime suivante réduit l’énergie conservée de 1 500 points"
+],
+"Bumblebee|Energy Saving|2": [
+"Économie d’énergie",
+"L’énergie conservée diminue de 1 000 à chaque fois"
+],
+"Bumblebee|Energy Saving|3": [
+"Économie d’énergie",
+"Après la première Ultime, conserve 5 000 points d’énergie"
+],
+"Sludge|Heavy Guard|1": [
+"Garde renforcée",
+"Se transforme en dinosaure, conférant à tous les alliés un bouclier équivalent à 20 % des PV max de Sludge pendant 6 secondes. Tant que le bouclier est actif, Sludge applique également 3 cumuls de Renforcement de défense à tous les alliés, chaque cumul augmentant la défense de 10 % pendant 6 secondes"
+],
+"Sludge|Heavy Guard|2": [
+"Garde renforcée",
+"La valeur du bouclier passe à 30 % des PV max de Sludge"
+],
+"Sludge|Heavy Guard|3": [
+"Garde renforcée",
+"Tant que le bouclier est actif, Sludge applique également 3 cumuls de Renforcement de défense à tous les alliés, chaque cumul augmentant la défense de 15 % pendant 6 secondes"
+],
+"Sludge|Strong Stomp|1": [
+"Piétinement puissant",
+"Se transforme en dinosaure et frappe le sol, infligeant 120 % des dégâts d’attaque aux ennemis en première ligne et conférant Réduction de dégâts, réduisant les dégâts subis de 20 % pendant 4 secondes"
+],
+"Sludge|Strong Stomp|2": [
+"Piétinement puissant",
+"Stamp inflige Renversement aux ennemis pendant 1,5 seconde"
+],
+"Sludge|Strong Stomp|3": [
+"Piétinement puissant",
+"Inflige 180 % des dégâts d’attaque"
+],
+"Sludge|Strong Stomp|4": [
+"Piétinement puissant",
+"Une fois le Renversement terminé, inflige Déséquilibre pendant 3 secondes"
+],
+"Sludge|Defense Aura|1": [
+"Aura de défense",
+"Tous les alliés gagnent +15 % de défense"
+],
+"Sludge|Defense Aura|2": [
+"Aura de défense",
+"Tous les alliés gagnent +25 % de défense"
+],
+"Sludge|Defense Aura|3": [
+"Aura de défense",
+"Tous les alliés gagnent +35 % de défense"
+],
+"Sludge|Unyielding Will|1": [
+"Volonté inébranlable",
+"Les dégâts critiques subis sont réduits de 30 %. Après avoir subi 5 fois des dégâts d’attaque, gagne immédiatement un bouclier équivalent à 200 % de sa défense pendant 4 secondes. Cet effet peut se déclencher au maximum une fois toutes les 4 secondes"
+],
+"Sludge|Unyielding Will|2": [
+"Volonté inébranlable",
+"La valeur du bouclier est égale à 300 % de la défense"
+],
+"Sludge|Unyielding Will|3": [
+"Volonté inébranlable",
+"La valeur du bouclier est égale à 500 % de la défense"
+],
+"Wheeljack|Engineering Experiment|1": [
+"Expérience d’ingénierie",
+"Consomme de l’énergie pour lancer une Expérience d’Ingénierie. Chaque tranche de 2 000 points d’énergie consommés génère 1 missile aléatoire ; chaque missile touche 1 ennemi aléatoire, lui infligeant 120 % des dégâts d’attaque et lui appliquant un effet aléatoire : Grenade à aiguilles : réduit la défense de la cible de 30 % pendant 3 secondes. Destructeur gyroscopique : Inflige Déséquilibre pendant 2 secondes. Missile leurre électromagnétique : Inflige Silence pendant 2 secondes"
+],
+"Wheeljack|Engineering Experiment|2": [
+"Expérience d’ingénierie",
+"Les durées des effets de missile identiques peuvent se cumuler"
+],
+"Wheeljack|Engineering Experiment|3": [
+"Expérience d’ingénierie",
+"Crée 1 missile tous les 1 400 points d’énergie dépensés. Chaque missile qui touche sa cible dissipe également un effet positif aléatoire"
+],
+"Wheeljack|Energy Field|1": [
+"Champ d’énergie",
+"Renforce tous les alliés, augmentant leur attaque et leur taux critique de 15 % pendant 6 secondes"
+],
+"Wheeljack|Energy Field|2": [
+"Champ d’énergie",
+"À l’application, rend instantanément aux alliés un nombre de PV équivalent à 120 % de l’attaque de Wheeljack"
+],
+"Wheeljack|Energy Field|3": [
+"Champ d’énergie",
+"À l’activation, restaure immédiatement des PV équivalents à 180 % de l’attaque de Wheeljack à l’allié"
+],
+"Wheeljack|Energy Field|4": [
+"Champ d’énergie",
+"Augmente l’attaque et le taux critique de 20 %"
+],
+"Wheeljack|Practically Impenetrable|1": [
+"Quasi impénétrable",
+"Au début de la bataille, tous les alliés gagnent 20 % de défense et un bouclier pendant 5 secondes. La santé du bouclier correspond à 10 % de PV max de Wheeljack. Lorsque le bouclier expire, le bonus de défense est supprimé"
+],
+"Wheeljack|Practically Impenetrable|2": [
+"Quasi impénétrable",
+"La défense augmente de 30 %, et le bouclier correspond à 15 % de PV max de Wheeljack"
+],
+"Wheeljack|Practically Impenetrable|3": [
+"Quasi impénétrable",
+"La défense augmente de 40 %, et le bouclier correspond à 20 % de PV max de Wheeljack"
+],
+"Wheeljack|Energy Tuning|1": [
+"Châtiment purificateur",
+"Le taux de Gain d’énergie de Wheeljack augmente de 20 %"
+],
+"Wheeljack|Energy Tuning|2": [
+"Châtiment purificateur",
+"Wheeljack est immunisé contre les effets de Réduction d’énergie et de Réduction du Gain d’énergie"
+],
+"Wheeljack|Energy Tuning|3": [
+"Châtiment purificateur",
+"Le taux de Gain d’énergie de Wheeljack augmente de 30 %"
+],
+"Trailbreaker|Defense Specialist|1": [
+"Spécialiste défensif",
+"Applique un bouclier à tous les alliés. Le bouclier absorbe des dégâts équivalents à 350 % de l’attaque de Trailbreaker. Le bouclier dure 6 secondes"
+],
+"Trailbreaker|Defense Specialist|2": [
+"Spécialiste défensif",
+"Tant que le bouclier est actif, rend chaque seconde aux alliés un nombre de PV équivalent à 30 % de l’attaque de Trailbreaker"
+],
+"Trailbreaker|Defense Specialist|3": [
+"Spécialiste défensif",
+"Tant que le bouclier est actif, rend chaque seconde aux alliés un nombre de PV équivalent à 60 % de l’attaque de Trailbreaker"
+],
+"Trailbreaker|Shoulder Cannon|1": [
+"Canon d’épaule",
+"Attaque l’ennemi le plus proche en infligeant 300 % de dégâts d’attaque et confère un bouclier équivalent à 300 % de sa propre attaque. Le bouclier dure 5 secondes"
+],
+"Trailbreaker|Shoulder Cannon|2": [
+"Canon d’épaule",
+"Gagne un bouclier équivalent à 400 % de sa propre attaque"
+],
+"Trailbreaker|Shoulder Cannon|3": [
+"Canon d’épaule",
+"À l’impact, inflige un effet de Renversement à la cible pendant 1,5 seconde"
+],
+"Trailbreaker|Shoulder Cannon|4": [
+"Canon d’épaule",
+"À l’impact, provoque un Renversement de la cible pendant 3 secondes"
+],
+"Trailbreaker|Forcefield Projector|1": [
+"Projecteur de champ de force",
+"Après avoir subi des dégâts cumulés équivalents à 15 % de ses PV max, un bouclier est gagné. Bouclier absorbe 220 % des dégâts d’attaque pendant 3 secondes. Cet effet a un temps de recharge de 1 seconde"
+],
+"Trailbreaker|Forcefield Projector|2": [
+"Projecteur de champ de force",
+"Le bouclier obtenu absorbe 280 % des dégâts d’attaque"
+],
+"Trailbreaker|Forcefield Projector|3": [
+"Projecteur de champ de force",
+"Après avoir subi des dégâts cumulés équivalents à 10 % de ses PV max, un bouclier est gagné"
+],
+"Trailbreaker|Lead the Charge|1": [
+"Mener la Charge",
+"Lorsque Trailbreaker dispose d’un bouclier actif, son attaque et Célérité augmentent de 15 %"
+],
+"Trailbreaker|Lead the Charge|2": [
+"Mener la Charge",
+"L’attaque augmente de 25 %"
+],
+"Trailbreaker|Lead the Charge|3": [
+"Mener la Charge",
+"La Célérité augmente de 25"
+],
+"Swoop|Dive Bomb|1": [
+"Bombardement en piqué",
+"Commence la bataille avec 10 cumuls d’Énergie ailée, et Swoop entre en bataille sous forme de ptérosaure. En forme de ptérosaure, 1 cumul d’Énergie ailée est consommé par seconde, et les tirs normaux touchent 1 ennemi supplémentaire. Lorsque l’Énergie ailée est entièrement consommée, revient à sa forme normale. Actif : Plonge et largue une lourde charge, infligeant 220 % de dégâts d’attaque aux ennemis de l’arrière-ligne. Après avoir infligé des dégâts, applique Brûlure pendant 4 secondes, infligeant 20 % de dégâts d’attaque par seconde et réduisant l’attaque de l’ennemi de 30 %. Swoop ne peut utiliser cette aptitude activement qu’en forme de ptérosaure"
+],
+"Swoop|Dive Bomb|2": [
+"Bombardement en piqué",
+"Inflige 330 % des Dégâts d’attaque"
+],
+"Swoop|Dive Bomb|3": [
+"Bombardement en piqué",
+"Après avoir infligé des dégâts, applique Brûlure pendant 5 secondes, infligeant 40 % de dégâts d’attaque par seconde et réduisant l’attaque de l’ennemi de 30 %"
+],
+"Swoop|Wing Energy Slash|1": [
+"Épée d’énergie ailée",
+"Sous sa forme de ptérosaure, frappe un ennemi situé en arrière-plan depuis les airs, infligeant 320 % des Dégâts d’attaque et appliquant Renversement pendant 2 secondes. Sous sa forme normale, attaque l’ennemi le plus proche en lui infligeant 200 % des Dégâts d’attaque et lui applique Brûlure pendant 5 secondes, lui infligeant 30 % des Dégâts d’attaque par seconde"
+],
+"Swoop|Wing Energy Slash|2": [
+"Épée d’énergie ailée",
+"Gagne 2 charges d’Énergie ailée après avoir utilisé cette aptitude"
+],
+"Swoop|Wing Energy Slash|3": [
+"Épée d’énergie ailée",
+"Sous sa forme de ptérosaure, la durée de Renversement passe à 3 secondes"
+],
+"Swoop|Wing Energy Slash|4": [
+"Épée d’énergie ailée",
+"Lorsque cette aptitude est utilisée, confère 3 charges d’Énergie ailée"
+],
+"Swoop|Morph Boost|1": [
+"Renfort de conversion",
+"Sous sa forme normale, la défense augmente de 20 %, et 1 charge d’Énergie ailée est restaurée toutes les 1,5 secondes. Une fois les 10 charges atteintes, le personnage se transforme instantanément en ptérosaure"
+],
+"Swoop|Morph Boost|2": [
+"Renfort de conversion",
+"En forme normale, la défense augmente de 40 %"
+],
+"Swoop|Morph Boost|3": [
+"Renfort de conversion",
+"En forme normale, lorsque le niveau d’énergie est au maximum, restaure 1 charge d’Énergie ailée toutes les 1,5 secondes"
+],
+"Swoop|Mechanical Wings|1": [
+"Ailes mécaniques",
+"Chaque charge d’Énergie ailée augmente l’attaque et la vitesse d’attaque de 2 %"
+],
+"Swoop|Mechanical Wings|2": [
+"Ailes mécaniques",
+"Chaque charge d’Énergie ailée augmente l’attaque et la vitesse d’attaque de 3 %"
+],
+"Swoop|Mechanical Wings|3": [
+"Ailes mécaniques",
+"Chaque charge d’Énergie ailée augmente l’attaque et la vitesse d’attaque de 5 %"
+],
+"Huffer|Huffer Flare|1": [
+"Éruption de Huffer",
+"Gagne immédiatement un bouclier équivalent à 30 % de ses PV max pendant 4 secondes, et inflige 160 % de ses dégâts d’attaque à tous les ennemis, leur appliquant l’effet « Provocation » pendant 4 secondes. Les ennemis touchés par « Provocation » sont contraints d’attaquer Huffer uniquement avec des attaques normales"
+],
+"Huffer|Huffer Flare|2": [
+"Éruption de Huffer",
+"Inflige 240 % des dégâts d’attaque"
+],
+"Huffer|Huffer Flare|3": [
+"Éruption de Huffer",
+"Gagne immédiatement un bouclier équivalent à 40 % de sa santé maximale pendant 4 secondes"
+],
+"Huffer|Come and Get Me|1": [
+"Venez me chercher",
+"Attaque l’ennemi ayant subi le plus de dégâts au total, infligeant 240 % de dégâts d’attaque et appliquant Provocation pendant 3 secondes"
+],
+"Huffer|Come and Get Me|2": [
+"Venez me chercher",
+"Inflige 330 % de dégâts d’attaque"
+],
+"Huffer|Come and Get Me|3": [
+"Venez me chercher",
+"Restaure 15 % des PV max à l’utilisation"
+],
+"Huffer|Come and Get Me|4": [
+"Venez me chercher",
+"Restaure 25 % des PV max à l’utilisation"
+],
+"Huffer|Unyielding Aura|1": [
+"Aura inébranlable",
+"Tous les alliés gagnent +10 % de résistance aux coups critiques"
+],
+"Huffer|Unyielding Aura|2": [
+"Aura inébranlable",
+"Tous les alliés gagnent +15 % de résistance aux coups critiques"
+],
+"Huffer|Unyielding Aura|3": [
+"Aura inébranlable",
+"Tous les alliés gagnent +20 % de résistance aux coups critiques"
+],
+"Huffer|Counterattack|1": [
+"Contre-attaque",
+"Lorsqu’un ennemi attaque Huffer à l’aide d’une aptitude active, Huffer riposte immédiatement en infligeant 80 % de dégâts d’attaque et applique Provocation à la cible pendant 3 secondes. Cet effet se déclenche une fois toutes les 3 secondes"
+],
+"Huffer|Counterattack|2": [
+"Contre-attaque",
+"Les contre-attaques restaurent 8 % des PV max"
+],
+"Huffer|Counterattack|3": [
+"Contre-attaque",
+"Les dégâts de la contre-attaque passent à 120 % de l’attaque"
+],
+"Motormaster|King of the Road|1": [
+"Roi de la route",
+"Inflige 240 % de dégâts d’attaque aux ennemis en première ligne et leur inflige Peur pendant 5 secondes. Tant qu’ils sont sous l’effet de la Peur, les dégâts infligés à Motormaster sont réduits de 20 %, et les ennemis subissent des dégâts par seconde équivalents à 2 % de leurs PV actuels (plafonnés à 100 % de l’attaque de Motormaster)"
+],
+"Motormaster|King of the Road|2": [
+"Roi de la route",
+"Inflige 320 % de dégâts d’attaque"
+],
+"Motormaster|King of the Road|3": [
+"Roi de la route",
+"Quand sous l’effet de la Peur, les dégâts infligés à Motormaster sont réduits de 30 %"
+],
+"Motormaster|Unstoppable Force|1": [
+"Force imparable",
+"Inflige 260 % de dégâts d’attaque à l’ennemi ayant la plus forte attaque et applique Réduction d’attaque, diminuant l’attaque de 20 % pendant 5 secondes. Si la cible est sous l’effet de la Peur lorsqu’elle est touchée, le temps de recharge de cette aptitude est immédiatement réduit de 50 %"
+],
+"Motormaster|Unstoppable Force|2": [
+"Force imparable",
+"Inflige 350 % de dégâts d’attaque"
+],
+"Motormaster|Unstoppable Force|3": [
+"Force imparable",
+"Réduction d’attaque diminue l’attaque de 30 %"
+],
+"Motormaster|Unstoppable Force|4": [
+"Force imparable",
+"La réduction d’attaque est cumulable jusqu’à 3 fois"
+],
+"Motormaster|Nightmare|1": [
+"Cauchemar",
+"Pour chaque ennemi affecté par la Peur, Motormaster récupère 2 % de ses PV max par seconde"
+],
+"Motormaster|Nightmare|2": [
+"Cauchemar",
+"Lorsqu’un ennemi sous l’effet de la Peur bat en retraite, la Peur se transfère à un autre ennemi choisi au hasard et sa durée est réinitialisée"
+],
+"Motormaster|Nightmare|3": [
+"Cauchemar",
+"Récupère 3 % des PV max par seconde"
+],
+"Motormaster|Doom Arrives|1": [
+"L’apocalypse arrive",
+"Au début de la bataille, tous les ennemis sont affectés par la Peur pendant 4,5 secondes"
+],
+"Motormaster|Doom Arrives|2": [
+"L’apocalypse arrive",
+"Motormaster regagne 300 points d’énergie chaque fois qu’il attaque un ennemi sous l’effet de la Peur"
+],
+"Motormaster|Doom Arrives|3": [
+"L’apocalypse arrive",
+"La Peur dure 6 secondes"
+],
+"Long Haul|Mighty Blow|1": [
+"Coup puissant",
+"2 500 points d’énergie sont consommés pour entrer en état de charge, percutant les ennemis en première ligne et leur infligeant 300 % des dégâts d’attaque. Long Haul consomme ensuite 2 000 points d’énergie par seconde pour maintenir l’état de charge. Tant que cette aptitude est active, une immunité contre tous les effets de contrôle est conférée, et 4 % des PV maximaux sont restaurés par seconde"
+],
+"Long Haul|Mighty Blow|2": [
+"Coup puissant",
+"400 % des dégâts d’attaque sont infligés"
+],
+"Long Haul|Mighty Blow|3": [
+"Coup puissant",
+"8 % des PV maximaux sont restaurés par seconde"
+],
+"Long Haul|Laser Burn|1": [
+"Brûlure laser",
+"Les ennemis en première ligne sont balayés avec un laser, infligeant 180 % des dégâts d’attaque et appliquant Brûlure pendant 3 secondes, infligeant 20 % des dégâts d’attaque par seconde et réduisant l’attaque de l’ennemi de 30 %"
+],
+"Long Haul|Laser Burn|2": [
+"Brûlure laser",
+"250 % des dégâts d’attaque sont infligés"
+],
+"Long Haul|Laser Burn|3": [
+"Brûlure laser",
+"Brûlure inflige 40 % des dégâts d’attaque par seconde"
+],
+"Long Haul|Laser Burn|4": [
+"Brûlure laser",
+"Brûlure dure 4 secondes"
+],
+"Long Haul|Armor|1": [
+"Armure",
+"La santé maximale et les soins reçus de tous les alliés augmentent de 5 %"
+],
+"Long Haul|Armor|2": [
+"Armure",
+"La santé maximale et les soins reçus par tous les alliés augmentent de 10 %"
+],
+"Long Haul|Armor|3": [
+"Armure",
+"La santé maximale et les soins reçus par tous les alliés augmentent de 20 %"
+],
+"Long Haul|Coolant|1": [
+"Refroidissement rapide",
+"Tous les dégâts subis sont réduits de 10 %. Après avoir été touché par une attaque normale, le temps de recharge de « Brûlure laser » est réduit de 0,4 seconde"
+],
+"Long Haul|Coolant|2": [
+"Refroidissement rapide",
+"Tous les dégâts subis sont réduits de 15 %"
+],
+"Long Haul|Coolant|3": [
+"Refroidissement rapide",
+"Après avoir subi une attaque normale, le temps de recharge des aptitudes cycliques est réduit de 0,6 seconde"
+],
+"Mixmaster|Muddy Compound|1": [
+"Jet de boue",
+"Inflige 160 % des dégâts d’attaque à tous les ennemis et leur transmet tous ses propres effets négatifs. Les effets négatifs durent 3 secondes"
+],
+"Mixmaster|Muddy Compound|2": [
+"Jet de boue",
+"Inflige 230 % des dégâts d’attaque"
+],
+"Mixmaster|Muddy Compound|3": [
+"Jet de boue",
+"Les effets négatifs copiés durent 4 secondes"
+],
+"Mixmaster|Mix|1": [
+"Mixture",
+"Attaque l’ennemi qui possède le plus de buffs, infligeant 200 % des dégâts d’attaque. Supprime tous les buffs de la cible et lui applique Étourdissement pendant 0,3 seconde par buff supprimé, jusqu’à un maximum de 2,4 secondes"
+],
+"Mixmaster|Mix|2": [
+"Mixture",
+"Inflige 300 % de dégâts d’attaque"
+],
+"Mixmaster|Mix|3": [
+"Mixture",
+"Chaque buff supprimé augmente la durée de l’Étourdissement de 0,5 seconde, jusqu’à un maximum de 4 secondes"
+],
+"Mixmaster|Mix|4": [
+"Mixture",
+"Inflige 400 % de dégâts d’attaque"
+],
+"Mixmaster|Fit and Strong|1": [
+"Fort et robuste",
+"Pour chaque type différent d’effet négatif sur Mixmaster, restaure 0,5 % des PV max et 50 points d’énergie par seconde, jusqu’à 2 % des PV max et 200 points d’énergie par seconde"
+],
+"Mixmaster|Fit and Strong|2": [
+"Fort et robuste",
+"Récupère jusqu’à 3 % des PV max et 300 points d’énergie par seconde"
+],
+"Mixmaster|Fit and Strong|3": [
+"Fort et robuste",
+"Restaure jusqu’à 4 % des PV max et 400 points d’énergie par seconde"
+],
+"Mixmaster|Chemical Aid|1": [
+"Aide chimique",
+"Toutes les 10 secondes, bloque un effet contrôle entrant. Outre les effets contrôle, ignore tous les autres effets négatifs appliqués à soi-même"
+],
+"Mixmaster|Chemical Aid|2": [
+"Aide chimique",
+"Bloque un effet contrôle toutes les 8 secondes"
+],
+"Mixmaster|Chemical Aid|3": [
+"Aide chimique",
+"Bloque un effet contrôle toutes les 6 secondes"
+],
+"Scrapper|Destructive Charge|1": [
+"Charge destructrice",
+"Scrapper attaque l’ennemi le plus proche, lui infligeant 360 % de ses dégâts d’attaque et le projetant en l’air pendant 2 secondes. Il bénéficie ensuite de Augmentation d’attaque pendant 4 secondes, ce qui augmente son attaque de 10 %"
+],
+"Scrapper|Destructive Charge|2": [
+"Charge destructrice",
+"Inflige 540 % des dégâts d’attaque"
+],
+"Scrapper|Destructive Charge|3": [
+"Charge destructrice",
+"Se confère Augmentation d’attaque pendant 5 secondes, augmentant l’attaque de 20 %"
+],
+"Scrapper|Precise Shot|1": [
+"Tir précis",
+"Lance 3 attaques consécutives sur 1 ennemi, chacune infligeant 80 % des dégâts d’attaque. Le dernier coup inflige Renversement à la cible pendant 2 secondes"
+],
+"Scrapper|Precise Shot|2": [
+"Tir précis",
+"Chaque coup inflige 110 % des dégâts d’attaque"
+],
+"Scrapper|Precise Shot|3": [
+"Tir précis",
+"À chaque utilisation de cette aptitude, son temps de recharge est réduit de 15 %, jusqu’à 3 fois"
+],
+"Scrapper|Precise Shot|4": [
+"Tir précis",
+"Chaque coup inflige 140 % des dégâts d’attaque"
+],
+"Scrapper|Insult to Injury|1": [
+"Le comble",
+"Dès qu’il entre en bataille, le taux de coups critiques de Scrapper augmente de 8 %"
+],
+"Scrapper|Insult to Injury|2": [
+"Le comble",
+"Dès qu’il entre en bataille, le taux de coups critiques de Scrapper augmente de 16 %"
+],
+"Scrapper|Insult to Injury|3": [
+"Le comble",
+"Dès qu’il entre en bataille, le taux de coups critiques de Scrapper augmente de 24 %"
+],
+"Scrapper|Get It Over With|1": [
+"En finir",
+"Pendant la bataille, pour chaque Bot ennemi en moins par rapport au début de la bataille, le taux de coup critique de Scrapper augmente de 5 %, jusqu’à +20 %. De plus, chaque point de taux de coup critique augmente les dégâts critiques de 0,5 %"
+],
+"Scrapper|Get It Over With|2": [
+"En finir",
+"Chaque point de taux de critique augmente les dégâts critiques de 0,75 %"
+],
+"Scrapper|Get It Over With|3": [
+"En finir",
+"Chaque point de taux critique augmente les dégâts critiques de 1 %"
+],
+"Drag Strip|Gravity Field|1": [
+"Champ gravitationnel",
+"Passif : L’utilisation d’aptitudes génère de la chaleur. Lorsque la chaleur atteint 100, l’état de surchauffe est activé. Pendant la surchauffe, les aptitudes ne peuvent pas être utilisées, mais la vitesse d’attaque et l’attaque augmentent de 50 %. La surchauffe dure 6 secondes. À la fin de cet état, la chaleur est réinitialisée à 0 et Drag Strip récupère 20 % de ses PV max. Actif : Crée un champ gravitationnel qui inflige 200 % des dégâts d’attaque aux ennemis en première ligne. L’utilisation de cette aptitude génère 50 points de chaleur"
+],
+"Drag Strip|Gravity Field|2": [
+"Champ gravitationnel",
+"Le champ gravitationnel inflige un effet de renversement aux cibles pendant 1,5 seconde. Les cibles renversées ne peuvent pas agir"
+],
+"Drag Strip|Gravity Field|3": [
+"Champ gravitationnel",
+"Les robots dont les PV sont supérieurs à 50 % subissent des dégâts accrus, pouvant atteindre 300 % des dégâts d’attaque"
+],
+"Drag Strip|Plasma Cannon|1": [
+"Canon à plasma",
+"Tire un canon d’énergie plasma infligeant 160 % des dégâts d’attaque à tous les ennemis en première ligne, et confère à Drag Strip un bouclier équivalent à 200 % de l’attaque pendant 5 secondes. Génère 30 points de chaleur après utilisation"
+],
+"Drag Strip|Plasma Cannon|2": [
+"Canon à plasma",
+"Applique également Défense réduite aux cibles pendant 5 secondes, réduisant leur défense de 30 %"
+],
+"Drag Strip|Plasma Cannon|3": [
+"Canon à plasma",
+"Inflige 200 % des dégâts d’attaque"
+],
+"Drag Strip|Plasma Cannon|4": [
+"Canon à plasma",
+"Confère à Drag Strip un bouclier équivalent à 250 % de l’attaque"
+],
+"Drag Strip|Plundering Aura|1": [
+"Aura de pillage",
+"Lorsque Drag Strip est déployé, tous les alliés gagnent 15 % de vol de vie. Les alliés intrépides gagnent 5 % de vol de vie supplémentaires"
+],
+"Drag Strip|Plundering Aura|2": [
+"Aura de pillage",
+"Tous les alliés gagnent 20 % de vol de vie"
+],
+"Drag Strip|Plundering Aura|3": [
+"Aura de pillage",
+"Les alliés intrépides gagnent 10 % de vol de vie supplémentaires"
+],
+"Drag Strip|Heat Siphon|1": [
+"Siphon thermique",
+"Les attaques normales génèrent également 10 points de chaleur. Plus le niveau de chaleur est élevé, plus les attaques normales infligent de dégâts, avec une augmentation pouvant atteindre 50 %"
+],
+"Drag Strip|Heat Siphon|2": [
+"Siphon thermique",
+"Les attaques normales infligent jusqu’à 75 % de dégâts supplémentaires"
+],
+"Drag Strip|Heat Siphon|3": [
+"Siphon thermique",
+"Les attaques normales infligent jusqu’à 100 % de dégâts supplémentaires"
+],
+"Wildrider|Head-On|1": [
+"De front",
+"Se transforme en véhicule et percute 3 ennemis en première ligne, leur appliquant Plafonnement pendant 4 secondes, puis inflige 210 % des Dégâts d’attaque. Plafonnement : si la Santé maximale de la cible est supérieure à celle de Wildrider, elle est temporairement réduite à la Santé maximale de Wildrider (la Santé ne peut pas dépasser 500 % de l’attaque de Wildrider)"
+],
+"Wildrider|Head-On|2": [
+"De front",
+"Inflige 320 % de Dégâts d’attaque"
+],
+"Wildrider|Head-On|3": [
+"De front",
+"Plafonnement dure 5 secondes"
+],
+"Wildrider|Burst Fire|1": [
+"Tir en rafale",
+"Charge un fusil à pompe et tire 5 coups de suite sur les 3 ennemis juste devant. Chaque coup inflige à 1 ennemi des dégâts équivalents à 40 % de l’attaque de Wildrider et repousse la cible. Plus le pourcentage de PV actuel de Wildrider dépasse celui de la cible, plus les chances de coup critique du fusil à pompe augmentent, jusqu’à 30 % supplémentaires"
+],
+"Wildrider|Burst Fire|2": [
+"Tir en rafale",
+"Chaque tir inflige 80 % des Dégâts d’attaque à 1 ennemi"
+],
+"Wildrider|Burst Fire|3": [
+"Tir en rafale",
+"Plus le rapport de PV de Wildrider est élevé par rapport à celui de la cible, plus le taux de coups critiques du fusil à pompe augmente, jusqu’à 50 % supplémentaires"
+],
+"Wildrider|Burst Fire|4": [
+"Tir en rafale",
+"Chaque tir inflige 120 % des Dégâts d’attaque à 1 ennemi"
+],
+"Wildrider|Crit Aura|1": [
+"Aura critique",
+"Tant que Wildrider est sur le terrain, augmente le taux de coup critique de tous les alliés de 10 %"
+],
+"Wildrider|Crit Aura|2": [
+"Aura critique",
+"Tant que Wildrider est sur le terrain, augmente le taux de coups critiques de tous les alliés de 15 %"
+],
+"Wildrider|Crit Aura|3": [
+"Aura critique",
+"Tant que Wildrider est sur le terrain, augmente le taux de coup critique de tous les alliés de 20 %"
+],
+"Wildrider|Anti-Heal|1": [
+"Anti-soins",
+"Lorsque Wildrider attaque un ennemi, cela réduit de 20 % tous les effets de soins et de bouclier dont il bénéficie, pendant 3 secondes"
+],
+"Wildrider|Anti-Heal|2": [
+"Anti-soins",
+"Réduit de 30 % tous les effets de soins et de bouclier dont ils bénéficient pendant 4 secondes"
+],
+"Wildrider|Anti-Heal|3": [
+"Anti-soins",
+"Réduit de 50 % tous les effets de soins et de bouclier dont ils bénéficient pendant 5 secondes"
+],
+"Bonecrusher|Wild Destruction|1": [
+"Destruction sauvage",
+"Attaque tous les ennemis en première ligne en leur infligeant 280 % des dégâts d’attaque, détruisant tous les boucliers qu’ils possèdent et les empêchant d’acquérir de nouveaux boucliers pendant 4 secondes"
+],
+"Bonecrusher|Wild Destruction|2": [
+"Destruction sauvage",
+"Inflige 400 % des dégâts d’attaque"
+],
+"Bonecrusher|Wild Destruction|3": [
+"Destruction sauvage",
+"Les empêchant d’acquérir de nouveaux boucliers pendant 6 secondes"
+],
+"Bonecrusher|Shoot from the Hip|1": [
+"Tir instinctif",
+"Attaque l’adversaire en lui infligeant 240 % des dégâts d’attaque"
+],
+"Bonecrusher|Shoot from the Hip|2": [
+"Tir instinctif",
+"Inflige 360 % des dégâts d’attaque"
+],
+"Bonecrusher|Shoot from the Hip|3": [
+"Tir instinctif",
+"Inflige toujours un coup critique aux ennemis équipés de boucliers"
+],
+"Bonecrusher|Shoot from the Hip|4": [
+"Tir instinctif",
+"De plus, applique Étourdissement pendant 2 secondes. Si cette aptitude inflige un coup critique, l’Étourdissement dure 3 secondes"
+],
+"Bonecrusher|Focused Demolition|1": [
+"Démolition ciblée",
+"Augmente l’attaque de tous les alliés de 15 %"
+],
+"Bonecrusher|Focused Demolition|2": [
+"Démolition ciblée",
+"Augmente l’attaque de tous les alliés de 20 %"
+],
+"Bonecrusher|Focused Demolition|3": [
+"Démolition ciblée",
+"Augmente l’attaque de tous les alliés de 25 %"
+],
+"Bonecrusher|Shield Barrier|1": [
+"Barrière de bouclier",
+"Les dégâts de toutes les aptitudes actives augmentent de 8 %, doublés contre les ennemis équipés de boucliers. Chaque fois qu’un ennemi sur le terrain gagne un bouclier, Broyeur d’Os gagne 6 % d’attaque de façon permanente, jusqu’à 5 cumuls"
+],
+"Bonecrusher|Shield Barrier|2": [
+"Barrière de bouclier",
+"Chaque cumul augmente également la vitesse d’attaque de Bonecrusher de 3 %"
+],
+"Bonecrusher|Shield Barrier|3": [
+"Barrière de bouclier",
+"Chaque cumul confère 10 % d’attaque et 5 % de vitesse d’attaque"
+],
+"Cliffjumper|Glass Gas|1": [
+"Gaz de verre",
+"De grandes quantités de Gaz de Verre sont libérées sur le champ de bataille pendant 6 secondes, infligeant des dégâts équivalents à 40 % de l’attaque par seconde et réduisant la défense de 10 %. Le Gaz de Verre est un effet environnemental, et un seul effet environnemental peut exister sur le champ de bataille à la fois"
+],
+"Cliffjumper|Glass Gas|2": [
+"Gaz de verre",
+"L’effet de base augmente pour infliger des dégâts équivalents à 50 % de l’attaque par seconde et réduit la défense de 15 %"
+],
+"Cliffjumper|Glass Gas|3": [
+"Gaz de verre",
+"L’effet de base augmente pour infliger des dégâts équivalents à 60 % de l’attaque par seconde et réduit la défense de 20 %"
+],
+"Cliffjumper|Destructive Barrage|1": [
+"Barrage destructeur",
+"Cible 2 ennemis aléatoires sur la ligne arrière et tire des roquettes, infligeant des dégâts équivalents à 180 % de l’attaque et appliquant Attaque réduite, réduisant l’attaque de 15 % pendant 4 secondes"
+],
+"Cliffjumper|Destructive Barrage|2": [
+"Barrage destructeur",
+"240 % des dégâts d’attaque sont infligés"
+],
+"Cliffjumper|Destructive Barrage|3": [
+"Barrage destructeur",
+"Applique Attaque réduite, réduisant l’attaque de 30 % pendant 5 secondes"
+],
+"Cliffjumper|Destructive Barrage|4": [
+"Barrage destructeur",
+"Applique Attaque réduite, réduisant l’attaque de 45 % pendant 6 secondes"
+],
+"Cliffjumper|Wildfire Assault|1": [
+"Assaut incendiaire",
+"Au début de la bataille, tire continuellement des roquettes sur 2 cibles en première ligne, infligeant des dégâts équivalents à 320 % de l’attaque et appliquant Défense réduite, réduisant la défense de 40 % pendant 3 secondes"
+],
+"Cliffjumper|Wildfire Assault|2": [
+"Assaut incendiaire",
+"Réduisant la défense de 60 % pendant 4 secondes"
+],
+"Cliffjumper|Wildfire Assault|3": [
+"Assaut incendiaire",
+"Réduisant la défense de 80 % pendant 5 secondes"
+],
+"Cliffjumper|Last Strike|1": [
+"Dernier coup",
+"L’énergie gagnée grâce aux tirs normaux augmente de 30 %. Si le Bot est vaincu en bataille avec plus de 8 000 d’énergie, une Ultime est immédiatement utilisée une fois (ne peut pas être interrompue). Lors de l’utilisation, le Bot est vaincu et quitte la bataille"
+],
+"Cliffjumper|Last Strike|2": [
+"Dernier coup",
+"Si le Bot est vaincu en bataille avec plus de 6 000 d’énergie, une Ultime est immédiatement utilisée une fois"
+],
+"Cliffjumper|Last Strike|3": [
+"Dernier coup",
+"Si le Bot est vaincu en bataille avec plus de 4 000 d’énergie, une Ultime est immédiatement utilisée une fois"
+],
+"Shrapnel|Storm Mastery|1": [
+"Maîtrise de la tempête",
+"Absorbe la foudre et la projette sur les ennemis en première ligne, infligeant 330 % des dégâts d’attaque et appliquant Court-circuit pendant 5 secondes. Lorsqu’ils sont sous l’effet de Court-circuit, ils subissent 20 % des dégâts d’attaque de Shrapnel toutes les secondes, et +15 % de dégâts subis"
+],
+"Shrapnel|Storm Mastery|2": [
+"Maîtrise de la tempête",
+"À la fin de l’aptitude, Shrapnel gagne une Charge d’énergie. Pendant 5 secondes, les tirs normaux attaquent aléatoirement 2 ennemis"
+],
+"Shrapnel|Storm Mastery|3": [
+"Maîtrise de la tempête",
+"Court-circuit : les cibles subissent 30 % des dégâts d’attaque par seconde infligés par Shrapnel"
+],
+"Shrapnel|Swarm Blast|1": [
+"Tir en essaim",
+"Tire 3 salves de grenades. Chaque salve touche 2 ennemis aléatoires et inflige 100 % des dégâts d’attaque"
+],
+"Shrapnel|Swarm Blast|2": [
+"Tir en essaim",
+"Lorsque les grenades touchent des cibles court-circuitées, elles infligent Paralysie pendant 1 s"
+],
+"Shrapnel|Swarm Blast|3": [
+"Tir en essaim",
+"Chaque tir inflige 125 % des dégâts d’attaque"
+],
+"Shrapnel|Swarm Blast|4": [
+"Tir en essaim",
+"Lorsque les grenades touchent des cibles court-circuitées, elles infligent Paralysie pendant 2 s"
+],
+"Shrapnel|Shock Blast|1": [
+"Onde de Choc",
+"Au début du combat, appliquez l’effet Court-circuit de 3 secondes aux ennemis de première ligne. Sous l’état Court-circuit, ils subissent chaque seconde des dégâts équivalant à 30 % de la puissance d’attaque de Shrapnel, et tous les dégâts qu’ils reçoivent augmentent de 15 %"
+],
+"Shrapnel|Shock Blast|2": [
+"Onde de choc",
+"Inflige Court-circuit pendant 4 secondes aux ennemis en première ligne"
+],
+"Shrapnel|Shock Blast|3": [
+"Onde de choc",
+"Inflige Court-circuit pendant 5 secondes aux ennemis en première ligne"
+],
+"Shrapnel|Dread Bite|1": [
+"Morsure terrifiante",
+"Après chaque attaque, la cible est court-circuitée pendant 3 secondes. Lorsqu’elle est court-circuitée, elle subit 20 % des dégâts d’attaque de Shrapnel chaque seconde, ainsi que +15 % de dégâts supplémentaires. Shrapnel inflige +10 % de dégâts supplémentaires aux ennemis court-circuités"
+],
+"Shrapnel|Dread Bite|2": [
+"Morsure terrifiante",
+"Lorsque vous attaquez des ennemis court-circuités, prolongez l’effet Court-circuit d’une seconde"
+],
+"Shrapnel|Dread Bite|3": [
+"Morsure terrifiante",
+"Augmente de 20 % les dégâts de Shrapnel infligés aux ennemis court-circuités"
+],
+"Sunstreaker|Stasis Stance|1": [
+"Posture de stase",
+"Adopte une posture stabilisée, régénérant 8 % des PV max par seconde et augmentant le taux d’esquive de 25 % pendant jusqu’à 4 secondes. Si non interrompue, restaure 30 % supplémentaires des PV max à la fin de la posture"
+],
+"Sunstreaker|Stasis Stance|2": [
+"Posture de stase",
+"Pendant la posture, attire tous les tirs ennemis normaux vers Sunstreaker"
+],
+"Sunstreaker|Stasis Stance|3": [
+"Posture de stase",
+"Régénère 12 % des PV max par seconde et restaure 45 % supplémentaires des PV max à la fin de la posture"
+],
+"Sunstreaker|Ion Stream|1": [
+"Flux ionique",
+"Canalise un faisceau ionique soutenu pendant 5 secondes, ciblant un ennemi en arrière-plan et infligeant 100 % de dégâts d’ATK par seconde. Annulation automatique si l’énergie atteint le maximum pendant la canalisation"
+],
+"Sunstreaker|Ion Stream|2": [
+"Flux ionique",
+"Chaque impulsion accorde 300 d’énergie"
+],
+"Sunstreaker|Ion Stream|3": [
+"Flux ionique",
+"Les cibles touchées sont immédiatement paralysées pendant 1 seconde"
+],
+"Sunstreaker|Ion Stream|4": [
+"Flux ionique",
+"Chaque impulsion accorde 400 d’énergie"
+],
+"Sunstreaker|Buff Scrambler|1": [
+"Brouilleur de bonus",
+"Verrouille automatiquement les ennemis ayant plus de 3 bonus et tire un missile infligeant 220 % des dégâts d’ATQ tout en supprimant tous les bonus de la cible. Temps de recharge : 8 s"
+],
+"Sunstreaker|Buff Scrambler|2": [
+"Brouilleur de bonus",
+"Délai de déclenchement réduit à 6 secondes"
+],
+"Sunstreaker|Buff Scrambler|3": [
+"Brouilleur de bonus",
+"Délai de déclenchement réduit à 4 secondes"
+],
+"Sunstreaker|Inertial Dampener|1": [
+"Amortisseur inertiel",
+"Tant que Sunstreaker est actif, réduit la vitesse d’attaque de tous les ennemis de 10 %"
+],
+"Sunstreaker|Inertial Dampener|2": [
+"Amortisseur inertiel",
+"Réduit la vitesse d’attaque de tous les ennemis de 15 %"
+],
+"Sunstreaker|Inertial Dampener|3": [
+"Amortisseur inertiel",
+"Réduit la vitesse d’attaque de tous les ennemis de 20 %"
+],
+"Sideswipe|Flare Up|1": [
+"Embrasement",
+"Lance une fusée éclairante qui inflige 320 % des dégâts d’attaque aux ennemis en arrière-plan et leur applique 1 charge de Nulle Part Où Se Cacher. Chaque charge réduit l’esquive de 4 % et la défense de 1,5 %, jusqu’à 10 charges"
+],
+"Sideswipe|Flare Up|2": [
+"Embrasement",
+"Une fois touché par l’éclat, la cible ne peut plus esquiver les attaques pendant 3 secondes"
+],
+"Sideswipe|Flare Up|3": [
+"Embrasement",
+"Applique également 1 charge de Nulle Part Où Se Cacher"
+],
+"Sideswipe|Sucker Punch|1": [
+"Rafale de coups",
+"Inflige 240 % des dégâts d’attaque à l’ennemi ayant le plus de PV et lui inflige Repoussement pendant 1 seconde"
+],
+"Sideswipe|Sucker Punch|2": [
+"Rafale de coups",
+"Applique également 1 charge de Nulle Part Où Se Cacher"
+],
+"Sideswipe|Sucker Punch|3": [
+"Rafale de coups",
+"Inflige 360 % de dégâts d’attaque"
+],
+"Sideswipe|Sucker Punch|4": [
+"Rafale de coups",
+"Applique également 1 charge de Nulle Part Où Se Cacher"
+],
+"Sideswipe|Piercing|1": [
+"Perforant",
+"Toutes les 3 attaques normales, inflige aléatoirement 160 % des dégâts d’attaque à un ennemi et applique 1 charge de Nulle Part Où Se Cacher, en ciblant en priorité les cibles ayant le moins de charges"
+],
+"Sideswipe|Piercing|2": [
+"Perforant",
+"Inflige 240 % des dégâts d’attaque"
+],
+"Sideswipe|Piercing|3": [
+"Perforant",
+"Chaque fois que Perforant inflige des dégâts, les PV sont restaurés à hauteur de 50 % des dégâts infligés"
+],
+"Sideswipe|Nowhere to Hide|1": [
+"Nulle part où se cacher",
+"Pour chaque charge de Nulle Part Où Se Cacher sur l’ennemi, les dégâts subis par Sideswipe sont réduits de 2 %"
+],
+"Sideswipe|Nowhere to Hide|2": [
+"Nulle part où se cacher",
+"Pour chaque charge de Nulle Part Où Se Cacher sur l’ennemi, Sideswipe inflige 2 % de dégâts supplémentaires à cette cible"
+],
+"Sideswipe|Nowhere to Hide|3": [
+"Nulle part où se cacher",
+"Chaque cumulation de Nulle Part Où Se Cacher augmente les dégâts infligés et réduit les dégâts subis de 3 %"
+],
+"Scavenger|Gutsy Strike|1": [
+"Frappe audacieuse",
+"Attaque l’ennemi ayant la plus forte attaque, infligeant 420 % des dégâts d’attaque et appliquant l’effet « Affaibli » pendant 6 secondes. Tant que l’effet « Affaibli » est actif, les dégâts infligés diminuent de 20 % et les dégâts subis augmentent de 10 %"
+],
+"Scavenger|Gutsy Strike|2": [
+"Frappe audacieuse",
+"Inflige 540 % de dégâts d’attaque"
+],
+"Scavenger|Gutsy Strike|3": [
+"Frappe audacieuse",
+"Affaibli réduit les dégâts infligés de 30 % et augmente les dégâts subis de 15 %"
+],
+"Scavenger|Dismantle|1": [
+"Démantèlement",
+"Attaque l’adversaire pour 240 % des dégâts d’attaque et démantèle tous les buffs de la cible"
+],
+"Scavenger|Dismantle|2": [
+"Démantèlement",
+"Inflige 300 % de dégâts d’attaque"
+],
+"Scavenger|Dismantle|3": [
+"Démantèlement",
+"Si un ennemi est affaibli, cette aptitude le touche une fois de plus, infligeant la moitié des dégâts"
+],
+"Scavenger|Dismantle|4": [
+"Démantèlement",
+"Inflige 360 % de dégâts d’attaque"
+],
+"Scavenger|Environmental Protection|1": [
+"Protection environnementale",
+"Le premier Ultime utilisé en bataille consomme 15 % d’énergie en moins"
+],
+"Scavenger|Environmental Protection|2": [
+"Protection environnementale",
+"Le premier Ultime utilisé en bataille consomme 25 % d’énergie en moins"
+],
+"Scavenger|Environmental Protection|3": [
+"Protection environnementale",
+"Le premier Ultime utilisé en bataille consomme 35 % d’énergie en moins"
+],
+"Scavenger|Recycle|1": [
+"Recycler",
+"Les attaques de Scavenger contre des ennemis affaiblis restaurent des PV équivalents à 40 % de la puissance d’attaque"
+],
+"Scavenger|Recycle|2": [
+"Recycler",
+"Les attaques des alliés contre des ennemis affaiblis restaurent des PV équivalents à 20 % de la puissance d’attaque"
+],
+"Scavenger|Recycle|3": [
+"Recycler",
+"Après avoir attaqué un ennemi affaibli, Scavenger obtient Accélération de la vitesse d’attaque, ce qui augmente la vitesse d’attaque de 25 % pendant 6 secondes"
+],
+"Mirage|Phantom Slash|1": [
+"Entaille fantôme",
+"Se précipite rapidement à travers les ennemis et porte 5 coups, chacun infligeant 100 % des dégâts d’attaque. Chaque coup compte comme une attaque normale. Devient Invincible pendant la durée des coups d’Entaille Fantôme"
+],
+"Mirage|Phantom Slash|2": [
+"Entaille fantôme",
+"Inflige 25 % de dégâts supplémentaires aux ennemis affectés par Chaos"
+],
+"Mirage|Phantom Slash|3": [
+"Entaille fantôme",
+"Chaque attaque inflige 150 % des dégâts d’attaque"
+],
+"Mirage|Live Fire|1": [
+"Tir réel",
+"Attaque 1 ennemi aléatoire de l’arrière-garde, infligeant 190 % des dégâts d’attaque et appliquant Chaos pendant 2 secondes"
+],
+"Mirage|Live Fire|2": [
+"Tir réel",
+"Applique Chaos pendant 3 secondes"
+],
+"Mirage|Live Fire|3": [
+"Tir réel",
+"Inflige 280 % des dégâts d’attaque"
+],
+"Mirage|Live Fire|4": [
+"Tir réel",
+"Pendant la bataille en cours, cette aptitude augmente de manière permanente la durée de Chaos de 1 seconde sur les cibles qu’elle a déjà touchées"
+],
+"Mirage|Invisible|1": [
+"Invisible",
+"Lorsque les PV de Mirage tombent pour la première fois à 60 %, tous les effets négatifs sont supprimés et il devient Invisible, quittant le champ de bataille et récupérant 10 % de ses PV max par seconde pendant 3 secondes"
+],
+"Mirage|Invisible|2": [
+"Invisible",
+"Lors de l’Invisibilité, 1 000 points d’énergie sont restaurés par seconde"
+],
+"Mirage|Invisible|3": [
+"Invisible",
+"Lors de l’Invisibilité, 20 % des PV max sont restaurés par seconde"
+],
+"Mirage|Surprise Attack|1": [
+"Attaque surprise",
+"Après 3 attaques normales consécutives sur le même ennemi, applique Chaos pendant 3 secondes"
+],
+"Mirage|Surprise Attack|2": [
+"Attaque surprise",
+"Les ennemis touchés par Chaos transfèrent 10 % de l’énergie qu’ils ont gagnée à Mirage"
+],
+"Mirage|Surprise Attack|3": [
+"Attaque surprise",
+"Les ennemis touchés par Chaos transfèrent 15 % de l’énergie gagnée à Mirage"
+],
+"Kickback|Deadly Slash|1": [
+"Entaille mortelle",
+"Saute dans la formation ennemie et déclenche une rafale de coups, infligeant des dégâts 5 fois. Chaque coup frappe un ennemi aléatoire pour 150 % de dégâts d’attaque et applique un renversement pendant 0,5 seconde"
+],
+"Kickback|Deadly Slash|2": [
+"Entaille mortelle",
+"Chaque coup inflige 200 % de dégâts d’attaque et applique un renversement pendant 1 seconde"
+],
+"Kickback|Deadly Slash|3": [
+"Entaille mortelle",
+"Chaque utilisation augmente de façon permanente les dégâts de cette aptitude de 15 % et la durée du renversement de 0,5 seconde pour les utilisations suivantes. Jusqu’à 3 cumuls"
+],
+"Kickback|Weapon Boost|1": [
+"Renfort d’arme",
+"Active la mitraillette renforcée, portant sa vitesse d’attaque à 500 % pendant 4 secondes. Chaque tir normal cible un ennemi aléatoire et ne rate jamais"
+],
+"Kickback|Weapon Boost|2": [
+"Renfort d’arme",
+"Après utilisation, gagne 25 % de Drain de vie pendant 6 secondes"
+],
+"Kickback|Weapon Boost|3": [
+"Renfort d’arme",
+"Pendant le renforcement, chaque tir normal interrompt également la cible pendant 0,5 seconde"
+],
+"Kickback|Weapon Boost|4": [
+"Renfort d’arme",
+"Durée du renforcement prolongée à 6 secondes"
+],
+"Kickback|Locust Ravage|1": [
+"Ravage de sauterelles",
+"À chaque fois que Kickback inflige des dégâts, il y a 45 % de chance de déclencher Dévorer, infligeant des dégâts supplémentaires équivalents à 5 % des PV max de la cible"
+],
+"Kickback|Locust Ravage|2": [
+"Ravage de sauterelles",
+"Lorsque Dévorer se déclenche, Kickback restaure 250 d’énergie supplémentaire"
+],
+"Kickback|Locust Ravage|3": [
+"Ravage de sauterelles",
+"Lorsque Dévorer se déclenche, Kickback restaure 500 d’énergie supplémentaire"
+],
+"Kickback|Innate Eccentricity|1": [
+"Excentricité innée",
+"Tous les alliés gagnent 10 % de vitesse d’attaque. Kickback gagne 10 de Célérité supplémentaire"
+],
+"Kickback|Innate Eccentricity|2": [
+"Excentricité innée",
+"Tous les alliés gagnent 15 % de vitesse d’attaque. Kickback gagne 15 de Célérité supplémentaire"
+],
+"Kickback|Innate Eccentricity|3": [
+"Excentricité innée",
+"Tous les alliés gagnent 20 % de vitesse d’attaque. Kickback gagne 20 de Célérité supplémentaire"
+],
+"Blaster|Stand Up|1": [
+"Tous debout",
+"Déchaîne une attaque sonique contre tous les ennemis, leur infligeant des dégâts équivalant à 240 % de l’attaque et les plongeant en état de Perturbation pendant 2 s. Les ennemis en état de Perturbation ne peuvent effectuer aucune autre action"
+],
+"Blaster|Stand Up|2": [
+"Tous debout",
+"Plus la cible a d’énergie, plus la Perturbation dure longtemps, jusqu’à 100 % de durée en plus"
+],
+"Blaster|Stand Up|3": [
+"Tous debout",
+"Plus la cible a d’énergie, plus la Perturbation dure longtemps, jusqu’à 150 % de durée en plus. Pendant la Perturbation, la cible ne peut gagner aucune énergie"
+],
+"Blaster|Ramhorn Charge|1": [
+"Charge de Ramhorn",
+"Invoque Ramhorn, qui confère à Blaster un Bouclier de 6 s absorbant des dégâts équivalant à 250 % de l’attaque de Blaster. Tant que le Bouclier est actif, les attaques de Blaster infligent Déséquilibre aux cibles pendant 3 s"
+],
+"Blaster|Ramhorn Charge|2": [
+"Charge de Ramhorn",
+"L’absorption du Bouclier passe à 350 % de l’attaque de Blaster"
+],
+"Blaster|Ramhorn Charge|3": [
+"Charge de Ramhorn",
+"Quand le Bouclier conféré par cette aptitude est détruit ou expire, Blaster invoque aussitôt Ramhorn, qui charge droit devant, applique Renversement aux 3 ennemis situés devant lui pendant 1 s et leur inflige des dégâts équivalant à 200 % de l’attaque"
+],
+"Blaster|Ramhorn Charge|4": [
+"Charge de Ramhorn",
+"L’absorption du Bouclier passe à 450 % de l’attaque de Blaster"
+],
+"Blaster|Steeljaw's Roar|1": [
+"Rugissement de Steeljaw",
+"Invoque Steeljaw au début du combat. Son rugissement galvanise les alliés et leur confère aussitôt Vitesse d’Attaque Augmentée (+25 % de vitesse d’attaque) pendant 8 s"
+],
+"Blaster|Steeljaw's Roar|2": [
+"Rugissement de Steeljaw",
+"De plus, Steeljaw confère aussitôt 1000 points d’énergie à tous les alliés"
+],
+"Blaster|Steeljaw's Roar|3": [
+"Rugissement de Steeljaw",
+"Confère aussitôt à tous les alliés Vitesse d’Attaque Augmentée (+35 % de vitesse d’attaque) pendant 8 s"
+],
+"Blaster|Instant Response|1": [
+"Réponse instantanée",
+"Lorsque Blaster subit un effet de Contrôle, il s’en libère aussitôt et retire le même effet de contrôle de tous les alliés. Chaque allié libéré reçoit un Bouclier absorbant des dégâts équivalant à 250 % de l’attaque de Blaster pendant 6 s. Cet effet peut se déclencher une fois toutes les 8 s"
+],
+"Blaster|Instant Response|2": [
+"Réponse instantanée",
+"L’absorption du Bouclier passe à 350 % de l’attaque de Blaster"
+],
+"Blaster|Instant Response|3": [
+"Réponse instantanée",
+"Cet effet peut désormais se déclencher une fois toutes les 6 s"
+],
+"Arcee|Precision Sniper|1": [
+"Tireur de précision",
+"Tire au fusil de précision sur l’ennemi opposé, lui infligeant des dégâts équivalents à 450 % de l’attaque d’Arcee et ignorant 80 % de sa défense. Si la cible est vaincue, restaure instantanément 6 000 énergie"
+],
+"Arcee|Precision Sniper|2": [
+"Tireur de précision",
+"Inflige 550 % des dégâts d’attaque"
+],
+"Arcee|Precision Sniper|3": [
+"Tireur de précision",
+"Inflige 650 % des dégâts d’attaque"
+],
+"Arcee|Restorative Lash|1": [
+"Tir régénérant",
+"Attaque l’ennemi opposé, lui infligeant 280 % des dégâts d’attaque d’Arcee et l’étourdissant pendant 2,5 secondes à l’impact"
+],
+"Arcee|Restorative Lash|2": [
+"Tir régénérant",
+"Inflige 350 % de dégâts d’attaque"
+],
+"Arcee|Restorative Lash|3": [
+"Tir régénérant",
+"Arcee récupère un nombre de PV équivalent à 30 % des dégâts infligés par cette aptitude"
+],
+"Arcee|Restorative Lash|4": [
+"Tir régénérant",
+"Arcee récupère un nombre de PV équivalent à 60 % des dégâts infligés par cette aptitude"
+],
+"Arcee|Aim|1": [
+"Visée",
+"À chaque fois que 25 % des PV max sont perdus cumulativement, entre en mode Rapide pendant 4 secondes, augmentant l’attaque et la vitesse d’attaque de 20 %"
+],
+"Arcee|Aim|2": [
+"Visée",
+"Sous l’effet Rapide, l’attaque et la vitesse d’attaque augmentent de 30 %, et le Bot devient immunisé à tous les effets de contrôle"
+],
+"Arcee|Aim|3": [
+"Visée",
+"Dans l’état Rapide, le vol de vie augmente de 15 %"
+],
+"Arcee|Energy Sharing|1": [
+"Partage d’énergie",
+"Lorsqu’un allié gagne de l’énergie, Arcee gagne également de l’énergie équivalente à 6 % de cette quantité"
+],
+"Arcee|Energy Sharing|2": [
+"Partage d’énergie",
+"Une quantité d’énergie équivalente à 8 % de cette valeur est récupérée par Arcee"
+],
+"Arcee|Energy Sharing|3": [
+"Partage d’énergie",
+"Une quantité d’énergie équivalente à 12 % de cette valeur est récupérée par Arcee"
+],
+"Slag|Dino Rush|1": [
+"Ruée dino",
+"Au début du combat, se transforme en Dino pour toute la durée du combat et gagne 30 % d’attaque et de défense pendant ses 5 premières secondes sous cette forme. À l’activation : charge pendant 2 secondes, puis fonce sur tous les ennemis, leur inflige Renversement pendant 1 seconde et des dégâts équivalents à 260 % de l’attaque. Restaure 10 % des PV max par ennemi ainsi affecté par Renversement. Tous les dégâts subis par Slug pendant la charge sont convertis à 100 % en dégâts supplémentaires de cette aptitude"
+],
+"Slag|Dino Rush|2": [
+"Ruée dino",
+"Inflige des dégâts équivalents à 300 % de l’attaque"
+],
+"Slag|Dino Rush|3": [
+"Ruée dino",
+"La durée du Renversement passe à 2 secondes"
+],
+"Slag|Scorching Flame|1": [
+"Flamme ardente",
+"Crache des flammes sur un maximum de 3 ennemis juste devant, infligeant des dégâts équivalents à 160 % de l’attaque et appliquant Brûlure. Brûlure dure 5 secondes, inflige des dégâts équivalents à 20 % de l’attaque par seconde et réduit l’attaque de la cible de 30 %"
+],
+"Slag|Scorching Flame|2": [
+"Flamme ardente",
+"Inflige des dégâts équivalents à 240 % de l’attaque"
+],
+"Slag|Scorching Flame|3": [
+"Flamme ardente",
+"Inflige 15 % de dégâts supplémentaires aux ennemis affectés par Provocation"
+],
+"Slag|Scorching Flame|4": [
+"Flamme ardente",
+"Inflige 30 % de dégâts supplémentaires aux ennemis affectés par Provocation"
+],
+"Slag|Life Lure|1": [
+"Appât vital",
+"Lance des missiles sur l’ennemi ayant le plus de PV parmi ceux qui ne sont pas affectés par Provocation et lui applique Provocation : absorbe 15 % des PV max de la cible et les ajoute au plafond de PV max de Slug. Cet ennemi subit 15 % de dégâts supplémentaires jusqu’à la fin du combat"
+],
+"Slag|Life Lure|2": [
+"Appât vital",
+"Absorbe 20 % des PV max de la cible et les ajoute au plafond de PV max de Slug"
+],
+"Slag|Life Lure|3": [
+"Appât vital",
+"Provocation augmente les dégâts subis par cet ennemi de 20 % jusqu’à la fin du combat"
+],
+"Slag|Enduring Return|1": [
+"Retour tenace",
+"La première fois qu’il subit des dégâts mortels au cours du combat, Slug n’est pas vaincu. Il se relève au bout de 3 secondes avec tous ses PV. Si tous ses alliés sont vaincus pendant ce délai, il ne peut pas se relever et le combat est immédiatement perdu. Après son retour, chaque attaque de Slug inflige des dégâts supplémentaires équivalents à 4 % de ses propres PV max"
+],
+"Slag|Enduring Return|2": [
+"Retour tenace",
+"Chaque attaque inflige des dégâts supplémentaires équivalents à 5 % de ses propres PV max"
+],
+"Slag|Enduring Return|3": [
+"Retour tenace",
+"Chaque attaque inflige des dégâts supplémentaires équivalents à 6 % de ses propres PV max"
+],
+"Shockwave|Focus Beam|1": [
+"Rayon focalisé",
+"Inflige des dégâts en plusieurs étapes à tous les ennemis, totalisant 220 % de l’attaque. Chaque coup a 50 % de chance d’augmenter définitivement les dégâts subis par la cible de 1 %, cumulable jusqu’à un maximum de 50 %"
+],
+"Shockwave|Focus Beam|2": [
+"Rayon focalisé",
+"Chaque coup a 50 % de chance d’augmenter définitivement les dégâts subis par la cible de 2 %, cumulable jusqu’à un maximum de 100 %"
+],
+"Shockwave|Focus Beam|3": [
+"Rayon focalisé",
+"Chaque coup a 50 % de chance d’augmenter définitivement les dégâts subis par la cible de 3 %, cumulable jusqu’à un maximum de 150 %"
+],
+"Shockwave|Shock Strike|1": [
+"Frappe de choc",
+"Inflige 140 % de l’attaque en dégâts à tous les ennemis et les renverse pendant 1 seconde"
+],
+"Shockwave|Shock Strike|2": [
+"Frappe de choc",
+"Si cette aptitude interrompt une aptitude ennemie avant l’activation de son effet, le temps de recharge est réduit de 20 % pour chaque ennemi interrompu"
+],
+"Shockwave|Shock Strike|3": [
+"Frappe de choc",
+"Les dégâts infligés augmentent à 220 % de l’attaque"
+],
+"Shockwave|Shock Strike|4": [
+"Frappe de choc",
+"La durée du renversement est prolongée à 2 secondes"
+],
+"Shockwave|Deflective Coating|1": [
+"Revêtement déflecteur",
+"Après que Shockwave subit des dégâts en combat, il gagne une couche de Réduction de dégâts durant 4 secondes, réduisant les dégâts entrants de 8 %. Cet effet peut se cumuler jusqu’à 5 fois"
+],
+"Shockwave|Deflective Coating|2": [
+"Revêtement déflecteur",
+"Chaque couche de Réduction de dégâts réduit les dégâts entrants de Shockwave de 12 %"
+],
+"Shockwave|Deflective Coating|3": [
+"Revêtement déflecteur",
+"Chaque couche de Réduction de dégâts réduit les dégâts entrants de Shockwave de 16 %"
+],
+"Shockwave|Energy Inversion|1": [
+"Inversion d’énergie",
+"Après que Shockwave subit un effet négatif en combat, il accorde instantanément à toutes les unités alliées un bouclier. Le bouclier absorbe des dégâts équivalents à 15 % des PV max de Shockwave et dure 5 secondes. Cet effet a un intervalle de déclenchement de 8 secondes"
+],
+"Shockwave|Energy Inversion|2": [
+"Inversion d’énergie",
+"Cet effet a un temps de recharge de déclenchement de 6 secondes"
+],
+"Shockwave|Energy Inversion|3": [
+"Inversion d’énergie",
+"Cet effet a un temps de recharge de déclenchement de 4 secondes"
+],
+"Blitzwing|Swift Shift|1": [
+"Transformation éclair",
+"Passif : Blitzwing possède deux formes : Tank et Jet. En forme de Tank, ses attaques ignorent 40 % de la défense de la cible. En forme de Jet, il gagne 20 % de taux critique supplémentaire. Blitzwing entre en combat en forme de Tank. À l’activation en forme de Tank : se transforme en Jet et bombarde tous les ennemis, infligeant des dégâts équivalents à 180 % de son attaque. Il reste ensuite en forme de Jet. À l’activation en forme de Jet : se transforme en Tank et écrase tous les ennemis, leur infligeant des dégâts équivalents à 120 % de son attaque et l’effet Renversement pendant 2 secondes. Il reste ensuite en forme de Tank"
+],
+"Blitzwing|Swift Shift|2": [
+"Transformation éclair",
+"Les dégâts du bombardement en forme de Jet passent à 240 % de l’attaque"
+],
+"Blitzwing|Swift Shift|3": [
+"Transformation éclair",
+"Les dégâts d’écrasement en forme de Tank passent à 180 % de l’attaque et la durée du Renversement passe à 3 secondes"
+],
+"Blitzwing|Two Weapons|1": [
+"Double arsenal",
+"Utilise une attaque différente selon sa forme : Forme de Tank : manie le cimeterre, fond sur les 3 ennemis les plus proches et inflige des dégâts équivalents à 130 % de son attaque. Forme de Jet : manie le fusil à répétition, attaque l’ennemi le plus éloigné et inflige des dégâts équivalents à 220 % de son attaque"
+],
+"Blitzwing|Two Weapons|2": [
+"Double arsenal",
+"Les dégâts du cimeterre passent à 160 % de l’attaque. Les attaques au cimeterre appliquent aussi Court-circuit pendant 4 secondes. Sous Court-circuit, les cibles subissent chaque seconde des dégâts équivalents à 25 % de l’attaque de Blitzwing, et tous les dégâts qu’elles subissent augmentent de 15 %"
+],
+"Blitzwing|Two Weapons|3": [
+"Double arsenal",
+"Les dégâts du fusil à répétition passent à 270 % de l’attaque. Les attaques au fusil à répétition appliquent aussi Déséquilibre pendant 4 secondes"
+],
+"Blitzwing|Two Weapons|4": [
+"Double arsenal",
+"Les dégâts du cimeterre passent à 200 % de l’attaque. Les dégâts du fusil à répétition passent à 320 % de l’attaque"
+],
+"Blitzwing|Tank Assault|1": [
+"Assaut blindé",
+"Au début du combat, charge la première ligne ennemie en forme de Tank, inflige Renversement pendant 1 seconde et des dégâts équivalents à 180 % de son attaque. Ensuite, en forme de Tank, ses attaques normales ciblent toujours l’ennemi le plus proche et volent 400 points d’énergie supplémentaires"
+],
+"Blitzwing|Tank Assault|2": [
+"Assaut blindé",
+"En forme de Jet, ses attaques ciblent toujours l’ennemi le plus éloigné et volent 400 d’énergie supplémentaire"
+],
+"Blitzwing|Tank Assault|3": [
+"Assaut blindé",
+"L’énergie volée passe à 600"
+],
+"Blitzwing|Tactical Adaptation|1": [
+"Adaptation tactique",
+"En forme de Tank, l’attaque et le drain de vie augmentent de 15 %. En forme de Jet, la vitesse d’attaque et les dégâts critiques augmentent de 20 %"
+],
+"Blitzwing|Tactical Adaptation|2": [
+"Adaptation tactique",
+"En forme de Tank, l’attaque et le drain de vie augmentent de 20 %"
+],
+"Blitzwing|Tactical Adaptation|3": [
+"Adaptation tactique",
+"En forme de Jet, la vitesse d’attaque et les dégâts critiques augmentent de 30 %"
+],
+"Bombshell|Mind Control|1": [
+"Contrôle mental",
+"Après avoir changé de forme, déploie un dispositif de contrôle mental qui applique Contrôle mental à l’ennemi ayant l’attaque la plus élevée. Sous cet effet, les cibles de toutes les actions de l’ennemi sont inversées entre alliés et ennemis. L’effet prend fin lorsque la cible élimine un coéquipier ou après 5 secondes. Contrôle mental ne se cumule pas, mais sa durée peut être renouvelée et prolongée"
+],
+"Bombshell|Mind Control|2": [
+"Contrôle mental",
+"Les ennemis sous Contrôle mental gagnent 20 % d’attaque supplémentaire"
+],
+"Bombshell|Mind Control|3": [
+"Contrôle mental",
+"Le Contrôle mental dure jusqu’à 7 secondes"
+],
+"Bombshell|Skull Cannon|1": [
+"Canon crâne",
+"Utilise le Canon Crâne fixé sur sa tête pour attaquer tous les ennemis en première ligne, infligeant 160 % des dégâts d’attaque et volant 400 points d’énergie à chaque cible"
+],
+"Bombshell|Skull Cannon|2": [
+"Canon crâne",
+"Inflige 250 % des dégâts d’attaque"
+],
+"Bombshell|Skull Cannon|3": [
+"Canon crâne",
+"Vole 600 points d’énergie à chaque cible"
+],
+"Bombshell|Skull Cannon|4": [
+"Canon crâne",
+"Vole 900 points d’énergie à chaque cible"
+],
+"Bombshell|Utterly Cunning|1": [
+"Ruse extrême",
+"Au début du combat, prend le contrôle d’un ennemi aléatoire et le force à utiliser immédiatement son aptitude cyclique, dont les cibles alliées et ennemies sont inversées. Son temps de recharge commence alors"
+],
+"Bombshell|Utterly Cunning|2": [
+"Ruse extrême",
+"Inflige également à cet ennemi des dégâts équivalents à 200 % de l’attaque"
+],
+"Bombshell|Utterly Cunning|3": [
+"Ruse extrême",
+"Contrôle l’ennemi opposé au lieu d’un ennemi aléatoire"
+],
+"Bombshell|Brain Invasion|1": [
+"Invasion cérébrale",
+"Chaque fois que des dégâts sont infligés, Invasion est appliquée. À 6 charges d’Invasion, la cible passe aussi sous Contrôle mental pendant 3 secondes et toutes les charges d’Invasion sont supprimées"
+],
+"Bombshell|Brain Invasion|2": [
+"Invasion cérébrale",
+"Invasion déclenche Contrôle mental à 5 charges"
+],
+"Bombshell|Brain Invasion|3": [
+"Invasion cérébrale",
+"Met la cible sous Contrôle mental pendant 4 secondes"
+],
+"Bumblebee|Sonic Symphony|None": [
+"Sonic symphony",
+"Bumblebee et Jazz lancent une attaque coordonnée, infligeant 400 % des dégâts d’attaque à tous les ennemis et les renversant"
+]
+},
+"SC": {
+"Grimlock": [
+"Lame Enflammée inflige des dégâts supplémentaires équivalents à 5 % des PV max de Grimlock",
+"Lame Enflammée inflige des dégâts supplémentaires équivalents à 10 % des PV max de Grimlock",
+"Lors de l’utilisation de l’Ultime sous forme de dinosaure, les PV max augmentent de façon permanente de 20 %, jusqu’à deux fois",
+"Lors de l’utilisation de l’Ultime sous forme de dinosaure, tous les alliés récupèrent un nombre de PV équivalent à 20 % des PV max de Grimlock"
+],
+"Jetfire": [
+"Chaque évolution restaure immédiatement 20 % des PV max",
+"Chaque évolution restaure immédiatement 25 % des PV max et confère un bouclier d’une valeur équivalente qui dure jusqu’à la fin de la bataille. Plusieurs boucliers peuvent se cumuler",
+"Tous les 2 000 points d’énergie gagnés, Jetfire gagne 3 % d’attaque et 3 points de Célérité, jusqu’à 10 fois",
+"Lorsque l’évolution est terminée, réutilise la Barrière Réflective et devient immunisé contre tous les effets de contrôle par la suite"
+],
+"Optimus Prime": [
+"L’effet Réduction des dégâts que confère Tir Étourdissant dure 4 secondes",
+"Les cibles touchées par Tir Étourdissant ne peuvent infliger des dégâts à Optimus Prime que pendant les 4 secondes suivantes",
+"À chaque série de 10 coups subis, restaure immédiatement 15 % des PV max. Les coups infligés par les aptitudes actives comptent pour 2 coups",
+"Tous les 10 coups subis, inflige immédiatement à tous les ennemis des dégâts équivalents à 8 % de ses PV max et leur applique Repoussement pendant 1 seconde"
+],
+"Bluestreak": [
+"Le Verrouillage de Missile dure 7 secondes",
+"Toutes les 3 attaques normales déclenchent un Rayon Ionique",
+"Les ennemis touchés par des missiles subissent 5 % de dégâts supplémentaires pendant 12 secondes. Cet effet est cumulable jusqu’à 3 fois",
+"Les ennemis touchés par des missiles subissent 10 % de dégâts supplémentaires pendant 12 secondes. Cet effet est cumulable jusqu’à 3 fois"
+],
+"Swoop": [
+"En mode normal, la défense augmente de 50 %",
+"En mode normal, la défense augmente de 60 %",
+"Sous sa forme de ptérosaure, il récupère 400 points d’énergie par seconde",
+"Sous sa forme de ptérosaure, il regagne 800 points d’énergie par seconde, et ses attaques normales frappent une fois de plus (le deuxième coup inflige 50 % des Dégâts)"
+],
+"Ratchet": [
+"En mode Sauvetage, tous les alliés regagnent chaque seconde un nombre de PV équivalent à 50 % de l’attaque de Ratchet",
+"Une fois que la Charge Volante a été utilisée, l’effet Augmentation d’attaque s’applique également aux autres alliés",
+"Après avoir utilisé une Ultime, tous les alliés récupèrent 500 points d’énergie par seconde pendant 5 secondes",
+"En mode Sauvetage, tous les alliés gagnent 3 % d’attaque par seconde, jusqu’à 30 %"
+],
+"Prowl": [
+"Les dégâts infligés par les tirs automatiques de Tir à Tête Chercheuse correspondent à 135 % de dégâts d’attaque",
+"Le taux d’interruption des tirs automatiques de Tir à Tête Chercheuse a été porté à 35 %",
+"L’analyse de combat dure 10 secondes",
+"Pendant l’analyse de combat, les effets d’amélioration des alliés et les affaiblissements des ennemis passent de 20 % à 30 %"
+],
+"Snarl": [
+"L’Ultime inflige 220 % des dégâts d’attaque à chaque fois",
+"Si une attaque normale consomme de l’Énergie solaire, cette attaque prive la cible de 400 points d’énergie",
+"Chaque point d’Énergie solaire consommé restaure instantanément 250 points d’énergie",
+"Chaque point d’Énergie solaire consommé restaure instantanément 500 points d’énergie"
+],
+"Hound": [
+"À l’intérieur du Champ Holographique, l’attaque de tous les alliés est augmentée de 15 %",
+"À l’intérieur du Champ Holographique, la défense de tous les ennemis est réduite de 30 %",
+"Tant qu’il se trouve dans le Champ Holographique, Hound récupère 300 énergie supplémentaire par seconde",
+"Tant qu’il se trouve dans le Champ Holographique, Hound gagne 50 Célérité"
+],
+"Sludge": [
+"Réduction de dégâts obtenue grâce à Piétinement Puissant réduit les dégâts subis par Sludge de 25 %",
+"Pour chaque ennemi touché par l’effet Renversement de Piétinement Puissant, restaure 400 points d’énergie supplémentaires",
+"Tant que le bouclier de l’Ultime est actif, soigne 2 % des PV max par seconde",
+"Tant que le bouclier de l’Ultime est actif, soigne 4 % des PV max par seconde"
+],
+"Wheeljack": [
+"La capacité Réparation continue de Champ d’énergie restaure chaque seconde un nombre de PV équivalent à 50 % de l’attaque de Wheeljack",
+"La Réparation continue accordée par Champ d’énergie rend chaque seconde un nombre de PV équivalent à 75 % de l’attaque de Wheeljack",
+"Champ d’énergie augmente l’attaque et le taux critique de 25 %, et sa durée est prolongée à 7 secondes",
+"Réduit de 30 % le temps de recharge de Champ d’énergie. Tant qu’il est actif, tous les alliés sont immunisés contre les effets de dégâts sur la durée"
+],
+"Bumblebee": [
+"La vitesse d’attaque passe à 50 % pendant la bataille",
+"La vitesse d’attaque passe à 60 % pendant la bataille",
+"La durée de Renversement de Bee Barrage passe à 2 secondes",
+"Bee Barrage prolonge la durée de Faille de 200 %, avec un maximum de 10 cumuls"
+],
+"Trailbreaker": [
+"Choc et bouclier infligent 400 % des dégâts d’attaque",
+"Choc et bouclier infligent 500 % des dégâts d’attaque",
+"Lorsque Lancement de Barrière se déclenche, Trailbreaker subit 25 % de dégâts en moins pendant 4 secondes",
+"Lorsque Lancement de Barrière se déclenche, Trailbreaker subit 50 % de dégâts en moins pendant 4 secondes"
+],
+"Cliffjumper": [
+"Le Gaz de Verre dure 7 secondes",
+"Le Gaz de Verre dure 8 secondes",
+"Tant que le Gaz de Verre est actif, les soins reçus par les ennemis sont réduits de 40 %",
+"Tant que le Gaz de Verre est actif, les soins reçus par les ennemis sont réduits de 80 %"
+],
+"First Aid": [
+"Lorsque vous utilisez « Réparations altruistes », cela confère aux alliés en première ligne Réduction des dégâts, réduisant les dégâts subis de 25 % pendant 5 secondes",
+"Lorsque vous utilisez « Réparations altruistes », cela confère aux alliés en première ligne Réduction des dégâts, réduisant les dégâts subis de 30 % pendant 5 secondes",
+"L’Ultime soigne 12 % de PV max par seconde et dissipe tous les effets négatifs des alliés lorsqu’il est utilisé",
+"La durée du soin Ultime augmente de 1 seconde et confère aux alliés l’effet « Isolé » pendant 3 secondes, empêchant ainsi l’application de tous les effets négatifs"
+],
+"Ironhide": [
+"Ironhide subit 60 % de dégâts en moins lors des attaques normales",
+"Toutes les 3 attaques normales subies, restaure instantanément 400 points d’énergie",
+"Les ennemis doivent désormais effectuer 3 attaques normales pour se débarrasser de l’effet « Immobilisé »",
+"Après avoir utilisé l’Ultime, lance immédiatement une fois « Tir de sondage », sans modifier le temps de recharge initial de l’aptitude"
+],
+"Skywarp": [
+"En mode Tir Renforcé, chaque coup augmente la vitesse d’attaque de 4 points pendant 6 secondes, cumulable jusqu’à 3 fois",
+"En mode Tir Renforcé, chaque coup augmente la vitesse d’attaque de 6 points pendant 6 secondes, cumulable jusqu’à 4 fois",
+"Missiles à Tête Chercheuse rendent à Skywarp un nombre de PV équivalent à 60 % des dégâts infligés",
+"Missiles à Tête Chercheuse appliquent également le Court-circuit de base de Tir Renforcé pendant 8 secondes"
+],
+"Dead End": [
+"Le Blocus IEM inflige 420 % des dégâts d’attaque",
+"Le Blocus IEM applique Déséquilibre pendant 5 secondes",
+"La durée du Piège passe à 7 secondes",
+"Le Piège réduit également le taux de régénération d’énergie de tous les ennemis de 30 % et diminue en outre leur défense de 50 %"
+],
+"Breakdown": [
+"L’Ultime applique Baisse de défense chaque fois qu’il inflige des dégâts, réduisant la défense de 4 % pendant 5 secondes, cumulable jusqu’à 5 fois",
+"L’Ultime applique Baisse de défense chaque fois qu’il inflige des dégâts, réduisant la défense de 6 % pendant 5 secondes, cumulable jusqu’à 5 fois",
+"L’Ultime inflige 110 % des dégâts d’attaque par seconde",
+"L’Ultime a 70 % de chances d’appliquer la Paralysie pendant 1 seconde chaque fois qu’il inflige des dégâts. La Paralysie répartit équitablement l’énergie perdue de la cible entre les alliés"
+],
+"Motormaster": [
+"Quand sous l’effet de la Peur, les ennemis subissent des dégâts équivalents à 4 % de leurs PV actuels par seconde",
+"Quand sous l’effet de la Peur, les dégâts infligés à Motormaster sont réduits de 40 %",
+"Quand sous l’effet de la Peur, la réduction d’attaque appliquée par Force Imparable dure jusqu’à la fin de la bataille",
+"Quand sous l’effet de la Peur, les ennemis ne peuvent pas infliger de coups critiques"
+],
+"Starscream": [
+"Le Rayon d’Annihilation peut voler jusqu’à 2 000 points d’énergie",
+"Tant que la cible est gelée par le Rayon d’Annihilation, elle ne peut pas récupérer d’énergie",
+"Lorsqu’un Bot bat en retraite, 50 % de son énergie restante est transférée à Starscream",
+"Lorsqu’un Bot bat en retraite, 100 % de son énergie restante est transférée à Starscream"
+],
+"Soundwave": [
+"L’Étourdissement de Suppression Aérienne dure 3,5 secondes",
+"La Déchirure de Morsure Furieuse dure 5 secondes",
+"Lorsque Soundwave est présent, la vitesse d’attaque de tous les alliés augmente de 12 %",
+"Lorsque Soundwave est présent, la vitesse d’attaque de tous les alliés augmente de 24 %"
+],
+"Megatron": [
+"Bombardement Oppressif inflige Renversement à tous les ennemis pendant 1,5 seconde",
+"En forme de Tank, chaque attaque inflige des dégâts réels équivalents à 100 % de l’attaque plus 10 % des PV max de la cible",
+"En forme de Tank, la vitesse d’attaque et le taux de récupération d’énergie augmentent de 30 %",
+"En forme de Tank, chaque attaque octroie 30 % de vol de vie et repousse les ennemis pendant 0,5 seconde"
+],
+"Drag Strip": [
+"Toutes les 10 unités de chaleur, les dégâts subis par Drag Strip sont réduits de 2 %",
+"Toutes les 10 unités de chaleur, les dégâts infligés par Drag Strip augmentent de 2 %",
+"Les PV restaurés par Drag Strip grâce au vol de vie sont convertis en boucliers pour tous les alliés, à hauteur de 50 % de la quantité restaurée, pendant 5 secondes. Ce bouclier est cumulable, mais ne dépassera pas le maximum de PV de l’allié ciblé",
+"Les PV restaurés par Drag Strip grâce au vol de vie sont convertis en boucliers pour tous les alliés, à hauteur de 100 % de la quantité restaurée, pendant 5 secondes. Ce bouclier est cumulable, mais ne dépassera pas le maximum de PV de l’allié ciblé"
+],
+"Wildrider": [
+"En cas de coup critique, gagne 10 % supplémentaires de Drain de vie",
+"En cas de coup critique, gagne 20 % de Drain de vie supplémentaires",
+"Les effets de l’Aura critique sont 50 % plus puissants sur Wildrider et augmentent également les dégâts critiques de 15 % supplémentaires",
+"Les effets d’Aura critique sont 100 % plus puissants sur Wildrider et augmentent également les dégâts critiques de 30 % supplémentaires"
+],
+"Shrapnel": [
+"Tant que la Charge d’énergie de Maîtrise de la Tempête est active, la vitesse d’attaque augmente de 15 %",
+"Tant que la Charge d’énergie de Maîtrise de la Tempête est active, la vitesse d’attaque est augmentée de 30 %",
+"Lorsque Shrapnel est actif, les ennemis court-circuités qui utilisent des aptitudes actives ont 35 % de chances d’être paralysés pendant 1 s",
+"Lorsque Shrapnel est actif, les ennemis court-circuités qui utilisent des aptitudes actives ont 70 % de chances d’être paralysés pendant 1 s"
+],
+"Thundercracker": [
+"Lorsque l’Ultime fait exploser une Bombe à Retardement, applique Étourdissement à la cible pendant 3,5 secondes",
+"Lorsque l’Ultime déclenche avec succès une Bombe à Retardement, applique Étourdissement à la cible pendant 4 secondes",
+"Pour chaque Bombe à Retardement posée sur un ennemi, son attaque diminue de 10 %",
+"Les dégâts causés par l’explosion des Bombes augmentent de 25 %. Chaque Bombe à Retardement posée restaure instantanément 1 000 points d’énergie"
+],
+"Bonecrusher": [
+"Les dégâts de toutes les aptitudes actives augmentent de 10 %",
+"Peut s’empiler jusqu’à 6 fois",
+"L’Ultime infligera Renversement à la cible pendant 1 seconde. Si cela brise le bouclier de la cible, Renversement dure 2 secondes",
+"Après avoir utilisé une Ultime, confère à tous les alliés un bouclier équivalent à 100 % de l’attaque de Bonecrusher pendant 5 secondes. Pour chaque bouclier ennemi détruit par l’Ultime, la valeur du bouclier augmente de 50 %"
+],
+"Hook": [
+"La Charge d’énergie soigne également les alliés à hauteur de 310 % de l’attaque",
+"La Charge d’énergie redonne également 1 200 points d’énergie aux alliés",
+"Pendant Inspiration, l’allié gagne également 30 % d’attaque",
+"Pendant l’Ultime Inspiration, augmente également la vitesse d’attaque de cet allié de 40 %"
+],
+"Mirage": [
+"Lors de l’Invisibilité, 1 200 points d’énergie sont restaurés par seconde",
+"Chaque coup d’Entaille Fantôme inflige 170 % de dégâts d’attaque",
+"Lorsque les PV tombent pour la première fois à 30 %, Invisible se déclenche à nouveau",
+"Dès qu’il devient invisible, tous les ennemis subissent l’effet Chaos pendant 2 secondes"
+],
+"Kickback": [
+"Tant que la mitraillette est renforcée, chaque attaque dissipe un effet positif de la cible",
+"Tant que la mitraillette est renforcée, les chances de déclenchement de Dévorer augmentent de 15 % supplémentaires",
+"Lorsque Dévorer se déclenche, Kickback restaure 750 d’énergie supplémentaire",
+"La chance de déclenchement de base de Dévorer augmente à 60 % et ses dégâts deviennent des dégâts réels"
+],
+"Blaster": [
+"Quand la Perturbation prend fin, la cible perd en plus 600 points d’énergie",
+"Quand la Perturbation prend fin, la cible perd en plus 1200 points d’énergie",
+"De plus, le rugissement de Steeljaw confère aussitôt 1400 points d’énergie à tous les alliés",
+"De plus, le rugissement de Steeljaw confère aussitôt 1800 points d’énergie à tous les alliés, ainsi que +25 % d’attaque et +25 % de défense pendant 8 s"
+],
+"Shockwave": [
+"Lorsque Frappe de choc interrompt avec succès un ennemi en train de canaliser une aptitude, son temps de recharge est réduit de 25 %",
+"La valeur du bouclier de l’Inversion d’énergie est augmentée à 20 % des PV maximum de Shockwave",
+"Chaque fois que l’Inversion d’énergie se déclenche, Shockwave restaure 1 500 énergie supplémentaires",
+"Le premier et le dernier coup du Rayon focalisé interrompent l’action de la cible"
+],
+"Blitzwing": [
+"En forme de Jet, inflige 15 % de dégâts supplémentaires aux ennemis ayant moins de 50 % de PV",
+"En forme de Tank, inflige 15 % de dégâts supplémentaires aux ennemis ayant plus de 50 % de PV",
+"Restaure immédiatement 25 % des PV max après chaque changement de forme",
+"Après chaque changement de forme, gagne définitivement 25 % d’attaque et de défense. Cumulable jusqu’à 3 fois"
+],
+"Bombshell": [
+"Les ennemis sous Contrôle mental gagnent 15 de Célérité",
+"Les ennemis sous Contrôle mental gagnent 30 de Célérité",
+"Les ennemis sous Contrôle mental absorbent 25 % des dégâts subis par Bombshell",
+"Les ennemis sous Contrôle mental absorbent 50 % des dégâts subis par Bombshell"
+],
+"Arcee": [
+"Si Tireur d’Élite ne vainc pas la cible, il restaure quand même 2 000 énergie",
+"Même si une attaque Ultime ne parvient pas à vaincre une cible, 3 000 points d’énergie sont tout de même restaurés",
+"Chaque utilisation de Tireur d’Élite active immédiatement l’effet Rapide pendant 4 secondes",
+"Lorsque l’effet Rapide se déclenche, l’esquive d’Arcee augmente de 100 % pendant 2 secondes"
+],
+"Slag": [
+"Les ennemis affectés par Provocation infligent 10 % de dégâts en moins à Slug",
+"Les ennemis affectés par Provocation infligent 20 % de dégâts en moins à Slug",
+"Avant le déclenchement de Retour Tenace, Slug subit chaque seconde des dégâts équivalents à 6 % de ses PV max et inflige autant de dégâts réels à 1 ennemi aléatoire",
+"Après le déclenchement de Retour Tenace, Slug récupère chaque seconde 6 % de ses PV max et inflige autant de dégâts réels à 2 ennemis aléatoires"
+]
+},
+"T": {
+"Prowl": [
+"Salve rapide",
+"Le Tir acide touche 1 ennemi supplémentaire",
+"Le Tir acide touche 2 ennemis supplémentaires, et l’effet de corrosion dure 6 secondes"
+],
+"Snarl": [
+"Réserve d’avant-combat",
+"Au début de la bataille, Snarl gagne 2 points d’Énergie solaire",
+"Au début de la bataille, Snarl gagne 5 points d’Énergie solaire"
+],
+"Hound": [
+"Avantage de champ",
+"Les ennemis marqués par la Marque de Projection de Hound ont leur chance de coup critique augmentée de 25 %",
+"Les ennemis marqués par la Marque de Projection de Hound ont leur chance de coup critique augmentée de 50 % et ne peuvent pas esquiver"
+],
+"Sludge": [
+"Compagnon bouclier",
+"Tant que les alliés sont protégés par un bouclier, les effets de l’Aura de défense qui les affectent augmentent de 30 %",
+"Lorsque Volonté Inébranlable se déclenche, son effet s’applique également au robot allié ayant le pourcentage de PV le plus bas"
+],
+"Grimlock": [
+"Fureur de bataille",
+"À chaque perte de 15 % des PV max, 1 charge de Témérité est immédiatement gagnée",
+"La limite de cumul de Déchirure est augmentée à 8 cumuls, et la durée est prolongée de 50 %"
+],
+"Jetfire": [
+"Acquisition d’énergie",
+"Lorsque le Missile de Pistage touche un ennemi, Réduction du gain d’énergie est appliquée pendant 5 secondes, réduisant de 80 % tout gain d’énergie",
+"Lorsque Puissance de Feu Maximale touche des ennemis, chaque coup a 50 % de chances d’appliquer tous les effets supplémentaires de Missile de Pistage, à l’exception de ses dégâts"
+],
+"Optimus Prime": [
+"Volonté inébranlable",
+"Inébranlable dure 5 secondes",
+"Lorsque Inébranlable est activé, lance immédiatement Tir Étourdissant une fois"
+],
+"Bluestreak": [
+"Ravitaillement en munitions",
+"Si Charger et Lancer consomme des missiles, 2 missiles sont immédiatement récupérés",
+"À la fin du tir d’une aptitude instantanée, 3 missiles sont obtenus"
+],
+"Ratchet": [
+"Aide d’urgence",
+"Médic de Terrain régénère chaque seconde un nombre de PV égal à 100 % de l’attaque",
+"Médic de Terrain peut déclencher cet effet une fois toutes les 6 secondes"
+],
+"Skywarp": [
+"Téléportation rapide",
+"L’intervalle de déclenchement de Téléportation est réduit de 2 secondes",
+"Le Court-circuit appliqué par Tir Renforcé peut se cumuler jusqu’à 2 fois"
+],
+"Dead End": [
+"Confinement total",
+"Chaque fois qu’un ennemi est scellé, Dead End restaure immédiatement 1 000 points d’énergie. Cet effet a un temps de recharge de 4 secondes",
+"Tant que Dead End est sur le terrain, les ennemis affectés par Sceau ne peuvent pas récupérer d’énergie"
+],
+"Breakdown": [
+"Rétention de pression",
+"Lors de l’utilisation de l’Ultime, chaque charge de Pression restaure à tous les alliés des PV équivalents à 2 % de leurs PV max",
+"Commence la bataille avec 3 charges de Pression. Après l’utilisation de l’Ultime, conserve la moitié des charges"
+],
+"Motormaster": [
+"Avatar de la peur",
+"Lorsqu’un ennemi sous l’effet de la Peur attaque un des alliés de Motormaster, Motormaster absorbe 15 % des dégâts de cette attaque pour cet allié",
+"Roi de la Route cible désormais tous les ennemis"
+],
+"Starscream": [
+"Frappe d’élan",
+"Au début de la bataille, l’attaque augmente de 30 %, puis diminue de 6 % par seconde jusqu’à l’expiration de l’effet",
+"Au début de la bataille, l’attaque augmente de 50 %, puis diminue de 5 % par seconde jusqu’à l’expiration du bonus"
+],
+"Soundwave": [
+"Synergie efficace",
+"Étourdissement, Silence, Déséquilibre et Déchirure appliqués par des effets passifs durent 4 secondes",
+"Le Combat Coordonné se déclenche dès qu’un allié a effectué 3 attaques normales"
+],
+"Megatron": [
+"Invocation de frappe aérienne",
+"Lorsque le Tir de Suppression inflige des dégâts, une Étourdissement est appliquée pendant 3 secondes",
+"Les dégâts du Tir de Suppression sont calculés sur les PV max de la cible plutôt que sur ses PV actuels"
+],
+"Wheeljack": [
+"Rétribution proportionnelle",
+"Les dégâts infligés par Expérience d’Ingénierie rendent à Wheeljack un nombre de PV équivalent à 50 % de ces dégâts",
+"Les missiles lancés par Expérience d’Ingénierie infligent des dégâts équivalents à 150 % de l’attaque de Wheeljack, et chaque missile dissipe tous les effets positifs de la cible à l’impact"
+],
+"Bumblebee": [
+"Barrière temporaire",
+"Après avoir utilisé Bee Barrage, l’énergie conservée ne descendra pas en dessous de 2 000",
+"Lorsqu’il utilise Bee Barrage, Bumblebee active Barrière, devenant ainsi insensible à tous les dégâts"
+],
+"Trailbreaker": [
+"Symbiose du bouclier",
+"À chaque fois que Trailbreaker gagne un bouclier, soigne immédiatement l’allié avec les PV les plus bas, restaurant des PV équivalents à 120 % de l’attaque",
+"À chaque fois que Trailbreaker gagne un bouclier, soigne immédiatement 2 alliés avec les PV les plus bas, restaurant des PV équivalents à 180 % de l’attaque"
+],
+"Cliffjumper": [
+"Dispersion",
+"Le Barrage touche 1 cible supplémentaire sur la ligne arrière",
+"Le Barrage inflige des dégâts à tous les ennemis"
+],
+"First Aid": [
+"Entretien de précision",
+"Effet de buff de réparation +25 %",
+"Effet de buff de réparation +50 %"
+],
+"Ironhide": [
+"Expert en armes",
+"La valeur du bouclier Maître passe à 35 % des PV max",
+"Lorsque le Protecteur utilise un Bouclier maître, il protège également le Bot allié dont le pourcentage de PV est le plus bas"
+],
+"Drag Strip": [
+"Arme thermique",
+"Lorsque la surchauffe est active, les attaques ignorent 50 % de la défense ennemie",
+"Lorsque la surchauffe est active, les attaques ignorent 75 % de la défense ennemie. Drag Strip devient également insensible à la plupart des effets de contrôle"
+],
+"Wildrider": [
+"Opportuniste",
+"Les Dégâts infligés aux cibles affectées par « De front » augmentent de 25 %",
+"L’utilisation de « Tir en rafale » restaure en plus 1 000 points d’énergie. L’utilisation de « De front » réinitialise immédiatement le temps de recharge de « Tir en rafale »"
+],
+"Shrapnel": [
+"Drainage de choc",
+"Pour chaque ennemi touché par Court-circuit, Shrapnel restaure 1 % supplémentaire de PV max par seconde",
+"Pour chaque ennemi touché par Court-circuit, Shrapnel restaure 100 points d’énergie supplémentaires par seconde"
+],
+"Thundercracker": [
+"Impact consécutif",
+"La Bombe à Retardement cible désormais tous les ennemis",
+"Lorsqu’un ennemi bat en retraite, réutilise immédiatement « Vague de chaleur »"
+],
+"Bonecrusher": [
+"Élan enthousiaste",
+"Les effets de Démolition Ciblée pour tous les alliés augmentent de 50 %",
+"Les effets de Démolition Ciblée pour tous les alliés augmentent de 100 %"
+],
+"Hook": [
+"Double amélioration",
+"L’Extraction de Puissance dure 6 secondes",
+"L’Extraction de Puissance est transformée en aptitude cyclique, se réactivant automatiquement toutes les 12 secondes après la première utilisation"
+],
+"Swoop": [
+"Compétence de vol",
+"Lorsqu’il reprend sa forme normale pour la première fois, il gagne immédiatement 2 charges d’Énergie ailée",
+"Sous sa forme de ptérosaure, il est immunisé contre les Dégâts des attaques normales et subit 30 % de Dégâts en moins lors des attaques d’Aptitude"
+],
+"Mirage": [
+"Cible verrouillée",
+"Les ennemis affectés par Chaos transfèrent 25 % de l’énergie gagnée à Mirage",
+"Les attaques normales de Mirage touchent toujours la cible opposée, infligeant 50 % de dégâts d’attaque supplémentaires"
+],
+"Blaster": [
+"Autorévision",
+"Quand Réponse instantanée se déclenche, Blaster récupère aussitôt 15 % de ses PV max",
+"Le délai entre deux déclenchements de Réponse instantanée est réduit de 2 s"
+],
+"Bombshell": [
+"Invasion rapide",
+"Lors d’une attaque avec une aptitude, applique 1 charge d’Invasion supplémentaire",
+"Ruse Extrême peut être utilisée une fois de plus 10 secondes après le début du combat"
+],
+"Arcee": [
+"Manœuvre habile",
+"Accorde un taux de précision supplémentaire de 30 %. Tous les alliés reçoivent 50 % de l’effet",
+"Lorsque Tir Régénérant touche une cible, les chances de lui infliger un coup critique augmentent de 25 % pendant 8 secondes. Cet effet se cumule jusqu’à 2 fois"
+],
+"Slag": [
+"Ténacité primale",
+"Pendant l’utilisation de Ruée Dino, les PV de Slug ne peuvent pas descendre en dessous de 1",
+"À chaque utilisation de Ruée Dino, Slug absorbe également 10 % des PV max de toutes les cibles affectées par Provocation"
+],
+"Kickback": [
+"Élan de bourrasque",
+"Pour chaque 2 % de vitesse d’attaque gagnée en bataille, l’attaque augmente de 0,5 %, jusqu’à 35 % d’attaque",
+"Pour chaque 2 % de vitesse d’attaque gagnée en bataille, l’attaque augmente de 1 %, jusqu’à 70 % d’attaque"
+],
+"Shockwave": [
+"Calibration du champ de bataille",
+"Tant que Shockwave est sur le champ de bataille, il ajuste continuellement les paramètres d’armes de ses alliés. Tous les alliés gagnent 1 % de taux de précision et de taux d’esquive chaque seconde, cumulable jusqu’à 30 fois",
+"Tant que Shockwave est sur le champ de bataille, il ajuste continuellement les paramètres d’armes de ses alliés. Tous les alliés gagnent 2 % d’attaque et de Taux de critique chaque seconde, cumulable jusqu’à 30 fois"
+]
+},
+"LK": {
+"Arcee|Motormaster": "Chaque tir normal augmente les dégâts des aptitudes actives de {1/2/3 %} pendant 6 s, jusqu’à 5 cumuls",
+"Arcee|Prowl": "Un coup critique accorde {4/8/12 %} d’attaque pendant 4 s",
+"Arcee|Soundwave": "Vitesse d’attaque +{3/6/9 %}. Taux de précision +{3/6/9 %}",
+"Blaster|Kickback|Mirage": "Lorsqu’un allié reçoit un effet positif, gagnez {10/20/30 %} d’attaque pendant 4 s",
+"Blaster|Optimus Prime": "Gagnez {5/10/15 %} d’attaque et {5/10/15 %} de défense",
+"Blaster|Dead End|Drag Strip": "Gain d’énergie et soins reçus +{3/6/9 %}",
+"Blitzwing|Swoop": "Inflige {8/16/24 %} de dégâts supplémentaires aux ennemis avec plus de 85 % de PV",
+"Blitzwing|Slag": "Lorsque vous infligez un coup critique, vous gagnez {4/8/12 %} de drain de vie supplémentaire",
+"Blitzwing|Bluestreak|Breakdown": "Utiliser une Ultime accorde {12/24/36 %} de réduction de dégâts pendant 3 s",
+"Bluestreak|Shrapnel": "Utiliser une aptitude cyclique pour la première fois accorde {10/20/30} de Célérité pendant 5 s",
+"Bluestreak|Breakdown|Bumblebee": "Gagnez {2/4/6 %} d’attaque toutes les 5 s en bataille",
+"Bluestreak|Trailbreaker": "Les aptitudes cycliques réduisent également la défense de l’ennemi de {10/20/30 %} pendant 6 s. Non cumulable",
+"Bombshell|Arcee": "Gagnez {5/10/15} Célérité",
+"Bombshell|Prowl": "Quand vous subissez des dégâts, récupérez immédiatement {100/200/300} énergie. Recharge : 3 s",
+"Bonecrusher|Ironhide": "Les 3 premières Ultimes en bataille infligent {5/10/15 %} de dégâts supplémentaires",
+"Bonecrusher|Hook": "Utiliser une aptitude cyclique accorde {8/16/24} de Célérité pendant 10 s",
+"Bonecrusher|Hound|Sludge": "Précision +{12/24/36 %}",
+"Breakdown|Bumblebee": "Gagnez {3/6/9 %} de chance critique et de Résistance aux Coups Critiques toutes les 8 s en bataille, jusqu’à 3 cumuls",
+"Breakdown|Ratchet": "Utiliser une aptitude cyclique accorde {6/12/18 %} d’attaque pendant 5 s",
+"Breakdown|Blitzwing|Slag": "La première fois que vous subissez des dégâts fatals, vous survivez pendant 1 s et restaurez immédiatement {4/8/12 %} de vos PV manquants",
+"Bumblebee|Breakdown": "Lorsque vous obtenez un effet positif, vous récupérez {12/24/36 %} de vos PV manquants. Cet effet a un temps de recharge de 8 s",
+"Bumblebee|Optimus Prime": "Inflige {4/8/12 %} de dégâts supplémentaires aux ennemis avec plus de 75 % de PV",
+"Bumblebee|Sludge": "Tous les boucliers reçus sont augmentés de {7/14/21 %}",
+"Cliffjumper|First Aid|Ironhide": "Restaure {8/16/24 %} des PV max la première fois que vous subissez des dégâts Ultimes",
+"Cliffjumper|Bumblebee": "Gagnez {6/12/18 %} d’attaque et de défense toutes les 10 s en bataille",
+"Cliffjumper|Thundercracker": "Tous les 3 coups reçus accordent {3/6/9 %} de défense, jusqu’à 10 fois",
+"Dead End|Ratchet": "Inflige {4/8/12 %} de dégâts supplémentaires aux Bots avec moins de 35 % de PV",
+"Dead End|First Aid": "Chaque effet positif acquis accorde {8/16/24 %} de vitesse d’attaque pendant 5 s, avec un intervalle de 6 s",
+"Drag Strip|Dead End|Wildrider": "Lorsqu’un allié est vaincu, gagnez {5/10/15 %} de chance critique et {5/10/15 %} d’attaque",
+"Drag Strip|Kickback|Mirage": "Après avoir subi des dégâts cumulés équivalant à 85 % des PV max, soigne {4/8/12 %} des PV max sur 3 s",
+"First Aid|Cliffjumper": "Obtenir un effet positif accorde {8/16/24 %} de défense pendant 4 s",
+"First Aid|Bumblebee": "Utiliser une Ultime accorde {6/12/18 %} d’attaque pendant 6 s",
+"Grimlock|Bonecrusher": "Accorde {20/40/60 %} de défense lorsque les PV sont inférieurs à 30 %",
+"Grimlock|Slag|Sludge|Snarl|Swoop": "Lorsque vous subissez une attaque, vous avez 35 % de chances d’augmenter les dégâts subis par l’attaquant de {10/20/30 %} pendant 4 s. Non cumulable",
+"Grimlock|Bumblebee": "Accorde {10/20/30 %} de défense pendant les 10 premières secondes de la bataille",
+"Hook|Sludge": "Chaque coup critique reçu accorde 2 % de Résistance aux dégâts critiques de façon permanente, jusqu’à {12/24/36 %}",
+"Hook|Snarl": "Réduit le temps de recharge des aptitudes cycliques de {5/10/15 %}",
+"Hook|Hound": "Gagnez {5/10/15 %} d’attaque lorsque les PV sont supérieurs à 70 %, et {5/10/15 %} de défense lorsque les PV sont inférieurs à 30 %",
+"Hound|Prowl|Ratchet": "Esquive et taux de précision +{5/10/15 %}",
+"Hound|Ironhide|Wildrider": "Défense +{5/10/15 %}. Après 10 s en bataille, attaque +{5/10/15 %}",
+"Hound|Sludge|Snarl": "Attaque +{5/10/15 %}. Ce bonus double la première fois que les PV passent sous 30 %",
+"Hound|Hook|Wheeljack": "Augmente les chances d’esquive et la précision de {10/20/30 %} tant que les PV sont inférieurs à 30 %",
+"Ironhide|Bonecrusher": "Augmente les soins prodigués et les soins reçus de {8/16/24 %}",
+"Ironhide|Wildrider": "Utiliser une aptitude cyclique accorde un bonus d’attaque de {6/12/18 %} pendant 6 s",
+"Jetfire|Hook": "Gagnez {6/12/18 %} de défense toutes les 10 s de survie",
+"Jetfire|Skywarp": "Chaque tir normal accorde {5/10/15 %} de taux critique, jusqu’à 5 cumuls. Les cumuls sont réinitialisés lors d’un coup critique",
+"Jetfire|Thundercracker": "Gagnez {4/8/12 %} d’attaque de façon permanente chaque fois qu’un ennemi est vaincu",
+"Kickback|Skywarp": "Au début du combat, obtenez un bouclier supplémentaire équivalant à {5/10/15 %} des PV max pendant 6 s",
+"Kickback|Drag Strip": "Chaque tir normal accorde {1,5/3/4,5 %} d’attaque et de vitesse d’attaque, jusqu’à 5 cumuls",
+"Kickback|Wheeljack": "Les tirs standards infligent {15/30/45 %} de dégâts supplémentaires aux ennemis affectés par un effet négatif",
+"Megatron|Soundwave|Starscream": "Gagnez {0,5/1/1,5 %} d’attaque par seconde en bataille, jusqu’à {15/30/45 %} d’attaque. Au maximum des cumuls, gagnez {10/20/30 %} de précision supplémentaire",
+"Megatron|Motormaster": "Utiliser une Ultime pour la première fois accorde {10/20/30 %} de dégâts supplémentaires",
+"Megatron|Sludge": "Utiliser une aptitude cyclique accorde {8/16/24 %} de défense pendant 5 s",
+"Megatron|Bonecrusher": "Utiliser une aptitude accorde {5/10/15 %} d’attaque pendant 4 s",
+"Mirage|Kickback": "Gagnez {4/8/12 %} de drain de vie supplémentaire. Ce montant double lorsque les PV sont inférieurs à 35 %",
+"Mirage|Optimus Prime": "Gagnez {1/2/3 %} de défense toutes les 2 s en bataille, jusqu’à 20 cumuls",
+"Mirage|Wildrider": "Les dégâts subis sont réduits de {7/14/21 %} lorsque les PV sont inférieurs à 40 %",
+"Motormaster|Cliffjumper": "Chaque tir standard restaure {60/120/180} énergie supplémentaires",
+"Motormaster|Prowl|Soundwave": "Dégâts Ultimes +{6/12/18 %}",
+"Motormaster|First Aid": "Utiliser une aptitude accorde {12/24/36 %} de vitesse d’attaque pendant 5 s. Non cumulable",
+"Optimus Prime|Bumblebee|Ironhide": "Chaque fois que vous utilisez une aptitude active, augmentez définitivement les PV max de {3/6/9 %}, jusqu’à 4 cumuls",
+"Optimus Prime|Drag Strip": "Gagnez {400/800/1 200} énergie supplémentaires après avoir vaincu votre premier ennemi",
+"Optimus Prime|Dead End": "10 s après le début de la bataille, gagnez {5/10/15 %} d’attaque et restaurez {50/100/150} énergie par seconde",
+"Optimus Prime|Wheeljack": "Chaque attaque accorde {2/4/6 %} d’attaque pendant 5 s. Chaque effet cumulé a sa propre durée. Jusqu’à 5 cumuls",
+"Prowl|Cliffjumper": "Gagnez {10/20/30 %} d’attaque supplémentaire pendant 4 s au début",
+"Prowl|Motormaster": "Gagnez {250/500/750} énergie supplémentaires après avoir vaincu un ennemi",
+"Ratchet|Breakdown": "La première aptitude utilisée accorde {5/10/15 %} d’attaque pour le reste de la bataille",
+"Ratchet|Bumblebee": "Vitesse d’attaque +{6/12/18 %}",
+"Shockwave|Grimlock|Jetfire": "Chaque fois que les dégâts cumulés reçus dépassent 40 % des PV max, soigne {5/10/15 %} des PV sur 5 s",
+"Shockwave|Megatron|Soundwave|Starscream": "La première Ultime utilisée en bataille coûte {700/1 400/2 100} d’énergie en moins",
+"Shrapnel|Bombshell|Kickback": "Gagnez {9/18/27} de Célérité supplémentaires pendant 3 s au début du combat",
+"Shrapnel|Ratchet": "Gagnez {4/8/12 %} d’attaque sous un effet positif",
+"Shrapnel|Bluestreak": "Chaque aptitude active accorde {240/480/720} énergie supplémentaire",
+"Skywarp|Dead End": "Chaque tir normal augmente de façon permanente l’attaque de {2/4/6 %}, jusqu’à 10 cumuls",
+"Skywarp|Kickback": "Gagnez {5/10/15 %} de Brèche d’armure",
+"Skywarp|Optimus Prime": "Les attaques réduisent la Célérité de la cible de {7/14/21} pendant 5 s. Effet non cumulable",
+"Slag|Trailbreaker": "Gagnez {10/20/30 %} de Résistance aux Coups Critiques supplémentaire lorsque les PV sont inférieurs à 35 %",
+"Slag|Bluestreak|Ratchet": "Chaque utilisation d’une aptitude restaure {7/14/21 %} des PV manquants",
+"Slag|Shrapnel": "Inflige {3/6/9 %} de dégâts supplémentaires aux ennemis avec moins de PV que vous",
+"Sludge|Megatron": "Défense +{4/8/12 %}",
+"Sludge|Ratchet|Shrapnel": "Soins reçus +{5/10/15 %}",
+"Snarl|Slag|Swoop": "Gagnez {12/24/36 %} de défense 8 s après le début du combat",
+"Snarl|Grimlock": "Utiliser une Ultime pour la première fois accorde {6/12/18 %} d’attaque de façon permanente",
+"Snarl|Hound|Sludge": "Recevoir des dégâts d’aptitude accorde {3/6/9 %} de défense de façon permanente, jusqu’à 3 cumuls",
+"Soundwave|Megatron|Motormaster|Starscream": "Attaque et défense +{12/24/36 %}",
+"Soundwave|Prowl|Thundercracker": "Inflige {10/20/30 %} de dégâts supplémentaires aux ennemis avec moins de 10 % de PV",
+"Soundwave|Motormaster": "Gagnez {8/16/24 %} d’attaque supplémentaire pendant les 5 premières secondes",
+"Starscream|Jetfire|Skywarp|Thundercracker": "Porter un coup critique restaure {4/8/12 %} des PV max. Cet effet peut se déclencher au maximum une fois toutes les 2,5 s",
+"Starscream|Cliffjumper": "Chaque ennemi vaincu augmente le taux de récupération d’énergie de {14/28/42 %} pendant 6 s",
+"Starscream|Bumblebee": "Chaque Ultime utilisée accorde de façon permanente {3/6/9 %} de chance critique, jusqu’à 3 cumuls",
+"Swoop|Ratchet": "Tous les dégâts subis réduits de {3/6/9 %}",
+"Swoop|Slag": "Esquive et gain d’énergie +{5/10/15 %}",
+"Swoop|Shrapnel": "Utiliser une aptitude restaure {200/400/600} énergie supplémentaire",
+"Thundercracker|Skywarp|Starscream": "Les ennemis touchés par votre aptitude active perdent {5/10/15 %} de défense pendant 6 s. Cumulable",
+"Thundercracker|Cliffjumper": "La première utilisation d’une aptitude cyclique réduit la résistance aux dégâts critiques et les soins reçus par la cible de {10/20/30 %} pendant 6 s",
+"Trailbreaker|Shrapnel": "Chaque ennemi vaincu accorde {6/12/18 %} de vitesse d’attaque et de taux de précision pour le reste de la bataille, jusqu’à 5 cumuls",
+"Trailbreaker|Bluestreak": "Chaque tir standard augmente l’attaque et la défense de tous les alliés de {0,5/1/1,5 %}, jusqu’à 10 cumuls",
+"Trailbreaker|Optimus Prime": "Dégâts d’aptitude subis réduits de {5/10/15 %}",
+"Wheeljack|Trailbreaker": "Utiliser une aptitude accorde immédiatement {6/12/18} de Célérité à un autre allié pendant 5 s",
+"Wheeljack|First Aid": "Augmente les soins prodigués de {4/8/12 %} et les soins reçus de {4/8/12 %}",
+"Wildrider|Breakdown|Dead End|Drag Strip|Motormaster": "Gagnez {400/800/1 200} énergie supplémentaire au début",
+"Wildrider|Scrapper": "Gagnez {6/12/18 %} d’attaque. Cela double une fois le premier ennemi tombé",
+"Wildrider|Wheeljack": "Gagnez {10/20/30 %} de Résistance aux Coups Critiques et de Résistance aux dégâts critiques lorsque vous êtes touché par une Ultime"
+},
+"stat": {
+"Critical Resilience": "Résilience critique",
+"Attack Bonus": "Bonus d’attaque",
+"Resilience": "Résilience",
+"Critical Hit": "Critique",
+"Defense Bonus": "Bonus de défense",
+"Dodge": "Taux d’Esquive",
+"Health Bonus": "Bonus de PV",
+"Lifesteal": "Drain de vie",
+"Critical Damage": "Dégâts critiques",
+"Attack Speed": "Vitesse d’attaque",
+"Accuracy": "Précision",
+"Haste": "Accélération",
+"Vitality": "Vitalité",
+"Healing": "Soin",
+"Control Hit": "Précision de contrôle",
+"Control Resilience": "Résilience des effets de contrôle",
+"Damage Reduction": "Réduction de Dégâts",
+"Damage Boost": "Bonus Dégâts"
+},
+"SU": {
+"Ratbat": [
+"Ratbat",
+[
+[
+"Crocs débilitants",
+"Réduit l’attaque de tous les ennemis de 20 % pendant 4 s",
+"Réduit l’attaque de tous les ennemis de 30 % pendant 4 s. Pendant ce temps, les ennemis perdent aussi 300 points d’énergie lorsqu’ils lancent leur aptitude cyclique",
+"Réduit l’attaque et la défense de tous les ennemis de 40 % pendant 4 s. Pendant ce temps, les ennemis perdent aussi 600 points d’énergie lorsqu’ils lancent leur aptitude cyclique"
+]
+]
+],
+"Ramhorn": [
+"Ramhorn",
+[
+[
+"Charge",
+"Inflige à tous les ennemis des dégâts équivalents à 140 % de l’attaque moyenne de l’équipe et les étourdit pendant 1,5 s",
+"Inflige à tous les ennemis des dégâts équivalents à 210 % de l’attaque moyenne de l’équipe et les étourdit pendant 2 s",
+"Inflige à tous les ennemis des dégâts équivalents à 280 % de l’attaque moyenne de l’équipe et les étourdit pendant 2,5 s"
+]
+]
+],
+"Eject": [
+"Eject",
+[
+[
+"Écoute clandestine",
+"Augmente de 10 % les chances que tous les ennemis subissent un coup critique pendant 5 s",
+"Augmente de 15 % les chances que tous les ennemis subissent un coup critique pendant 5 s. Ils subissent aussi 20 % de dégâts critiques en plus",
+"Augmente de 20 % les chances que tous les ennemis subissent un coup critique pendant 5 s. Ils subissent aussi 40 % de dégâts critiques en plus"
+]
+]
+],
+"Laserbeak": [
+"Laserbeak",
+[
+[
+"Marquage aérien",
+"Applique la Marque à l’ennemi ayant la plus haute attaque pendant 8 s, réduisant sa précision de 20 %",
+"Sous l’effet de la Marque, la vitesse d’attaque est aussi réduite de 30 %",
+"Sous l’effet de la Marque, la précision de la cible est réduite de 30 %, sa vitesse d’attaque de 50 % et son taux critique de 100 %"
+],
+[
+"Repérage de failles",
+"L’ennemi ayant la plus haute attaque subit 10 % de dégâts d’Ultime en plus",
+"L’ennemi ayant la plus haute attaque subit 20 % de dégâts d’Ultime en plus",
+"L’ennemi ayant la plus haute attaque subit 30 % de dégâts d’Ultime en plus"
+]
+]
+],
+"Frenzy": [
+"Frenzy",
+[
+[
+"Confusion de masse",
+"Inflige Chaos à tous les ennemis pendant 1 s",
+"Inflige Chaos à tous les ennemis pendant 2 s. Dissipe aussi 2 effets positifs aléatoires des ennemis",
+"Inflige Chaos à tous les ennemis pendant 3 s. Dissipe aussi 4 effets positifs aléatoires des ennemis"
+],
+[
+"Esprits troublés",
+"Réduit la vitesse de gain d’énergie de tous les ennemis de 10 %",
+"Réduit la vitesse de gain d’énergie de tous les ennemis de 15 %",
+"Réduit la vitesse de gain d’énergie de tous les ennemis de 20 %"
+]
+]
+],
+"Steeljaw": [
+"Steeljaw",
+[
+[
+"Saisie de ressources",
+"Draine 10 % des PV actuels de chaque ennemi et les répartit équitablement pour soigner les alliés survivants. Effet fortement réduit contre les boss",
+"Draine 13 % des PV actuels de chaque ennemi et les répartit équitablement pour soigner les alliés survivants. Effet fortement réduit contre les boss. Les alliés soignés gagnent Inspiration, augmentant leur vitesse d’attaque et leur précision de 50 % pendant 3 s",
+"Draine 16 % des PV actuels de chaque ennemi et les répartit équitablement pour soigner les alliés survivants. Effet fortement réduit contre les boss. Les alliés soignés gagnent Inspiration, augmentant leur vitesse d’attaque et leur précision de 65 % pendant 5 s"
+],
+[
+"Flair aiguisé",
+"Prolonge de 10 % la durée de tous les effets négatifs sur les ennemis",
+"Prolonge de 20 % la durée de tous les effets négatifs sur les ennemis",
+"Prolonge de 30 % la durée de tous les effets négatifs sur les ennemis"
+]
+]
+],
+"Rumble": [
+"Rumble",
+[
+[
+"Entrave précise",
+"Étourdit l’ennemi ayant le plus haut pourcentage de PV pendant 3 s",
+"Étourdit l’ennemi ayant le plus haut pourcentage de PV pendant 3 s. Rend l’allié ayant le plus bas pourcentage de PV immunisé contre les effets de contrôle pendant 3 s",
+"Étourdit l’ennemi ayant le plus haut pourcentage de PV pendant 4,5 s. Rend l’allié ayant le plus bas pourcentage de PV immunisé contre les effets de contrôle pendant 4,5 s"
+],
+[
+"Énergie survoltée",
+"Pour chaque ennemi sur le terrain, la vitesse de gain d’énergie de Rumble augmente de 4 %, jusqu’à 20 %",
+"Pour chaque ennemi sur le terrain, la vitesse de gain d’énergie de Rumble augmente de 6 %, jusqu’à 30 %. Chaque fois qu’une unité est vaincue, Rumble récupère instantanément 20 % d’énergie",
+"Pour chaque ennemi sur le terrain, la vitesse de gain d’énergie de Rumble augmente de 8 %, jusqu’à 40 %. Chaque fois qu’une unité est vaincue, Rumble récupère instantanément 30 % d’énergie"
+]
+]
+],
+"Ravage": [
+"Ravage",
+[
+[
+"Lacération frénétique",
+"Inflige à tous les ennemis des dégâts équivalents à 160 % de l’attaque moyenne de l’équipe et réduit leurs soins reçus de 50 % pendant 5 s",
+"Inflige à tous les ennemis des dégâts équivalents à 240 % de l’attaque moyenne de l’équipe et réduit leurs soins reçus de 75 % pendant 5 s",
+"Inflige à tous les ennemis des dégâts équivalents à 320 % de l’attaque moyenne de l’équipe et réduit leurs soins reçus de 100 % pendant 5 s"
+],
+[
+"Chasse prédatrice",
+"Chaque fois que les ennemis récupèrent au total 60 % de leurs PV max, ils subissent 20 % de dégâts supplémentaires pendant 5 s",
+"Chaque fois que les ennemis récupèrent au total 50 % de leurs PV max, ils subissent 30 % de dégâts supplémentaires pendant 5 s",
+"Chaque fois que les ennemis récupèrent au total 40 % de leurs PV max, ils subissent 40 % de dégâts supplémentaires pendant 5 s"
+]
+]
+]
+},
+"K": {
+"20301": "Contrôle : Interrompt et paralyse la cible.",
+"20302": "Effet de contrôle : interrompt la cible et la renverse. Ne peut pas être dissipé.",
+"20303": "Effet de contrôle : Interrompt la cible et la repousse. Ne peut pas être dissipé.",
+"20304": "Contrôle : Gèle la cible et l’empêche d’agir.",
+"20305": "Contrôle : Oblige la cible à attaquer les alliés, mais ne déclenche pas les aptitudes actives.",
+"20306": "Contrôle : Interrompt les actions et oblige la cible à rester dans son animation actuelle. Ne peut pas être dissipé.",
+"21001": "Étourdissement",
+"21002": "Un type de contrôle qui empêche temporairement la cible de se déplacer ou d’effectuer toute action.",
+"21003": "Déséquilibre",
+"21004": "Un type de contrôle qui interrompt la cible et la déséquilibre brièvement, perturbant ses actions.",
+"21005": "Gel",
+"21006": "Un type de contrôle qui gèle la cible et l’empêche d’agir.",
+"21007": "Chaos",
+"21008": "Un type de contrôle qui oblige la cible à attaquer ses alliés, mais qui ne déclenche pas les aptitudes actives.",
+"21009": "Silence",
+"21010": "Un type de contrôle qui empêche la cible d’utiliser ses aptitudes actives.",
+"21011": "Déséquilibre",
+"21012": "Effet négatif : empêche les tirs normaux.",
+"21013": "Éblouissement",
+"21014": "Effet négatif : les tirs normaux et les aptitudes actives ne peuvent pas toucher les ennemis.",
+"21017": "Blocus",
+"21018": "Un type de contrôle qui empêche la cible d’utiliser ses aptitudes Ultimes.",
+"21019": "Brûlure",
+"21020": "Effet négatif : inflige des dégâts continus et réduit l’attaque.",
+"21021": "Court-circuit",
+"21022": "Effet négatif : inflige des dégâts continus et augmente les dégâts subis.",
+"21023": "Déchirure",
+"21024": "Effet négatif : inflige des dégâts continus et réduit les dégâts infligés.",
+"21025": "Attaque Réduite",
+"21026": "Effet négatif : réduit l’attaque d’un certain pourcentage, jusqu’à un minimum de 0.",
+"21027": "Défense Réduite",
+"21028": "Effet négatif : réduit la défense d’un certain pourcentage, jusqu’à un minimum de 0.",
+"21029": "Réduction du gain énergétique",
+"21030": "Effet négatif : réduit d’un certain pourcentage toute l’énergie gagnée.",
+"21031": "Vitesse d’Attaque Réduite",
+"21032": "Effet négatif : réduit la vitesse d’attaque d’un certain pourcentage.",
+"21033": "Corrosion",
+"21034": "Effet négatif : inflige des dégâts continus et réduit la défense.",
+"21035": "Précision Réduite",
+"21036": "Effet négatif : réduit la précision d’un certain pourcentage.",
+"21037": "Dégâts subis augmentés",
+"21038": "Effet négatif : Augmente les dégâts subis d’un pourcentage. Cet effet a un plafond commun.",
+"21039": "Ralentissement",
+"21040": "Effet négatif : Réduit la vitesse de toutes les actions.",
+"21041": "Soins reçus réduits",
+"21042": "Effet négatif : Réduit tous les soins reçus d’un pourcentage.",
+"21043": "Perturbation",
+"21044": "Effet de contrôle : la cible ne répond plus aux commandes et erre sans but.",
+"22003": "Invincible",
+"22004": "Un type d’effet positif qui confère une immunité totale aux dégâts ainsi qu’aux effets négatifs et de contrôle. Ne peut pas être dissipé.",
+"22007": "Immunisé",
+"22008": "Un type d’effet positif qui confère une immunité à tous les effets de contrôle, y compris l’étourdissement, le renversement, le repoussement, etc.",
+"22009": "Barrière",
+"22010": "Un type d’effet positif qui confère une immunité aux dégâts et ne peut pas être dissipé.",
+"22011": "Isolation",
+"22012": "Un type d’effet positif qui confère une immunité à tous les debuffs, y compris le ralentissement, la brûlure, la corrosion, etc.",
+"22013": "Bouclier",
+"22014": "Un type d’effet positif qui absorbe une quantité fixe de dégâts. Le bouclier disparaît lorsqu’il est épuisé. Plusieurs boucliers peuvent se cumuler.",
+"22015": "Réparation durable",
+"22016": "Un type d’effet positif qui restaure continuellement les PV.",
+"22017": "Attaque Augmentée",
+"22018": "Un type d’effet positif qui augmente l’attaque d’un certain pourcentage.",
+"22019": "Défense Augmentée",
+"22020": "Un type d’effet positif qui augmente la défense d’un certain pourcentage.",
+"22021": "Augmentation du rendement énergétique",
+"22022": "Un type d’effet positif qui augmente d’un certain pourcentage toute l’énergie gagnée.",
+"22023": "Vitesse d’Attaque Augmentée",
+"22024": "Un type d’effet positif qui augmente la vitesse d’attaque de base d’un certain pourcentage.",
+"22026": "Provocation",
+"22027": "Effet : tant que cet effet est actif, la cible ne peut utiliser que des tirs de base contre l’utilisateur.",
+"22028": "Adhérence",
+"22029": "Effet négatif : empêche l’utilisation des aptitudes actives et permet uniquement les attaques de base. Disparaît après plusieurs attaques de base.",
+"22030": "Nulle Part Où Se Cacher",
+"22031": "Effet négatif : réduit le taux d’esquive et la défense. Cumulable.",
+"22032": "Paralysie",
+"22033": "Contrôle : Interrompt l’action en cours de la cible et lui fait perdre instantanément de l’énergie.",
+"22034": "Pression",
+"22035": "Effet positif : chaque cumul de Pression augmente la vitesse d’attaque.",
+"22036": "Affaibli",
+"22037": "Effet négatif : réduit les dégâts infligés et augmente les dégâts subis.",
+"22038": "Tir Renforcé",
+"22039": "Effet positif : toutes les 2 attaques de base, la suivante devient une attaque renforcée et inflige plus de dégâts.",
+"22040": "Inébranlable",
+"22041": "Effet positif : empêche la retraite tant qu’il est actif. Les PV ne peuvent pas descendre en dessous de 1.",
+"22042": "Lumière de vie",
+"22043": "Effet positif : augmente l’effet de soin de Sauvetage.",
+"22044": "Charge",
+"22045": "Effet positif : confère une immunité à tous les effets de contrôle et restaure un pourcentage des PV max chaque seconde.",
+"22046": "Charge de Puissance",
+"22047": "Effet positif : augmente l’attaque. Cumulable.",
+"22048": "Ciblé",
+"22049": "Effet négatif : impossible d’esquiver les attaques ennemies.",
+"22050": "Énergie thermique",
+"22051": "Effet positif : passe en mode Ptérosaure après avoir atteint un certain nombre de cumuls.",
+"22052": "Rythme",
+"22053": "Effet positif : augmente l’attaque et la vitesse d’attaque.",
+"22054": "Bombe à Retardement",
+"22055": "Effet négatif : la bombe explose automatiquement après un certain temps.",
+"22056": "Rapide",
+"22057": "Effet positif : augmente la vitesse d’attaque et le taux d’esquive.",
+"22058": "Énergie Solaire",
+"22059": "Effet positif : augmente l’attaque.",
+"22060": "Peur",
+"22061": "Effet négatif : subit chaque seconde des dégâts équivalents à un pourcentage des PV actuels.",
+"22062": "Marque",
+"22063": "Effet négatif : subit des dégâts et est étourdi lors de la prochaine utilisation d’une aptitude active.",
+"22064": "Bouclier désactivé",
+"22065": "Effet négatif : impossible d’obtenir des boucliers.",
+"22066": "Faille",
+"22067": "Effet négatif : augmente les dégâts subis des attaques de base.",
+"22068": "Inspiration",
+"22069": "Effet négatif : perd un pourcentage des PV max chaque seconde.",
+"22070": "Audace",
+"22071": "Réduit les dégâts subis. Avec assez de cumuls, Grimlock passe en forme Dino. Ne peut pas être dissipé.",
+"22072": "Usure",
+"22073": "Effet négatif : perd un pourcentage des PV max chaque seconde.",
+"22074": "Réflexion",
+"22075": "Effet positif : renvoie toutes les attaques et tous les effets reçus à leur lanceur.",
+"22076": "Analyse du champ de bataille",
+"22077": "Prowl dirige tous les Alliés dans l’action, renforçant ses propres aptitudes et boostant la vitesse d’attaque et le taux d’esquive de toute l’équipe.",
+"22078": "Chaleur",
+"22079": "À 100 points, le Bot entre en état de Surchauffe.",
+"22080": "Surchauffe",
+"22081": "Ne peut pas utiliser d’aptitudes, mais la vitesse et la puissance d’attaque sont fortement augmentées.",
+"22082": "Missiles",
+"22083": "Tirés lors de l’utilisation d’aptitudes. Infligent des dégâts massifs mais doivent être rechargés après utilisation.",
+"22084": "Verrouillage de missile",
+"22085": "Lorsque Bluestreak tire des missiles, les cibles verrouillées sont prioritaires.",
+"22086": "Plafonnement",
+"22087": "Réduit les PV max de la cible.",
+"22088": "Contrôle mental",
+"22089": "Contrôle : la cible utilise des tirs de base pour attaquer l’allié ayant le pourcentage de PV le plus faible.",
+"22090": "Invasion",
+"22091": "Effet négatif : après avoir cumulé un certain nombre de charges, la cible passe automatiquement sous Contrôle mental."
+}
+}
