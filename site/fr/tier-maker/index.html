@@ -239,7 +239,8 @@ body.tmrm .rmtip{display:block}
 #v-tm.multi .slot .ph3{font:900 34px/1 Montserrat,sans-serif;opacity:.4}
 @media(max-width:700px){#v-tm.multi{--s:min(96px,calc((100vw - 64px)/5))}#v-tm.multi .lane{gap:5px}#v-tm.multi .slot{border-width:2px;min-height:calc(var(--s) + 26px)}#v-tm.multi .slot .sm{display:none}#v-tm.multi .slot .sn{font-size:10px;padding:3px 2px 4px}#v-tm.multi .x{width:22px;height:22px;top:-8px;right:-7px;font-size:11px}#v-tm.multi .form{padding:12px 8px 14px}.seg button{padding:8px 11px;font-size:12.5px}.tog{font-size:12.5px}}
 </style>
-<style>/*lang*/.sub,.lead,p{text-wrap:pretty}@media(min-width:601px){.site .nl a{font-size:13px}}</style>
+<style>/*botinfo*/.btn.info{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border-color:var(--cyan);color:var(--cyan)}.btn.info:hover{background:#13275e}</style>
+<style>/*lang*/.sub,.lead,p{text-wrap:pretty}@media(min-width:601px){.site .nl a{font-size:13px}}.tile.used::after{content:"En équipe"}</style>
 <link rel="alternate" hreflang="en" href="https://tfew.guide/tier-maker/">
 <link rel="alternate" hreflang="zh-CN" href="https://tfew.guide/zh/tier-maker/">
 <link rel="alternate" hreflang="fr" href="https://tfew.guide/fr/tier-maker/">
@@ -303,7 +304,7 @@ body.tmrm .rmtip{display:block}
 
 <footer>Réalisé par <a href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener">ChronoMirage</a> sur YouTube. Votre tier list et votre équipe sont gardées dans ce navigateur. Site de fans, sans lien avec Hasbro ni l’éditeur du jeu. <span class="fl"><a href="/fr/glossary/">Glossaire</a> · <a href="/fr/about/">À propos</a> · <a href="/fr/privacy/">Confidentialité</a></span></footer>
 </div>
-<div class="mv" id="mv" role="region" aria-label="Déplacer le Bot choisi"><div class="mvi" id="mvi"></div></div>
+<div class="mv" id="mv" role="region" aria-label="Bot sélectionné"><div class="mvi" id="mvi"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
 <script id="bots" type="application/json">[{"id":"jetfire","name":"Jetfire","tier":"SS","trait":"Inspirant","cls":"Puissance de feu","rarity":"Mythique","en":"Jetfire"},{"id":"hook","name":"Hook","tier":"SS","trait":"Résolu","cls":"Soutien","rarity":"Légendaire","en":"Hook"},{"id":"blaster","name":"Blaster","tier":"SS","trait":"Intrépide","cls":"Soutien","rarity":"Mythique","u":1,"en":"Blaster"},{"id":"kickback","name":"Kickback","tier":"SS","trait":"Intrépide","cls":"Puissance de feu","rarity":"Mythique","u":1,"en":"Kickback"},{"id":"optimus-prime","name":"Optimus Prime","tier":"SS","trait":"Intrépide","cls":"Avant-garde","rarity":"Mythique","en":"Optimus Prime"},{"id":"hound","name":"Hound","tier":"SS","trait":"Résolu","cls":"Reconnaissance","rarity":"Mythique","en":"Hound"},{"id":"skywarp","name":"Skywarp","tier":"SS","trait":"Intrépide","cls":"Puissance de feu","rarity":"Mythique","en":"Skywarp"},{"id":"dead-end","name":"Dead End","tier":"SS","trait":"Intrépide","cls":"Assaut","rarity":"Mythique","en":"Dead End"},{"id":"grimlock","name":"Grimlock","tier":"SS","trait":"Inspirant","cls":"Avant-garde","rarity":"Mythique","en":"Grimlock"},{"id":"shockwave","name":"Shockwave","tier":"S","trait":"Inspirant","cls":"Soutien","rarity":"Mythique","u":1,"en":"Shockwave"},{"id":"slag","name":"Slag","tier":"S","trait":"Dynamique","cls":"Avant-garde","rarity":"Mythique","u":1,"en":"Slag"},{"id":"blitzwing","name":"Blitzwing","tier":"S","trait":"Dynamique","cls":"Assaut","rarity":"Mythique","u":1,"en":"Blitzwing"},{"id":"arcee","name":"Arcee","tier":"S","trait":"Ingénieux","cls":"Reconnaissance","rarity":"Mythique","u":1,"en":"Arcee"},{"id":"bombshell","name":"Bombshell","tier":"S","trait":"Ingénieux","cls":"Soutien","rarity":"Mythique","en":"Bombshell"},{"id":"soundwave","name":"Soundwave","tier":"S","trait":"Ingénieux","cls":"Assaut","rarity":"Mythique","en":"Soundwave"},{"id":"prowl","name":"Prowl","tier":"S","trait":"Ingénieux","cls":"Soutien","rarity":"Mythique","en":"Prowl"},{"id":"megatron","name":"Megatron","tier":"S","trait":"Résolu","cls":"Assaut","rarity":"Mythique","en":"Megatron"},{"id":"ratchet","name":"Ratchet","tier":"S","trait":"Dynamique","cls":"Soutien","rarity":"Mythique","en":"Ratchet"},{"id":"bluestreak","name":"Bluestreak","tier":"S","trait":"Dynamique","cls":"Puissance de feu","rarity":"Mythique","en":"Bluestreak"},{"id":"mirage","name":"Mirage","tier":"S","trait":"Intrépide","cls":"Reconnaissance","rarity":"Mythique","en":"Mirage"},{"id":"wheeljack","name":"Wheeljack","tier":"A","trait":"Intrépide","cls":"Soutien","rarity":"Légendaire","en":"Wheeljack"},{"id":"thundercracker","name":"Thundercracker","tier":"A","trait":"Ingénieux","cls":"Puissance de feu","rarity":"Légendaire","en":"Thundercracker"},{"id":"first-aid","name":"First Aid","tier":"A","trait":"Ingénieux","cls":"Soutien","rarity":"Légendaire","en":"First Aid"},{"id":"starscream","name":"Starscream","tier":"A","trait":"Ingénieux","cls":"Puissance de feu","rarity":"Mythique","en":"Starscream"},{"id":"ironhide","name":"Ironhide","tier":"A","trait":"Résolu","cls":"Avant-garde","rarity":"Légendaire","en":"Ironhide"},{"id":"motormaster","name":"Motormaster","tier":"A","trait":"Ingénieux","cls":"Avant-garde","rarity":"Mythique","en":"Motormaster"},{"id":"wildrider","name":"Wildrider","tier":"A","trait":"Intrépide","cls":"Puissance de feu","rarity":"Légendaire","en":"Wildrider"},{"id":"jazz","name":"Jazz","tier":"A","trait":"Dynamique","cls":"Soutien","rarity":"Épique","en":"Jazz"},{"id":"bumblebee","name":"Bumblebee","tier":"A","trait":"Dynamique","cls":"Reconnaissance","rarity":"Légendaire","en":"Bumblebee"},{"id":"drag-strip","name":"Drag Strip","tier":"B","trait":"Intrépide","cls":"Assaut","rarity":"Légendaire","en":"Drag Strip"},{"id":"sludge","name":"Sludge","tier":"B","trait":"Résolu","cls":"Soutien","rarity":"Mythique","en":"Sludge"},{"id":"trailbreaker","name":"Trailbreaker","tier":"B","trait":"Dynamique","cls":"Avant-garde","rarity":"Légendaire","en":"Trailbreaker"},{"id":"cliffjumper","name":"Cliffjumper","tier":"B","trait":"Ingénieux","cls":"Assaut","rarity":"Légendaire","en":"Cliffjumper"},{"id":"swoop","name":"Swoop","tier":"B","trait":"Dynamique","cls":"Reconnaissance","rarity":"Mythique","en":"Swoop"},{"id":"snarl","name":"Snarl","tier":"B","trait":"Résolu","cls":"Puissance de feu","rarity":"Mythique","en":"Snarl"},{"id":"huffer","name":"Huffer","tier":"B","trait":"Ingénieux","cls":"Avant-garde","rarity":"Épique","en":"Huffer"},{"id":"shrapnel","name":"Shrapnel","tier":"C","trait":"Dynamique","cls":"Puissance de feu","rarity":"Légendaire","en":"Shrapnel"},{"id":"bonecrusher","name":"Bonecrusher","tier":"C","trait":"Résolu","cls":"Puissance de feu","rarity":"Légendaire","en":"Bonecrusher"},{"id":"long-haul","name":"Long Haul","tier":"C","trait":"Intrépide","cls":"Avant-garde","rarity":"Épique","en":"Long Haul"},{"id":"breakdown","name":"Breakdown","tier":"C","trait":"Dynamique","cls":"Reconnaissance","rarity":"Mythique","en":"Breakdown"},{"id":"mixmaster","name":"Mixmaster","tier":"D","trait":"Résolu","cls":"Assaut","rarity":"Épique","en":"Mixmaster"},{"id":"scavenger","name":"Scavenger","tier":"D","trait":"Résolu","cls":"Reconnaissance","rarity":"Épique","en":"Scavenger"},{"id":"sunstreaker","name":"Sunstreaker","tier":"D","trait":"Intrépide","cls":"Reconnaissance","rarity":"Épique","en":"Sunstreaker"},{"id":"scrapper","name":"Scrapper","tier":"D","trait":"Dynamique","cls":"Assaut","rarity":"Épique","en":"Scrapper"},{"id":"sideswipe","name":"Sideswipe","tier":"D","trait":"Ingénieux","cls":"Reconnaissance","rarity":"Épique","en":"Sideswipe"}]</script>
@@ -352,7 +353,7 @@ function swapSlots(i,j){const a=SL();[a[i],a[j]]=[a[j],a[i]];if(!legal()){[a[i],
 function tidy(){const a=SL();let n=0;if(DUP()){for(let t=0;t<multi.n;t++){const seen=new Set();for(let k=t*5;k<t*5+5;k++){if(a[k]&&seen.has(a[k])){a[k]=null;n++}else if(a[k])seen.add(a[k])}}return n}const seen=new Set();for(let k=0;k<NL();k++){if(a[k]&&seen.has(a[k])){a[k]=null;n++}else if(a[k])seen.add(a[k])}return n}
 let mode=ls.get(K_MODE)==='tm'?'tm':'tl';
 let viewing=null; /* 'tl' or 'tm' while looking at a shared code */
-const undo=[];let sel=null,editing=false,q='',tq='',tf=null,selSlot=null;
+const undo=[];let sel=null,editing=false,q='',tq='',tf=null,selSlot=null,tsel=null;
 const save=()=>{if(viewing!=='tl')ls.set(K_TL,JSON.stringify(st))};
 const saveT=()=>{if(viewing!=='tm'){ls.set(K_TM,JSON.stringify(team));ls.set(K_TMS,JSON.stringify(multi));ls.set(K_TMM,tmm)}};
 const snap=()=>{undo.push(JSON.stringify(st));if(undo.length>60)undo.shift();document.getElementById('undo').disabled=false};
@@ -381,7 +382,7 @@ function parseCode(raw){
 function openShared(p,fromLink){
   if(p.kind==='tl'){st=p.data;viewing='tl';mode='tl';undo.length=0;document.getElementById('undo').disabled=true}
   else{if(p.data.multi){multi=p.data.multi;tmm='multi';tidy()}else{team=p.data;tmm='single'}viewing='tm';mode='tm'}
-  sel=null;selSlot=null;renderAll();
+  sel=null;selSlot=null;tsel=null;renderAll();
   if(!fromLink)toast((p.kind==='tl'?'Tier list partagée':'Équipe partagée')+' chargée.');
 }
 function leaveShared(keep){
@@ -427,11 +428,14 @@ function render(){
   document.getElementById('pct').textContent=`${pool.length} non classés sur ${BOTS.length}`;
   renderMove();
 }
+const infoBtn=b=>`<a class="btn info" href="/fr/bots/${b.id}/" target="_blank" rel="noopener" title="S’ouvre dans un nouvel onglet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Voir la fiche du Bot</a>`;
+const whoHTML=(b,t)=>`<span class="who" style="--rc:${RC[b.rarity]}">${AV[b.id]?`<img src="${AV[b.id]}" alt="">`:''}${t}</span>`;
 function renderMove(){
   const mv=document.getElementById('mv'),box=document.getElementById('mvi');
+  if(mode==='tm'&&tsel&&BY[tsel]){const b=BY[tsel];mv.classList.add('on');box.innerHTML=whoHTML(b,esc(b.name))+infoBtn(b)+`<button class="btn" data-to="close">Fermer</button>`;return}
   if(!sel||mode!=='tl'){mv.classList.remove('on');return}
   const b=BY[sel];mv.classList.add('on');
-  box.innerHTML=`<span class="who" style="--rc:${RC[b.rarity]}">${AV[sel]?`<img src="${AV[sel]}" alt="">`:''}Déplacer ${esc(b.name)} vers</span>${st.tiers.map((t,i)=>`<button class="tb" data-to="${t.id}" style="background:${t.color}">${esc(t.label)||i+1}</button>`).join('')}<button class="btn" data-to="pool">Déclasser</button><button class="btn" data-to="cancel">Annuler</button>`;
+  box.innerHTML=`<span class="who" style="--rc:${RC[b.rarity]}">${AV[sel]?`<img src="${AV[sel]}" alt="">`:''}Déplacer ${esc(b.name)} vers</span>${st.tiers.map((t,i)=>`<button class="tb" data-to="${t.id}" style="background:${t.color}">${esc(t.label)||i+1}</button>`).join('')}<button class="btn" data-to="pool">Déclasser</button>${infoBtn(b)}<button class="btn" data-to="cancel">Annuler</button>`;
 }
 function move(id,zone,idx){
   snap();for(const t of st.tiers){const k=t.items.indexOf(id);if(k>-1)t.items.splice(k,1)}
@@ -470,7 +474,7 @@ document.getElementById('v-tl').addEventListener('click',e=>{
     if(a==='del'){if(st.tiers.length<=1){undo.pop();toast('Gardez au moins un rang.');return}st.tiers.splice(i,1)}
     save();render()}
 });
-document.getElementById('mv').addEventListener('click',e=>{const to=e.target.closest('[data-to]');if(!to)return;const v=to.dataset.to,id=sel;sel=null;if(v==='cancel'){render();return}move(id,v,null)});
+document.getElementById('mv').addEventListener('click',e=>{const to=e.target.closest('[data-to]');if(!to)return;const v=to.dataset.to;if(v==='close'){tsel=null;selSlot=null;renderTeam();return}const id=sel;sel=null;if(v==='cancel'){render();return}move(id,v,null)});
 document.getElementById('board').addEventListener('input',e=>{const inp=e.target.closest('.lab input');if(!inp)return;const t=st.tiers.find(t=>t.id===inp.dataset.tier);t.label=inp.value;inp.style.cssText=labSize(inp.value);save()});
 document.getElementById('board').addEventListener('change',e=>{if(e.target.closest('.lab input'))renderMove()});
 document.getElementById('title').addEventListener('input',e=>{st.title=e.target.value;save()});
@@ -490,6 +494,7 @@ document.getElementById('tdel').addEventListener('click',e=>{e.stopPropagation()
 document.getElementById('rtiers').addEventListener('click',()=>{snap();const s=preset(false);s.title=st.title;s.names=st.names;const left=[];st.tiers.forEach((t,i)=>{const m=s.tiers.find(d=>d.label.toUpperCase()===String(t.label).trim().toUpperCase());(m?m.items:left).push(...t.items)});/* tiers whose name isn't SS..D: their bots go back to the pool */st=s;sel=null;save();render();toast(left.length?'Rangs réinitialisés. Les Bots des rangs renommés ou ajoutés sont revenus dans la réserve. Annuler pour revenir.':'Rangs remis à SS, S, A, B, C, D. Annuler pour revenir.')});
 document.addEventListener('keydown',e=>{
   if(document.getElementById('modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
+  if(mode==='tm'&&tsel&&e.key==='Escape'){tsel=null;selSlot=null;renderTeam();return}
   if(mode!=='tl')return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('input')){e.preventDefault();doUndo();return}
   if(!sel||e.target.closest('input'))return;
@@ -551,6 +556,7 @@ function traitBonus(ids){
   rec(0,base);return best;
 }
 function renderTeam(){
+  renderMove();
   const nm=document.getElementById('tmname');if(document.activeElement!==nm)nm.value=TMO().name;
   const M=MT(),A=SL(),vtmEl=document.getElementById('v-tm');vtmEl.classList.toggle('multi',M);document.querySelector('#tclear .bl').textContent=M?'Vider les équipes':'Vider l’équipe';
   document.getElementById('tmodes').innerHTML=`<div class="seg" role="group" aria-label="Mode"><button type="button" data-tmm="single" aria-pressed="${!M}">Une équipe</button><button type="button" data-tmm="multi" aria-pressed="${M}">Plusieurs équipes</button></div>`+(M?`<div class="seg" role="group" aria-label="Nombre d’équipes"><button type="button" data-tn="2" aria-pressed="${multi.n===2}">2 équipes</button><button type="button" data-tn="3" aria-pressed="${multi.n===3}">3 équipes</button></div><button type="button" class="tog" data-dup aria-pressed="${multi.dup}"><span class="sw" aria-hidden="true"></span>Même Bot dans plusieurs équipes</button>`:'');
@@ -579,14 +585,14 @@ function renderTeam(){
   document.getElementById('tfcount').textContent=tf?'1':'';document.getElementById('tchips').innerHTML=['Tous',...TRAITS].map(t=>`<button class="chip" data-tf="${t}" aria-pressed="${(t==='Tous'&&!tf)||tf===t}">${t!=='Tous'?`<i class="dot" style="background:${TRC[t]}"></i>`:''}${t}</button>`).join('');
 }
 document.getElementById('v-tm').addEventListener('click',e=>{
-  const mm=e.target.closest('[data-tmm]');if(mm){tmm=mm.dataset.tmm;selSlot=null;saveT();renderTeam();return}
-  const tn=e.target.closest('[data-tn]');if(tn){multi.n=+tn.dataset.tn;selSlot=null;const n=tidy();saveT();renderTeam();if(n)toast(n+(n>1?' Bots en double retirés.':' Bot en double retiré.'));return}
-  if(e.target.closest('[data-dup]')){multi.dup=!multi.dup;selSlot=null;const n=tidy();saveT();renderTeam();toast(multi.dup?'Un Bot peut maintenant être dans plusieurs équipes.':n?'Chaque Bot dans une seule équipe. '+n+(n>1?' doublons retirés.':' doublon retiré.'):'Chaque Bot ne peut maintenant être que dans une équipe.');return}
-  const rm=e.target.closest('[data-rm]');if(rm){SL()[+rm.dataset.rm]=null;selSlot=null;saveT();renderTeam();return}
+  const mm=e.target.closest('[data-tmm]');if(mm){tmm=mm.dataset.tmm;selSlot=null;tsel=null;saveT();renderTeam();return}
+  const tn=e.target.closest('[data-tn]');if(tn){multi.n=+tn.dataset.tn;selSlot=null;tsel=null;const n=tidy();saveT();renderTeam();if(n)toast(n+(n>1?' Bots en double retirés.':' Bot en double retiré.'));return}
+  if(e.target.closest('[data-dup]')){multi.dup=!multi.dup;selSlot=null;tsel=null;const n=tidy();saveT();renderTeam();toast(multi.dup?'Un Bot peut maintenant être dans plusieurs équipes.':n?'Chaque Bot dans une seule équipe. '+n+(n>1?' doublons retirés.':' doublon retiré.'):'Chaque Bot ne peut maintenant être que dans une équipe.');return}
+  const rm=e.target.closest('[data-rm]');if(rm){SL()[+rm.dataset.rm]=null;selSlot=null;tsel=null;saveT();renderTeam();return}
   const s=e.target.closest('[data-slot]');
-  if(s){const i=+s.dataset.slot;if(selSlot===i)selSlot=null;else if(selSlot!=null){if(swapSlots(selSlot,i))saveT();selSlot=null}else selSlot=i;renderTeam();return}
+  if(s){const i=+s.dataset.slot;if(selSlot===i)selSlot=null;else if(selSlot!=null){if(swapSlots(selSlot,i))saveT();selSlot=null}else selSlot=i;tsel=selSlot!=null?SL()[selSlot]:null;renderTeam();return}
   const ch=e.target.closest('[data-tf]');if(ch){tf=ch.dataset.tf==='Tous'?null:ch.dataset.tf;renderTeam();return}
-  const tile=e.target.closest('.tile');if(tile){const id=tile.dataset.id,a=SL();
+  const tile=e.target.closest('.tile');if(tile){const id=tile.dataset.id,a=SL();tsel=id;renderMove();
     if(selSlot!=null){place(id,selSlot);selSlot=null;saveT();renderTeam();return}
     if(!DUP()&&findIn(id,0)>-1){toast(BY[id].name+' est déjà dans une équipe.');return}
     let i=-1;for(let k=0;k<NL();k++)if(!a[k]&&findIn(id,k)<0){i=k;break}
@@ -595,7 +601,7 @@ document.getElementById('v-tm').addEventListener('click',e=>{
 });
 document.getElementById('tmname').addEventListener('input',e=>{TMO().name=e.target.value;saveT()});
 document.getElementById('tq').addEventListener('input',e=>{tq=e.target.value;renderTeam()});
-document.getElementById('tclear').addEventListener('click',()=>{const a=SL();for(let k=0;k<a.length;k++)a[k]=null;selSlot=null;saveT();renderTeam()});
+document.getElementById('tclear').addEventListener('click',()=>{const a=SL();for(let k=0;k<a.length;k++)a[k]=null;selSlot=null;tsel=null;saveT();renderTeam()});
 
 /* ---------- modal ---------- */
 function openModal(h,wide){const m=document.getElementById('modal'),b=document.getElementById('mbox');b.className='mbox'+(wide?' wide':'');b.innerHTML=h;m.classList.add('on')}
@@ -655,7 +661,7 @@ function tdStart(src,x,y){
   const fromSlot=src.dataset.slot!=null?+src.dataset.slot:null,id=fromSlot!=null?SL()[fromSlot]:src.dataset.id;if(!id)return false;
   const r=(fromSlot!=null?src.querySelector('img'):src).getBoundingClientRect(),sz=Math.min(r.width,96);
   const g=document.createElement('div');g.className='tile ghost';g.style.cssText=`--rc:${RC[BY[id].rarity]};width:${sz}px;height:${sz}px`;g.innerHTML=AV[id]?`<img src="${AV[id]}" alt="">`:`<span class="tx">${esc(BY[id].name)}</span>`;document.body.appendChild(g);
-  td={id,fromSlot,g,sz,over:null,on:true};selSlot=null;document.querySelectorAll('#form .slot.sel').forEach(s=>s.classList.remove('sel'));
+  td={id,fromSlot,g,sz,over:null,on:true};selSlot=null;tsel=null;renderMove();document.querySelectorAll('#form .slot.sel').forEach(s=>s.classList.remove('sel'));
   src.classList.add(fromSlot!=null?'lift':'dragging');td.src=src;document.body.classList.add('tmdrag');tdMove(x,y);if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}return true}
 function tdMove(x,y){if(!td)return;td.x=x;td.y=y;if(!td.raf)td.raf=requestAnimationFrame(tdScroll);td.g.style.transform=`translate(${x-td.sz/2}px,${y-td.sz/2}px) rotate(-3deg)`;
   const s=slotAt(x,y);if(td.over&&td.over!==s)td.over.classList.remove('over');td.over=s;if(s)s.classList.add('over');
@@ -690,7 +696,7 @@ vtm.addEventListener('click',e=>{if(Date.now()-suppress<120){e.stopImmediateProp
 
 /* ---------- start ---------- */
 function fromHash(fromLink){const p=parseCode(location.hash.slice(1));if(p&&/^#(tl|tm)-/.test(location.hash))openShared(p,fromLink)}
-function navHash(){const h=location.hash;if(h!=='#team'&&h!=='#tiers')return false;mode=h==='#team'?'tm':'tl';ls.set(K_MODE,mode);sel=null;selSlot=null;return true}
+function navHash(){const h=location.hash;if(h!=='#team'&&h!=='#tiers')return false;mode=h==='#team'?'tm':'tl';ls.set(K_MODE,mode);sel=null;selSlot=null;tsel=null;return true}
 window.addEventListener('hashchange',()=>{if(navHash())renderAll();else fromHash(true)});
 navHash();renderAll();fromHash(true);
 }

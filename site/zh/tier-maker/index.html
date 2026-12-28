@@ -239,7 +239,8 @@ body.tmrm .rmtip{display:block}
 #v-tm.multi .slot .ph3{font:900 34px/1 Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,sans-serif;opacity:.4}
 @media(max-width:700px){#v-tm.multi{--s:min(96px,calc((100vw - 64px)/5))}#v-tm.multi .lane{gap:5px}#v-tm.multi .slot{border-width:2px;min-height:calc(var(--s) + 26px)}#v-tm.multi .slot .sm{display:none}#v-tm.multi .slot .sn{font-size:10px;padding:3px 2px 4px}#v-tm.multi .x{width:22px;height:22px;top:-8px;right:-7px;font-size:11px}#v-tm.multi .form{padding:12px 8px 14px}.seg button{padding:8px 11px;font-size:12.5px}.tog{font-size:12.5px}}
 </style>
-<style>/*lang*/html{font-synthesis-style:none}.sub,.lead,p{text-wrap:pretty}.nl a{letter-spacing:.02em}.bh h1 small,.dh h2 small{font:700 .42em Montserrat,sans-serif;color:var(--soft);letter-spacing:0;margin-left:8px}</style>
+<style>/*botinfo*/.btn.info{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border-color:var(--cyan);color:var(--cyan)}.btn.info:hover{background:#13275e}</style>
+<style>/*lang*/html{font-synthesis-style:none}.sub,.lead,p{text-wrap:pretty}.nl a{letter-spacing:.02em}.bh h1 small,.dh h2 small{font:700 .42em Montserrat,sans-serif;color:var(--soft);letter-spacing:0;margin-left:8px}.tile.used::after{content:"已上阵"}</style>
 <link rel="alternate" hreflang="en" href="https://tfew.guide/tier-maker/">
 <link rel="alternate" hreflang="zh-CN" href="https://tfew.guide/zh/tier-maker/">
 <link rel="alternate" hreflang="fr" href="https://tfew.guide/fr/tier-maker/">
@@ -303,7 +304,7 @@ body.tmrm .rmtip{display:block}
 
 <footer>制作：<a href="https://www.youtube.com/@chronomirageYT" target="_blank" rel="noopener">ChronoMirage</a>（YouTube）。你的排行榜和阵容保存在这个浏览器里。玩家自制网站，与 Hasbro 及游戏发行商无关。 <span class="fl"><a href="/zh/glossary/">效果词典</a> · <a href="/zh/about/">关于本站</a> · <a href="/zh/privacy/">隐私政策</a></span></footer>
 </div>
-<div class="mv" id="mv" role="region" aria-label="移动选中的角色"><div class="mvi" id="mvi"></div></div>
+<div class="mv" id="mv" role="region" aria-label="选中的角色"><div class="mvi" id="mvi"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
 <script id="bots" type="application/json">[{"id":"jetfire","name":"天火","tier":"SS","trait":"鼓舞","cls":"火力","rarity":"神话","en":"Jetfire"},{"id":"hook","name":"吊钩","tier":"SS","trait":"坚忍","cls":"支援","rarity":"传说","en":"Hook"},{"id":"blaster","name":"录音机","tier":"SS","trait":"无畏","cls":"支援","rarity":"神话","u":1,"en":"Blaster"},{"id":"kickback","name":"反冲","tier":"SS","trait":"无畏","cls":"火力","rarity":"神话","u":1,"en":"Kickback"},{"id":"optimus-prime","name":"擎天柱","tier":"SS","trait":"无畏","cls":"先锋","rarity":"神话","en":"Optimus Prime"},{"id":"hound","name":"探长","tier":"SS","trait":"坚忍","cls":"侦察","rarity":"神话","en":"Hound"},{"id":"skywarp","name":"闹翻天","tier":"SS","trait":"无畏","cls":"火力","rarity":"神话","en":"Skywarp"},{"id":"dead-end","name":"封锁","tier":"SS","trait":"无畏","cls":"强袭","rarity":"神话","en":"Dead End"},{"id":"grimlock","name":"钢锁","tier":"SS","trait":"鼓舞","cls":"先锋","rarity":"神话","en":"Grimlock"},{"id":"shockwave","name":"震荡波","tier":"S","trait":"鼓舞","cls":"支援","rarity":"神话","u":1,"en":"Shockwave"},{"id":"slag","name":"铁渣","tier":"S","trait":"热情","cls":"先锋","rarity":"神话","u":1,"en":"Slag"},{"id":"blitzwing","name":"闪电","tier":"S","trait":"热情","cls":"强袭","rarity":"神话","u":1,"en":"Blitzwing"},{"id":"arcee","name":"阿尔茜","tier":"S","trait":"机智","cls":"侦察","rarity":"神话","u":1,"en":"Arcee"},{"id":"bombshell","name":"炸弹","tier":"S","trait":"机智","cls":"支援","rarity":"神话","en":"Bombshell"},{"id":"soundwave","name":"声波","tier":"S","trait":"机智","cls":"强袭","rarity":"神话","en":"Soundwave"},{"id":"prowl","name":"警车","tier":"S","trait":"机智","cls":"支援","rarity":"神话","en":"Prowl"},{"id":"megatron","name":"威震天","tier":"S","trait":"坚忍","cls":"强袭","rarity":"神话","en":"Megatron"},{"id":"ratchet","name":"救护车","tier":"S","trait":"热情","cls":"支援","rarity":"神话","en":"Ratchet"},{"id":"bluestreak","name":"蓝霹雳","tier":"S","trait":"热情","cls":"火力","rarity":"神话","en":"Bluestreak"},{"id":"mirage","name":"幻影","tier":"S","trait":"无畏","cls":"侦察","rarity":"神话","en":"Mirage"},{"id":"wheeljack","name":"千斤顶","tier":"A","trait":"无畏","cls":"支援","rarity":"传说","en":"Wheeljack"},{"id":"thundercracker","name":"惊天雷","tier":"A","trait":"机智","cls":"火力","rarity":"传说","en":"Thundercracker"},{"id":"first-aid","name":"急救员","tier":"A","trait":"机智","cls":"支援","rarity":"传说","en":"First Aid"},{"id":"starscream","name":"红蜘蛛","tier":"A","trait":"机智","cls":"火力","rarity":"神话","en":"Starscream"},{"id":"ironhide","name":"铁皮","tier":"A","trait":"坚忍","cls":"先锋","rarity":"传说","en":"Ironhide"},{"id":"motormaster","name":"汽车大师","tier":"A","trait":"机智","cls":"先锋","rarity":"神话","en":"Motormaster"},{"id":"wildrider","name":"莽撞","tier":"A","trait":"无畏","cls":"火力","rarity":"传说","en":"Wildrider"},{"id":"jazz","name":"爵士","tier":"A","trait":"热情","cls":"支援","rarity":"史诗","en":"Jazz"},{"id":"bumblebee","name":"大黄蜂","tier":"A","trait":"热情","cls":"侦察","rarity":"传说","en":"Bumblebee"},{"id":"drag-strip","name":"抢劫","tier":"B","trait":"无畏","cls":"强袭","rarity":"传说","en":"Drag Strip"},{"id":"sludge","name":"淤泥","tier":"B","trait":"坚忍","cls":"支援","rarity":"神话","en":"Sludge"},{"id":"trailbreaker","name":"开路先锋","tier":"B","trait":"热情","cls":"先锋","rarity":"传说","en":"Trailbreaker"},{"id":"cliffjumper","name":"飞过山","tier":"B","trait":"机智","cls":"强袭","rarity":"传说","en":"Cliffjumper"},{"id":"swoop","name":"飞标","tier":"B","trait":"热情","cls":"侦察","rarity":"神话","en":"Swoop"},{"id":"snarl","name":"嚎叫","tier":"B","trait":"坚忍","cls":"火力","rarity":"神话","en":"Snarl"},{"id":"huffer","name":"鲁莽","tier":"B","trait":"机智","cls":"先锋","rarity":"史诗","en":"Huffer"},{"id":"shrapnel","name":"弹片","tier":"C","trait":"热情","cls":"火力","rarity":"传说","en":"Shrapnel"},{"id":"bonecrusher","name":"推土机","tier":"C","trait":"坚忍","cls":"火力","rarity":"传说","en":"Bonecrusher"},{"id":"long-haul","name":"拖斗","tier":"C","trait":"无畏","cls":"先锋","rarity":"史诗","en":"Long Haul"},{"id":"breakdown","name":"打击","tier":"C","trait":"热情","cls":"侦察","rarity":"神话","en":"Breakdown"},{"id":"mixmaster","name":"搅拌机","tier":"D","trait":"坚忍","cls":"强袭","rarity":"史诗","en":"Mixmaster"},{"id":"scavenger","name":"清扫机","tier":"D","trait":"坚忍","cls":"侦察","rarity":"史诗","en":"Scavenger"},{"id":"sunstreaker","name":"飞毛腿","tier":"D","trait":"无畏","cls":"侦察","rarity":"史诗","en":"Sunstreaker"},{"id":"scrapper","name":"铲土机","tier":"D","trait":"热情","cls":"强袭","rarity":"史诗","en":"Scrapper"},{"id":"sideswipe","name":"横炮","tier":"D","trait":"机智","cls":"侦察","rarity":"史诗","en":"Sideswipe"}]</script>
@@ -352,7 +353,7 @@ function swapSlots(i,j){const a=SL();[a[i],a[j]]=[a[j],a[i]];if(!legal()){[a[i],
 function tidy(){const a=SL();let n=0;if(DUP()){for(let t=0;t<multi.n;t++){const seen=new Set();for(let k=t*5;k<t*5+5;k++){if(a[k]&&seen.has(a[k])){a[k]=null;n++}else if(a[k])seen.add(a[k])}}return n}const seen=new Set();for(let k=0;k<NL();k++){if(a[k]&&seen.has(a[k])){a[k]=null;n++}else if(a[k])seen.add(a[k])}return n}
 let mode=ls.get(K_MODE)==='tm'?'tm':'tl';
 let viewing=null; /* 'tl' or 'tm' while looking at a shared code */
-const undo=[];let sel=null,editing=false,q='',tq='',tf=null,selSlot=null;
+const undo=[];let sel=null,editing=false,q='',tq='',tf=null,selSlot=null,tsel=null;
 const save=()=>{if(viewing!=='tl')ls.set(K_TL,JSON.stringify(st))};
 const saveT=()=>{if(viewing!=='tm'){ls.set(K_TM,JSON.stringify(team));ls.set(K_TMS,JSON.stringify(multi));ls.set(K_TMM,tmm)}};
 const snap=()=>{undo.push(JSON.stringify(st));if(undo.length>60)undo.shift();document.getElementById('undo').disabled=false};
@@ -381,7 +382,7 @@ function parseCode(raw){
 function openShared(p,fromLink){
   if(p.kind==='tl'){st=p.data;viewing='tl';mode='tl';undo.length=0;document.getElementById('undo').disabled=true}
   else{if(p.data.multi){multi=p.data.multi;tmm='multi';tidy()}else{team=p.data;tmm='single'}viewing='tm';mode='tm'}
-  sel=null;selSlot=null;renderAll();
+  sel=null;selSlot=null;tsel=null;renderAll();
   if(!fromLink)toast('已载入分享的'+(p.kind==='tl'?'排行榜':'阵容')+'。');
 }
 function leaveShared(keep){
@@ -427,11 +428,14 @@ function render(){
   document.getElementById('pct').textContent=`未排名 ${pool.length} / ${BOTS.length}`;
   renderMove();
 }
+const infoBtn=b=>`<a class="btn info" href="/zh/bots/${b.id}/" target="_blank" rel="noopener" title="在新标签页打开"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>查看角色信息</a>`;
+const whoHTML=(b,t)=>`<span class="who" style="--rc:${RC[b.rarity]}">${AV[b.id]?`<img src="${AV[b.id]}" alt="">`:''}${t}</span>`;
 function renderMove(){
   const mv=document.getElementById('mv'),box=document.getElementById('mvi');
+  if(mode==='tm'&&tsel&&BY[tsel]){const b=BY[tsel];mv.classList.add('on');box.innerHTML=whoHTML(b,esc(b.name))+infoBtn(b)+`<button class="btn" data-to="close">关闭</button>`;return}
   if(!sel||mode!=='tl'){mv.classList.remove('on');return}
   const b=BY[sel];mv.classList.add('on');
-  box.innerHTML=`<span class="who" style="--rc:${RC[b.rarity]}">${AV[sel]?`<img src="${AV[sel]}" alt="">`:''}把${esc(b.name)}移到</span>${st.tiers.map((t,i)=>`<button class="tb" data-to="${t.id}" style="background:${t.color}">${esc(t.label)||i+1}</button>`).join('')}<button class="btn" data-to="pool">取消排名</button><button class="btn" data-to="cancel">取消</button>`;
+  box.innerHTML=`<span class="who" style="--rc:${RC[b.rarity]}">${AV[sel]?`<img src="${AV[sel]}" alt="">`:''}把${esc(b.name)}移到</span>${st.tiers.map((t,i)=>`<button class="tb" data-to="${t.id}" style="background:${t.color}">${esc(t.label)||i+1}</button>`).join('')}<button class="btn" data-to="pool">取消排名</button>${infoBtn(b)}<button class="btn" data-to="cancel">取消</button>`;
 }
 function move(id,zone,idx){
   snap();for(const t of st.tiers){const k=t.items.indexOf(id);if(k>-1)t.items.splice(k,1)}
@@ -470,7 +474,7 @@ document.getElementById('v-tl').addEventListener('click',e=>{
     if(a==='del'){if(st.tiers.length<=1){undo.pop();toast('至少保留一个等级。');return}st.tiers.splice(i,1)}
     save();render()}
 });
-document.getElementById('mv').addEventListener('click',e=>{const to=e.target.closest('[data-to]');if(!to)return;const v=to.dataset.to,id=sel;sel=null;if(v==='cancel'){render();return}move(id,v,null)});
+document.getElementById('mv').addEventListener('click',e=>{const to=e.target.closest('[data-to]');if(!to)return;const v=to.dataset.to;if(v==='close'){tsel=null;selSlot=null;renderTeam();return}const id=sel;sel=null;if(v==='cancel'){render();return}move(id,v,null)});
 document.getElementById('board').addEventListener('input',e=>{const inp=e.target.closest('.lab input');if(!inp)return;const t=st.tiers.find(t=>t.id===inp.dataset.tier);t.label=inp.value;inp.style.cssText=labSize(inp.value);save()});
 document.getElementById('board').addEventListener('change',e=>{if(e.target.closest('.lab input'))renderMove()});
 document.getElementById('title').addEventListener('input',e=>{st.title=e.target.value;save()});
@@ -490,6 +494,7 @@ document.getElementById('tdel').addEventListener('click',e=>{e.stopPropagation()
 document.getElementById('rtiers').addEventListener('click',()=>{snap();const s=preset(false);s.title=st.title;s.names=st.names;const left=[];st.tiers.forEach((t,i)=>{const m=s.tiers.find(d=>d.label.toUpperCase()===String(t.label).trim().toUpperCase());(m?m.items:left).push(...t.items)});/* tiers whose name isn't SS..D: their bots go back to the pool */st=s;sel=null;save();render();toast(left.length?'等级已重置。改名或新增等级里的角色已放回角色区，可撤销。':'已恢复为 SS、S、A、B、C、D，可撤销。')});
 document.addEventListener('keydown',e=>{
   if(document.getElementById('modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
+  if(mode==='tm'&&tsel&&e.key==='Escape'){tsel=null;selSlot=null;renderTeam();return}
   if(mode!=='tl')return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('input')){e.preventDefault();doUndo();return}
   if(!sel||e.target.closest('input'))return;
@@ -551,6 +556,7 @@ function traitBonus(ids){
   rec(0,base);return best;
 }
 function renderTeam(){
+  renderMove();
   const nm=document.getElementById('tmname');if(document.activeElement!==nm)nm.value=TMO().name;
   const M=MT(),A=SL(),vtmEl=document.getElementById('v-tm');vtmEl.classList.toggle('multi',M);document.querySelector('#tclear .bl').textContent='清空阵容';
   document.getElementById('tmodes').innerHTML=`<div class="seg" role="group" aria-label="阵容搭配模式"><button type="button" data-tmm="single" aria-pressed="${!M}">单支队伍</button><button type="button" data-tmm="multi" aria-pressed="${M}">多支队伍</button></div>`+(M?`<div class="seg" role="group" aria-label="队伍数量"><button type="button" data-tn="2" aria-pressed="${multi.n===2}">2 支队伍</button><button type="button" data-tn="3" aria-pressed="${multi.n===3}">3 支队伍</button></div><button type="button" class="tog" data-dup aria-pressed="${multi.dup}"><span class="sw" aria-hidden="true"></span>允许同一角色出现在多支队伍</button>`:'');
@@ -579,14 +585,14 @@ function renderTeam(){
   document.getElementById('tfcount').textContent=tf?'1':'';document.getElementById('tchips').innerHTML=['全部',...TRAITS].map(t=>`<button class="chip" data-tf="${t}" aria-pressed="${(t==='全部'&&!tf)||tf===t}">${t!=='全部'?`<i class="dot" style="background:${TRC[t]}"></i>`:''}${t}</button>`).join('');
 }
 document.getElementById('v-tm').addEventListener('click',e=>{
-  const mm=e.target.closest('[data-tmm]');if(mm){tmm=mm.dataset.tmm;selSlot=null;saveT();renderTeam();return}
-  const tn=e.target.closest('[data-tn]');if(tn){multi.n=+tn.dataset.tn;selSlot=null;const n=tidy();saveT();renderTeam();if(n)toast('已移除 '+n+' 个重复角色。');return}
-  if(e.target.closest('[data-dup]')){multi.dup=!multi.dup;selSlot=null;const n=tidy();saveT();renderTeam();toast(multi.dup?'现在同一角色可以出现在多支队伍。':n?'每个角色只能在一支队伍，已移除 '+n+' 个重复角色。':'现在每个角色只能在一支队伍。');return}
-  const rm=e.target.closest('[data-rm]');if(rm){SL()[+rm.dataset.rm]=null;selSlot=null;saveT();renderTeam();return}
+  const mm=e.target.closest('[data-tmm]');if(mm){tmm=mm.dataset.tmm;selSlot=null;tsel=null;saveT();renderTeam();return}
+  const tn=e.target.closest('[data-tn]');if(tn){multi.n=+tn.dataset.tn;selSlot=null;tsel=null;const n=tidy();saveT();renderTeam();if(n)toast('已移除 '+n+' 个重复角色。');return}
+  if(e.target.closest('[data-dup]')){multi.dup=!multi.dup;selSlot=null;tsel=null;const n=tidy();saveT();renderTeam();toast(multi.dup?'现在同一角色可以出现在多支队伍。':n?'每个角色只能在一支队伍，已移除 '+n+' 个重复角色。':'现在每个角色只能在一支队伍。');return}
+  const rm=e.target.closest('[data-rm]');if(rm){SL()[+rm.dataset.rm]=null;selSlot=null;tsel=null;saveT();renderTeam();return}
   const s=e.target.closest('[data-slot]');
-  if(s){const i=+s.dataset.slot;if(selSlot===i)selSlot=null;else if(selSlot!=null){if(swapSlots(selSlot,i))saveT();selSlot=null}else selSlot=i;renderTeam();return}
+  if(s){const i=+s.dataset.slot;if(selSlot===i)selSlot=null;else if(selSlot!=null){if(swapSlots(selSlot,i))saveT();selSlot=null}else selSlot=i;tsel=selSlot!=null?SL()[selSlot]:null;renderTeam();return}
   const ch=e.target.closest('[data-tf]');if(ch){tf=ch.dataset.tf==='全部'?null:ch.dataset.tf;renderTeam();return}
-  const tile=e.target.closest('.tile');if(tile){const id=tile.dataset.id,a=SL();
+  const tile=e.target.closest('.tile');if(tile){const id=tile.dataset.id,a=SL();tsel=id;renderMove();
     if(selSlot!=null){place(id,selSlot);selSlot=null;saveT();renderTeam();return}
     if(!DUP()&&findIn(id,0)>-1){toast(BY[id].name+'已经在队伍里了。');return}
     let i=-1;for(let k=0;k<NL();k++)if(!a[k]&&findIn(id,k)<0){i=k;break}
@@ -595,7 +601,7 @@ document.getElementById('v-tm').addEventListener('click',e=>{
 });
 document.getElementById('tmname').addEventListener('input',e=>{TMO().name=e.target.value;saveT()});
 document.getElementById('tq').addEventListener('input',e=>{tq=e.target.value;renderTeam()});
-document.getElementById('tclear').addEventListener('click',()=>{const a=SL();for(let k=0;k<a.length;k++)a[k]=null;selSlot=null;saveT();renderTeam()});
+document.getElementById('tclear').addEventListener('click',()=>{const a=SL();for(let k=0;k<a.length;k++)a[k]=null;selSlot=null;tsel=null;saveT();renderTeam()});
 
 /* ---------- modal ---------- */
 function openModal(h,wide){const m=document.getElementById('modal'),b=document.getElementById('mbox');b.className='mbox'+(wide?' wide':'');b.innerHTML=h;m.classList.add('on')}
@@ -655,7 +661,7 @@ function tdStart(src,x,y){
   const fromSlot=src.dataset.slot!=null?+src.dataset.slot:null,id=fromSlot!=null?SL()[fromSlot]:src.dataset.id;if(!id)return false;
   const r=(fromSlot!=null?src.querySelector('img'):src).getBoundingClientRect(),sz=Math.min(r.width,96);
   const g=document.createElement('div');g.className='tile ghost';g.style.cssText=`--rc:${RC[BY[id].rarity]};width:${sz}px;height:${sz}px`;g.innerHTML=AV[id]?`<img src="${AV[id]}" alt="">`:`<span class="tx">${esc(BY[id].name)}</span>`;document.body.appendChild(g);
-  td={id,fromSlot,g,sz,over:null,on:true};selSlot=null;document.querySelectorAll('#form .slot.sel').forEach(s=>s.classList.remove('sel'));
+  td={id,fromSlot,g,sz,over:null,on:true};selSlot=null;tsel=null;renderMove();document.querySelectorAll('#form .slot.sel').forEach(s=>s.classList.remove('sel'));
   src.classList.add(fromSlot!=null?'lift':'dragging');td.src=src;document.body.classList.add('tmdrag');tdMove(x,y);if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}return true}
 function tdMove(x,y){if(!td)return;td.x=x;td.y=y;if(!td.raf)td.raf=requestAnimationFrame(tdScroll);td.g.style.transform=`translate(${x-td.sz/2}px,${y-td.sz/2}px) rotate(-3deg)`;
   const s=slotAt(x,y);if(td.over&&td.over!==s)td.over.classList.remove('over');td.over=s;if(s)s.classList.add('over');
@@ -690,7 +696,7 @@ vtm.addEventListener('click',e=>{if(Date.now()-suppress<120){e.stopImmediateProp
 
 /* ---------- start ---------- */
 function fromHash(fromLink){const p=parseCode(location.hash.slice(1));if(p&&/^#(tl|tm)-/.test(location.hash))openShared(p,fromLink)}
-function navHash(){const h=location.hash;if(h!=='#team'&&h!=='#tiers')return false;mode=h==='#team'?'tm':'tl';ls.set(K_MODE,mode);sel=null;selSlot=null;return true}
+function navHash(){const h=location.hash;if(h!=='#team'&&h!=='#tiers')return false;mode=h==='#team'?'tm':'tl';ls.set(K_MODE,mode);sel=null;selSlot=null;tsel=null;return true}
 window.addEventListener('hashchange',()=>{if(navHash())renderAll();else fromHash(true)});
 navHash();renderAll();fromHash(true);
 }

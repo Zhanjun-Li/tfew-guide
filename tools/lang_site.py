@@ -21,8 +21,8 @@ PAGES = ['', 'tier-maker', 'support-units', 'glossary', 'daily', 'about', 'priva
 LOCAL = r'(?:support-units|tier-maker|bots|daily|glossary|about|privacy|articles)/'
 CJK = 'Montserrat,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,'
 CSS = {'zh': ('<style>/*lang*/html{font-synthesis-style:none}.sub,.lead,p{text-wrap:pretty}.nl a{letter-spacing:.02em}'
-              '.bh h1 small,.dh h2 small{font:700 .42em Montserrat,sans-serif;color:var(--soft);letter-spacing:0;margin-left:8px}</style>\n'),
-       'fr': '<style>/*lang*/.sub,.lead,p{text-wrap:pretty}@media(min-width:601px){.site .nl a{font-size:13px}}</style>\n'}
+              '.bh h1 small,.dh h2 small{font:700 .42em Montserrat,sans-serif;color:var(--soft);letter-spacing:0;margin-left:8px}.tile.used::after{content:"已上阵"}</style>\n'),
+       'fr': '<style>/*lang*/.sub,.lead,p{text-wrap:pretty}@media(min-width:601px){.site .nl a{font-size:13px}}.tile.used::after{content:"En équipe"}</style>\n'}
 
 
 def _load(lang, name):
