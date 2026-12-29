@@ -22,11 +22,11 @@
 .sctab tr.eff td{color:#ffe34d;font-weight:800}
 </style>
 
-形态超载把角色从 1 级提升到 40 级，依次消耗三种材料。**每个角色的花费都一样**。只有最后一种材料因角色而异：必须是该角色自己性格的奇点核心。
+形态超载把角色从 1 级提升到 40 级，依次消耗三种材料。**每个角色的花费都一样**。
 
 - **脉冲电池**：1–10 级
 - **稳态能量体**：11–20 级
-- 对应性格的**奇点核心**（无畏、热情、机智、坚忍或鼓舞）：21–40 级
+- **Cosmic Originite**：21–40 级
 
 形态超载在**黄4星**解锁。史诗角色没有。四个形态超载效果分别在 1、10、20 和 30 级解锁；每一级还会增加少量生命、攻击、防御和该角色的额外属性。
 
@@ -35,7 +35,6 @@
 <div class="starcalc" id="chargecalc">
 <label>当前等级<select id="cc-from"><option value="0">未超载（Lv.0）</option><option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3">Lv.3</option><option value="4">Lv.4</option><option value="5">Lv.5</option><option value="6">Lv.6</option><option value="7">Lv.7</option><option value="8">Lv.8</option><option value="9">Lv.9</option><option value="10">Lv.10</option><option value="11">Lv.11</option><option value="12">Lv.12</option><option value="13">Lv.13</option><option value="14">Lv.14</option><option value="15">Lv.15</option><option value="16">Lv.16</option><option value="17">Lv.17</option><option value="18">Lv.18</option><option value="19">Lv.19</option><option value="20">Lv.20</option><option value="21">Lv.21</option><option value="22">Lv.22</option><option value="23">Lv.23</option><option value="24">Lv.24</option><option value="25">Lv.25</option><option value="26">Lv.26</option><option value="27">Lv.27</option><option value="28">Lv.28</option><option value="29">Lv.29</option><option value="30">Lv.30</option><option value="31">Lv.31</option><option value="32">Lv.32</option><option value="33">Lv.33</option><option value="34">Lv.34</option><option value="35">Lv.35</option><option value="36">Lv.36</option><option value="37">Lv.37</option><option value="38">Lv.38</option><option value="39">Lv.39</option><option value="40">Lv.40</option></select></label>
 <label>目标等级<select id="cc-to"><option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3">Lv.3</option><option value="4">Lv.4</option><option value="5">Lv.5</option><option value="6">Lv.6</option><option value="7">Lv.7</option><option value="8">Lv.8</option><option value="9">Lv.9</option><option value="10">Lv.10</option><option value="11">Lv.11</option><option value="12">Lv.12</option><option value="13">Lv.13</option><option value="14">Lv.14</option><option value="15">Lv.15</option><option value="16">Lv.16</option><option value="17">Lv.17</option><option value="18">Lv.18</option><option value="19">Lv.19</option><option value="20">Lv.20</option><option value="21">Lv.21</option><option value="22">Lv.22</option><option value="23">Lv.23</option><option value="24">Lv.24</option><option value="25">Lv.25</option><option value="26">Lv.26</option><option value="27">Lv.27</option><option value="28">Lv.28</option><option value="29">Lv.29</option><option value="30">Lv.30</option><option value="31">Lv.31</option><option value="32">Lv.32</option><option value="33">Lv.33</option><option value="34">Lv.34</option><option value="35">Lv.35</option><option value="36">Lv.36</option><option value="37">Lv.37</option><option value="38">Lv.38</option><option value="39">Lv.39</option><option value="40">Lv.40</option></select></label>
-<label>角色性格<select id="cc-tr"><option>无畏</option><option>热情</option><option>机智</option><option>坚忍</option><option>鼓舞</option></select></label>
 <div class="scout" id="cc-out" aria-live="polite"></div>
 </div>
 
@@ -44,7 +43,7 @@
 从还没有超载的角色开始计算。
 
 <table class="sctab">
-<thead><tr><th>超载等级</th><th><i class="mt p"></i>脉冲电池</th><th><i class="mt s"></i>稳态能量体</th><th><i class="mt n"></i>奇点核心</th><th>解锁</th></tr></thead>
+<thead><tr><th>超载等级</th><th><i class="mt p"></i>脉冲电池</th><th><i class="mt s"></i>稳态能量体</th><th><i class="mt n"></i>Cosmic Originite</th><th>解锁</th></tr></thead>
 <tbody>
 <tr><td>Lv.1</td><td>10</td><td>—</td><td>—</td><td>效果 1</td></tr>
 <tr><td>Lv.10</td><td>200</td><td>—</td><td>—</td><td>效果 2</td></tr>
@@ -54,7 +53,7 @@
 </tbody>
 </table>
 
-**30 级到 40 级才是贵的部分。** 需要 950 个奇点核心，占全部奇点核心的四分之三，却没有新效果，只有最后的属性。同样的 950 个，可以把大约三个相同性格的其他角色从 20 级升到 30 级（每个 320），解锁他们的第四个效果。
+**30 级到 40 级才是贵的部分。** 需要 950 个 Cosmic Originite，占全部的四分之三，却没有新效果，只有最后的属性。同样的 950 个，可以把大约三个其他角色从 20 级升到 30 级（每个 320），解锁他们的第四个效果。
 
 ## 每一级的花费
 
@@ -83,26 +82,26 @@
 <tr><td>Lv.18</td><td>35</td><td><i class="mt s"></i>稳态能量体</td><td>175</td></tr>
 <tr><td>Lv.19</td><td>35</td><td><i class="mt s"></i>稳态能量体</td><td>210</td></tr>
 <tr class="eff"><td>Lv.20 · 效果 3</td><td>40</td><td><i class="mt s"></i>稳态能量体</td><td>250</td></tr>
-<tr><td>Lv.21</td><td>10</td><td><i class="mt n"></i>奇点核心</td><td>10</td></tr>
-<tr><td>Lv.22</td><td>15</td><td><i class="mt n"></i>奇点核心</td><td>25</td></tr>
-<tr><td>Lv.23</td><td>20</td><td><i class="mt n"></i>奇点核心</td><td>45</td></tr>
-<tr><td>Lv.24</td><td>25</td><td><i class="mt n"></i>奇点核心</td><td>70</td></tr>
-<tr><td>Lv.25</td><td>30</td><td><i class="mt n"></i>奇点核心</td><td>100</td></tr>
-<tr><td>Lv.26</td><td>35</td><td><i class="mt n"></i>奇点核心</td><td>135</td></tr>
-<tr><td>Lv.27</td><td>40</td><td><i class="mt n"></i>奇点核心</td><td>175</td></tr>
-<tr><td>Lv.28</td><td>45</td><td><i class="mt n"></i>奇点核心</td><td>220</td></tr>
-<tr><td>Lv.29</td><td>50</td><td><i class="mt n"></i>奇点核心</td><td>270</td></tr>
-<tr class="eff"><td>Lv.30 · 效果 4</td><td>50</td><td><i class="mt n"></i>奇点核心</td><td>320</td></tr>
-<tr><td>Lv.31</td><td>50</td><td><i class="mt n"></i>奇点核心</td><td>370</td></tr>
-<tr><td>Lv.32</td><td>50</td><td><i class="mt n"></i>奇点核心</td><td>420</td></tr>
-<tr><td>Lv.33</td><td>60</td><td><i class="mt n"></i>奇点核心</td><td>480</td></tr>
-<tr><td>Lv.34</td><td>60</td><td><i class="mt n"></i>奇点核心</td><td>540</td></tr>
-<tr><td>Lv.35</td><td>70</td><td><i class="mt n"></i>奇点核心</td><td>610</td></tr>
-<tr><td>Lv.36</td><td>80</td><td><i class="mt n"></i>奇点核心</td><td>690</td></tr>
-<tr><td>Lv.37</td><td>100</td><td><i class="mt n"></i>奇点核心</td><td>790</td></tr>
-<tr><td>Lv.38</td><td>120</td><td><i class="mt n"></i>奇点核心</td><td>910</td></tr>
-<tr><td>Lv.39</td><td>160</td><td><i class="mt n"></i>奇点核心</td><td>1,070</td></tr>
-<tr><td>Lv.40</td><td>200</td><td><i class="mt n"></i>奇点核心</td><td>1,270</td></tr>
+<tr><td>Lv.21</td><td>10</td><td><i class="mt n"></i>Cosmic Originite</td><td>10</td></tr>
+<tr><td>Lv.22</td><td>15</td><td><i class="mt n"></i>Cosmic Originite</td><td>25</td></tr>
+<tr><td>Lv.23</td><td>20</td><td><i class="mt n"></i>Cosmic Originite</td><td>45</td></tr>
+<tr><td>Lv.24</td><td>25</td><td><i class="mt n"></i>Cosmic Originite</td><td>70</td></tr>
+<tr><td>Lv.25</td><td>30</td><td><i class="mt n"></i>Cosmic Originite</td><td>100</td></tr>
+<tr><td>Lv.26</td><td>35</td><td><i class="mt n"></i>Cosmic Originite</td><td>135</td></tr>
+<tr><td>Lv.27</td><td>40</td><td><i class="mt n"></i>Cosmic Originite</td><td>175</td></tr>
+<tr><td>Lv.28</td><td>45</td><td><i class="mt n"></i>Cosmic Originite</td><td>220</td></tr>
+<tr><td>Lv.29</td><td>50</td><td><i class="mt n"></i>Cosmic Originite</td><td>270</td></tr>
+<tr class="eff"><td>Lv.30 · 效果 4</td><td>50</td><td><i class="mt n"></i>Cosmic Originite</td><td>320</td></tr>
+<tr><td>Lv.31</td><td>50</td><td><i class="mt n"></i>Cosmic Originite</td><td>370</td></tr>
+<tr><td>Lv.32</td><td>50</td><td><i class="mt n"></i>Cosmic Originite</td><td>420</td></tr>
+<tr><td>Lv.33</td><td>60</td><td><i class="mt n"></i>Cosmic Originite</td><td>480</td></tr>
+<tr><td>Lv.34</td><td>60</td><td><i class="mt n"></i>Cosmic Originite</td><td>540</td></tr>
+<tr><td>Lv.35</td><td>70</td><td><i class="mt n"></i>Cosmic Originite</td><td>610</td></tr>
+<tr><td>Lv.36</td><td>80</td><td><i class="mt n"></i>Cosmic Originite</td><td>690</td></tr>
+<tr><td>Lv.37</td><td>100</td><td><i class="mt n"></i>Cosmic Originite</td><td>790</td></tr>
+<tr><td>Lv.38</td><td>120</td><td><i class="mt n"></i>Cosmic Originite</td><td>910</td></tr>
+<tr><td>Lv.39</td><td>160</td><td><i class="mt n"></i>Cosmic Originite</td><td>1,070</td></tr>
+<tr><td>Lv.40</td><td>200</td><td><i class="mt n"></i>Cosmic Originite</td><td>1,270</td></tr>
 </tbody>
 </table>
 
@@ -111,11 +110,11 @@
 <script>
 (function(){
 var C=[10, 10, 15, 15, 20, 20, 25, 25, 30, 30, 10, 10, 15, 20, 25, 30, 30, 35, 35, 40, 10, 15, 20, 25, 30, 35, 40, 45, 50, 50, 50, 50, 60, 60, 70, 80, 100, 120, 160, 200];
-var f=document.getElementById("cc-from"),g=document.getElementById("cc-to"),t=document.getElementById("cc-tr"),o=document.getElementById("cc-out");
+var f=document.getElementById("cc-from"),g=document.getElementById("cc-to"),o=document.getElementById("cc-out");
 function n(x){return x.toLocaleString("en-US")}
 function up(){var a=+f.value,b=+g.value;if(b<=a){o.innerHTML='<p class="scwarn">请选择高于当前等级的目标。</p>';return}
  var p=0,s=0,c=0;for(var lv=a+1;lv<=b;lv++){var v=C[lv-1];if(lv<=10)p+=v;else if(lv<=20)s+=v;else c+=v}
- o.innerHTML='<div><b>'+n(p)+'</b><small>脉冲电池</small></div><div><b>'+n(s)+'</b><small>稳态能量体</small></div><div><b>'+n(c)+'</b><small>奇点核心-'+t.value+'</small></div>'}
-f.value="0";g.value="30";[f,g,t].forEach(function(e){e.addEventListener("change",up)});up();
+ o.innerHTML='<div><b>'+n(p)+'</b><small>脉冲电池</small></div><div><b>'+n(s)+'</b><small>稳态能量体</small></div><div><b>'+n(c)+'</b><small>Cosmic Originite</small></div>'}
+f.value="0";g.value="30";[f,g].forEach(function(e){e.addEventListener("change",up)});up();
 })();
 </script>

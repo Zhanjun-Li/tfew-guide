@@ -108,7 +108,7 @@ HEAD = {
 # slug -> (title, h1, description)
 ART = {
  'haste-increases-attack-speed': ('Test : l’Accélération augmente bien la vitesse d’attaque', 'Test : l’Accélération augmente bien la <b>vitesse d’attaque</b>', 'Même équipe, même boss, +30 d’Accélération grâce au Noyau de Jambe : les deux Bots ont attaqué environ 15 % plus vite. Ultimes, animations et temps de recharge vérifiés aussi.'),
- 'supercharge-costs': ('Coûts de Surcharge : Cellule d’impulsion, Unité de Stase et Noyau de Nexus', 'Coûts de <b>Surcharge</b>', 'Ce que coûte chaque niveau de Surcharge de 1 à 40, ce qu’il faut pour chaque effet, avec un calculateur.'),
+ 'supercharge-costs': ('Coûts de Surcharge : Cellule d’impulsion, Unité de Stase et Cosmic Originite', 'Coûts de <b>Surcharge</b>', 'Ce que coûte chaque niveau de Surcharge de 1 à 40, ce qu’il faut pour chaque effet, avec un calculateur.'),
  'star-upgrade-costs': ('Coût des étoiles : fragments, copies et garantie de recrutement', 'Coût des <b>étoiles</b>', 'Les fragments nécessaires pour chaque étoile des Bots Mythiques, Légendaires et Épiques, plus les copies et la garantie, avec un calculateur.'),
  'tier-list-december-2026': ('Tier list de Transformers: Eternal War (décembre 2026)', '<b>Tier&nbsp;list</b> d’Eternal War, décembre&nbsp;2026', 'Les 38 Bots classés de SS à D, avec l’explication de chaque place.'),
  'hound-guide': ('Guide de Hound : le hasard est à votre merci', 'Guide de Hound : <b>le hasard est à votre merci</b>', 'Le Champ holographique, sa Surcharge et son Talent, et sa comparaison avec Prowl.'),
